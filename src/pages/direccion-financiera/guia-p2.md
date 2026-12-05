@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/GuideLayout.astro
-title: "Plan para el segundo parcial de Dirección Financiera (Temas 5 a 8)"
-description: "Cómo es la prueba parcial 2 de Dirección Financiera, qué cayó en la primera, qué entra ahora (carteras, CAPM, coste de capital, endeudamiento, CMPC y VAA) y un plan de cinco tardes de 3 horas."
+title: "Plan para el segundo parcial de Dirección Financiera (15 de diciembre de 2026)"
+description: "Cómo es la prueba parcial 2 de Dirección Financiera, qué cayó en la primera, qué entra ahora (carteras, CAPM, coste de capital, endeudamiento, CMPC y VAA) y un plan de 2 horas al día hasta el examen."
 badge: "Dirección Financiera · Grado en ADE · UGR"
 subject: "ade/direccion-financiera"
 ---
 
 # Segundo parcial de Dirección Financiera: Temas 5 a 8
 
-> Si es como la **prueba parcial 1** (10 de noviembre de 2026), tendrá **dos partes de 5 puntos**:
+> **Martes 15 de diciembre de 2026.** Si es como la **prueba parcial 1** (10 de noviembre), tendrá **dos partes de 5 puntos**:
 > **5 preguntas de test** de 1 punto, con **−0,25 por fallo**, y **un caso práctico** con varios apartados.
 
 ## Qué cayó en el primero
@@ -47,17 +47,22 @@ subject: "ade/direccion-financiera"
 - **Verdadero o falso.** 30 afirmaciones con las trampas típicas.
 - **Flashcards.** 40 tarjetas con las fórmulas y los conceptos.
 
-## Plan en cinco tardes de 3 horas
+## Plan: 2 horas al día del 5 al 14 de diciembre
 
-| Tarde | Qué hacer |
+| Día | Qué hacer (2 h) |
 |---|---|
-| **1 · Tema 5** | Apuntes del Tema 5 (1 h). Problemas 26 a 35 (1 h): haz el 27, el 29 y el 34 sin mirar la solución. Test, bloques del Tema 5 (1 h). |
-| **2 · Temas 6 y 7** | Apuntes de los Temas 6 y 7 (1 h). Problemas 42, 44, 47, 50 y 52 (1 h). Test, bloques de los Temas 6 y 7, y el verdadero o falso completo (1 h). |
-| **3 · Tema 8** | Apuntes del Tema 8 y el método del problema, F.1 (45 min). Problemas 60 y 61 sin mirar (1 h 15 min). Test del Tema 8 y repaso de fallos (1 h). |
-| **4 · Problemas largos** | Problemas 63, 64 y 65 (2 h): primero solo, y luego compara cada número. Problemas 59 y 62, con la tasa ajustada (1 h). |
-| **5 · Simulacro** | El problema 65 cronometrado en 50 minutos (1 h). Simulacros de test de 5 preguntas con descuento hasta acertar 4 de 5 seguidos (1 h). Formulario, flashcards y «Puntos débiles» (1 h). |
+| **Sábado 5 · Tema 5** | «Qué cayó en el primer parcial» y apuntes del Tema 5 (1 h). Problemas 26 a 31 (1 h). |
+| **Domingo 6 · Tema 5** | Problemas 32 a 35, con el 34 sin mirar la solución (1 h). Test de los dos bloques del Tema 5 (1 h). |
+| **Lunes 7 · Tema 6** | Apuntes del Tema 6 (45 min). Problemas 42 a 48 (1 h 15 min). |
+| **Martes 8 · Tema 7** | Apuntes del Tema 7 (45 min). Problemas 49 a 55 y test de los Temas 6 y 7 (1 h 15 min). |
+| **Miércoles 9 · Tema 8** | Apuntes del Tema 8 y el método del problema, F.1 (1 h). Problemas 56 a 58 y el 60 sin mirar (1 h). |
+| **Jueves 10 · VAA** | Problemas 61 y 65 sin mirar; luego compara cada número con la solución (2 h). |
+| **Viernes 11 · VAA** | Problemas 63 y 64, ampliación y elección de equipo por CAE (2 h). |
+| **Sábado 12 · CMPC** | Problemas 59 y 62, con la tasa ajustada (1 h). Verdadero o falso completo y test del Tema 8 (1 h). |
+| **Domingo 13 · Simulacro** | Un problema largo cronometrado en 50 minutos sin mirar, el 64 o el 65 (1 h). Simulacros de test de 5 preguntas con descuento hasta acertar 4 de 5 seguidos, y «Puntos débiles» (1 h). |
+| **Lunes 14 · Repaso** | Formulario, flashcards, tabla de trampas y los fallos que te queden (1 h o 1 h 30 min). Nada nuevo y a dormir pronto. |
 
-Si tienes menos tardes, junta la 1 y la 2 quitando la mitad de los problemas, y no te saltes la 4: el práctico vale la mitad del examen.
+Si un día no puedes, junta su contenido con el siguiente quitando la mitad de los problemas cortos. No te saltes el jueves ni el viernes: el práctico vale la mitad del examen.
 
 ## En el examen
 

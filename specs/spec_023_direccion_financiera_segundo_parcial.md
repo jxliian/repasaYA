@@ -1,6 +1,6 @@
 # Spec 023: Dirección Financiera · Segundo parcial (Temas 5 a 8)
 
-- **Fecha**: 2026-12-05
+- **Fecha**: 2026-12-05 (examen: 15/12/2026)
 - **Estado**: Implementado
 - **Ámbito**: Contenido / Dirección Financiera (ADE) · Corrección de `GuideLayout`
 
@@ -33,3 +33,7 @@ la ordinaria, que también tiene preguntas de los Temas 5 a 8). Formato de la pr
   clase usa ρ = +0,2 aunque el enunciado dice −0,2), P35 (la diapositiva escribe σ en lugar de E), P56 (criterio dudoso),
   P62 (el rA = 12 % del enunciado no es coherente con rE por CAPM).
 - `npm run build`: 127 páginas, sin errores. `npm run stats`: 3.504 preguntas activas.
+
+## Plan por días (2026-12-05)
+- Examen el martes 15/12/2026. La guía pasa de cinco tardes de 3 h a un plan de 2 h diarias del 5 al 14 de diciembre.
+- Se suben a git las fuentes reorganizadas de `tipo-test/DFIN/` (primer_parcial/ y segundo_parcial/) y el formulario `formulario_dfin.tex/.pdf`, por petición del usuario.
