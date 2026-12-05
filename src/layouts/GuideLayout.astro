@@ -1,6 +1,7 @@
 ---
 import Shell from './Shell.astro';
 import Breadcrumbs from '../components/nav/Breadcrumbs.astro';
+import { getCollection, getEntry } from 'astro:content';
 import 'katex/dist/katex.min.css';
 
 interface Frontmatter {
@@ -22,7 +23,35 @@ const description = frontmatter?.description ?? 'Plan de estudio y preparación 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const isFiscal = frontmatter?.subject === 'derecho-fiscal';
 
-const crumbs = isFiscal
+// Guías nuevas: `subject` es el id de la asignatura (p. ej. "ade/direccion-financiera").
+// La ruta de navegación y el enlace de vuelta salen de la colección, no de valores fijos.
+let subjectInfo: { href: string; title: string; crumbs: { label: string; href: string | null }[] } | null = null;
+if (frontmatter?.subject && frontmatter.subject.includes('/')) {
+  const subjects = await getCollection('subjects');
+  const s = subjects.find((x) => x.id === frontmatter.subject);
+  if (s) {
+    const deg = await getEntry('degrees', s.data.degree.id);
+    const slug = s.id.split('/').pop();
+    const d = s.data.degree.id;
+    const href = `${base}${d}/${s.data.year}/c${s.data.semester}/${slug}/`;
+    subjectInfo = {
+      href,
+      title: s.data.title,
+      crumbs: [
+        { label: 'Inicio', href: base },
+        { label: deg?.data.short ?? d, href: `${base}${d}/` },
+        { label: `${s.data.year}º`, href: `${base}${d}/${s.data.year}/` },
+        { label: `Cuatri ${s.data.semester}`, href: `${base}${d}/${s.data.year}/c${s.data.semester}/` },
+        { label: s.data.title, href },
+        { label: 'Guía', href: null },
+      ],
+    };
+  }
+}
+
+const crumbs = subjectInfo
+  ? subjectInfo.crumbs
+  : isFiscal
   ? [
       { label: 'Inicio', href: base },
       { label: 'ADE', href: `${base}ade/` },
@@ -57,7 +86,17 @@ const crumbs = isFiscal
       <slot />
     </article>
 
-    {isFiscal ? (
+    {subjectInfo ? (
+      <div class="guide-cta-footer">
+        <div class="cta-card">
+          <div class="cta-body">
+            <h3>Todo el material de {subjectInfo.title}</h3>
+            <p>Apuntes, tests, verdadero o falso, flashcards y problemas resueltos de la asignatura.</p>
+            <a class="btn btn-primary" href={subjectInfo.href}>Ir a la asignatura</a>
+          </div>
+        </div>
+      </div>
+    ) : isFiscal ? (
       <div class="guide-cta-footer">
         <div class="cta-card">
           <div class="cta-body">

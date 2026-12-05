@@ -1,0 +1,209 @@
+{
+  "subject": "ade/direccion-financiera",
+  "type": "flashcards",
+  "order": -6,
+  "title": "Flashcards Segundo Parcial (Temas 5 a 8)",
+  "description": "40 tarjetas con las fórmulas y conceptos de carteras, CAPM, coste de capital, endeudamiento, CMPC y VAA.",
+  "items": [
+    {
+      "tema": "Tema 5",
+      "term": "Riesgo específico",
+      "def": "Variabilidad debida a factores propios de la empresa. Se elimina diversificando (diversificable, único o propio)."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Riesgo sistemático",
+      "def": "Variabilidad que depende del mercado y de la economía en su conjunto. No se diversifica; es el único que se remunera. Se mide con la beta."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Varianza de una cartera de dos títulos",
+      "def": "σ² = xA²σA² + xB²σB² + 2·xA·xB·ρAB·σA·σB."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Cartera de mínimo riesgo",
+      "def": "xA* = (σB² − ρσAσB) / (σA² + σB² − 2ρσAσB). Se obtiene derivando la varianza e igualando a cero."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Ley de la covarianza media",
+      "def": "Con pesos 1/N: σ² = VM/N + CM·(1 − 1/N). Si N → ∞, σ² → CM (riesgo sistemático)."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Beta",
+      "def": "β = Cov(Ri, RM)/σ²(RM). β > 1 agresivo; 0 < β < 1 defensivo; β = 1 como el mercado; β < 0 al revés."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Contribución al riesgo",
+      "def": "En una cartera diversificada, un título aporta xi·βi. Depende de su covarianza con la cartera, no de su varianza."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Cartera eficiente",
+      "def": "No existe otra con más rentabilidad para su riesgo ni con menos riesgo para su rentabilidad. El conjunto es la frontera eficiente."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Cartera mixta",
+      "def": "E = x1·rf + x2·E(RS); σ = x2·σ(RS). x1 < 0: endeudamiento (más riesgo y rentabilidad que S)."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "CML",
+      "def": "E(Rp) = rf + [(E(RM) − rf)/σ(RM)]·σ(Rp). Combinaciones del activo libre y la cartera de mercado: las más eficientes."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "SML (CAPM)",
+      "def": "r = rf + β·(RM − rf). Encima de la recta: infravalorado. Debajo: sobrevalorado."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "Limitaciones del CAPM",
+      "def": "Empíricas: la rentabilidad crece con β más despacio de lo previsto; influyen el tamaño y el ratio valor de mercado/contable. Hipótesis: no hay activo totalmente sin riesgo; no se presta y se pide al mismo tipo."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "APT",
+      "def": "Rentabilidad = a + Σ bi·factor i + ruido. Prima = Σ bi·(r factor i − rf). Riesgo de factores (no diversificable) y ruido (diversificable)."
+    },
+    {
+      "tema": "Tema 5",
+      "term": "CAPM de consumo",
+      "def": "El riesgo se mide por la sensibilidad al consumo de los inversores (beta de consumo), no a la cartera de mercado."
+    },
+    {
+      "tema": "Tema 6",
+      "term": "Rentabilidad de los activos",
+      "def": "rA = (D/V)·rD + (E/V)·rE, con valores de mercado. Sin deuda, rA = rE."
+    },
+    {
+      "tema": "Tema 6",
+      "term": "Beta de los activos",
+      "def": "βA = (D/V)·βD + (E/V)·βE."
+    },
+    {
+      "tema": "Tema 6",
+      "term": "Más deuda, mismos activos",
+      "def": "rA y βA no cambian; rD y rE suben."
+    },
+    {
+      "tema": "Tema 6",
+      "term": "Apalancar la beta",
+      "def": "βE = βA + (D/E)·(βA − βD). Con βD = 0: βE = βA·(1 + D/E)."
+    },
+    {
+      "tema": "Tema 6",
+      "term": "Riesgo específico de un proyecto",
+      "def": "No se añaden primas subjetivas a la tasa: se corrigen los flujos esperados con sus probabilidades."
+    },
+    {
+      "tema": "Tema 6",
+      "term": "Apalancamiento operativo",
+      "def": "βactivos = βingresos·(1 + VA costes fijos/VA activos)."
+    },
+    {
+      "tema": "Tema 6",
+      "term": "Proyecto con fase piloto",
+      "def": "La fase de alto riesgo se descuenta a la tasa alta; si sale bien, el resto (riesgo medio) a la tasa normal. Una sola tasa no sirve."
+    },
+    {
+      "tema": "Tema 6",
+      "term": "Equivalente cierto",
+      "def": "ECt = Ct·[(1 + rf)/(1 + r)]^t, descontado a rf. Primero se ajusta por riesgo y luego por tiempo."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Proposición I de MM",
+      "def": "En mercados perfectos sin impuestos, VL = VU: la estructura de capital no afecta al valor. El inversor puede replicar o deshacer el endeudamiento."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Proposición II de MM",
+      "def": "rE = rA + (D/E)·(rA − rD). rE crece proporcionalmente a D/E por el mayor riesgo; la riqueza del accionista no cambia."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Posición tradicional",
+      "def": "rD constante y luego creciente; rE crece primero más despacio y luego más deprisa que en MM. Hay un L* que minimiza rA y maximiza V."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Ahorro fiscal de la deuda",
+      "def": "Anual: Tc·rD·D. VA (deuda permanente): Tc·D. V = VFP + VA(AF)."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Costes de insolvencia",
+      "def": "Directos (legales, administrativos) e indirectos (vender activos baratos, financiación difícil, abandonar proyectos). Dependen de la probabilidad y de la magnitud."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Teoría del equilibrio",
+      "def": "V = VFP + VA(AF) − VA(insolvencia). Óptimo: el ahorro fiscal adicional se compensa exactamente con el aumento del VA de los costes de insolvencia."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Juego 1",
+      "def": "Traslado de riesgo: el accionista de una empresa endeudada prefiere proyectos muy arriesgados, aunque tengan VAN negativo, a costa de los obligacionistas."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Juego 2",
+      "def": "El accionista se niega a aportar capital para un proyecto seguro con VAN positivo, porque parte de ese VAN se lo llevan los obligacionistas."
+    },
+    {
+      "tema": "Tema 7",
+      "term": "Capital como opción",
+      "def": "E = máx(V − D; 0): una opción de compra sobre los activos. Más volatilidad, más valor para el accionista."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "CMPC después de impuestos",
+      "def": "CMPC = rD·(1 − tc)·D/V + rE·E/V. Supone el mismo riesgo económico y financiero (deuda reequilibrada)."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "Tres pasos para el CMPC",
+      "def": "1) Desapalancar: rA. 2) Apalancar con el nuevo D/E (MM II): r'E. 3) Recalcular el CMPC con las nuevas ponderaciones."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "VAA",
+      "def": "VAN del caso base (todo fondos propios, a rA) + VA de los efectos de la financiación (ahorros fiscales, gastos de emisión, insolvencia, préstamos subvencionados)."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "Deuda fija",
+      "def": "Volumen de deuda con un plan de amortización pactado; D/V cambia. Ahorros fiscales a rD (más VA)."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "Deuda reequilibrada",
+      "def": "La deuda se ajusta para mantener D/V constante. Ahorros fiscales a rA. Equivale al método del CMPC."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "Gastos de formalización en el VAA",
+      "def": "Se restan en t = 0 netos de impuestos: −g·D·(1 − tc)."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "Préstamo francés",
+      "def": "Anualidad = D·i/(1 − (1 + i)^−n). Intereses del año = saldo pendiente·i. AF = tc·intereses."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "Préstamo americano",
+      "def": "Solo se pagan intereses (D·i) cada año y el principal al final. AF constante = tc·D·i."
+    },
+    {
+      "tema": "Tema 8",
+      "term": "FM operativo en los problemas",
+      "def": "Existencias + clientes − proveedores. No entran la tesorería, las partidas temporales ni los proveedores de inmovilizado."
+    }
+  ]
+}

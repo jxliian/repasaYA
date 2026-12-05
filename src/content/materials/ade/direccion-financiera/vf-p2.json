@@ -1,0 +1,190 @@
+{
+  "subject": "ade/direccion-financiera",
+  "type": "vf",
+  "group": "p2",
+  "order": -7,
+  "title": "Verdadero o falso: Segundo Parcial (trampas de test)",
+  "description": "30 afirmaciones de los Temas 5 a 8 con las confusiones que caen en el test: MM I frente a MM II, SML, deuda fija frente a reequilibrada.",
+  "items": [
+    {
+      "tema": "Tema 5",
+      "q": "El riesgo específico se elimina diversificando; el sistemático, no.",
+      "answer": "V",
+      "justification": "El sistemático depende de la economía en su conjunto y afecta a todos los títulos."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "El mercado remunera el riesgo total de un título.",
+      "answer": "F",
+      "justification": "Solo el riesgo sistemático (beta): el específico se elimina gratis diversificando."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "Al aumentar mucho el número de títulos, la varianza de la cartera tiende a la covarianza media.",
+      "answer": "V",
+      "justification": "Ley de la covarianza media: σ² = VM/N + CM(1 − 1/N)."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "La contribución de un título al riesgo de una cartera diversificada es proporcional a su varianza.",
+      "answer": "F",
+      "justification": "Es proporcional a su covarianza con el mercado (a su beta) y a su peso."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "Solo los títulos con beta negativa pueden reducir el riesgo sistemático de una cartera.",
+      "answer": "V",
+      "justification": "Se mueven en sentido contrario al mercado."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "Un título que queda por debajo de la SML está infravalorado.",
+      "answer": "F",
+      "justification": "Está sobrevalorado: ofrece menos rentabilidad de la que exige su beta (precio demasiado alto)."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "La prima de riesgo de un activo con beta 0,5 es la mitad de la prima de riesgo del mercado.",
+      "answer": "V",
+      "justification": "Prima = β·(RM − rf)."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "Endeudarse a la tasa libre de riesgo para invertir en la cartera de mercado supone asumir solo el riesgo de mercado.",
+      "answer": "F",
+      "justification": "Se asume más riesgo que el de mercado (x_M > 1)."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "La sensibilidad de una cartera a las variaciones del mercado se mide con su varianza.",
+      "answer": "F",
+      "justification": "Se mide con su beta."
+    },
+    {
+      "tema": "Tema 5",
+      "q": "En una cartera mixta, σ(Rp) = x2·σ(RS), porque el activo libre no tiene riesgo ni covaría con S.",
+      "answer": "V",
+      "justification": "La varianza se reduce al término de la cartera con riesgo."
+    },
+    {
+      "tema": "Tema 6",
+      "q": "Si aumenta D/V y los activos no cambian, la beta de los activos no cambia.",
+      "answer": "V",
+      "justification": "Mismo riesgo económico; lo que cambia es el reparto del riesgo entre deuda y acciones."
+    },
+    {
+      "tema": "Tema 6",
+      "q": "Al aumentar la deuda suben la rentabilidad exigida a la deuda y la exigida a las acciones.",
+      "answer": "V",
+      "justification": "Ambos soportan más riesgo; rA no cambia."
+    },
+    {
+      "tema": "Tema 6",
+      "q": "Un riesgo específico del proyecto justifica añadir una prima subjetiva a la tasa de descuento.",
+      "answer": "F",
+      "justification": "Se corrigen los flujos esperados con sus probabilidades, no la tasa."
+    },
+    {
+      "tema": "Tema 6",
+      "q": "El equivalente cierto de un flujo arriesgado es mayor que el propio flujo.",
+      "answer": "F",
+      "justification": "Es menor: ECt = Ct·[(1 + rf)/(1 + r)]^t."
+    },
+    {
+      "tema": "Tema 6",
+      "q": "Utilizar una única tasa de descuento supone que la beta del proyecto es constante.",
+      "answer": "V",
+      "justification": "Y que el riesgo se acumula a ritmo constante con el tiempo."
+    },
+    {
+      "tema": "Tema 6",
+      "q": "Más costes fijos implican una beta de los activos mayor.",
+      "answer": "V",
+      "justification": "βA = βingresos·(1 + VA costes fijos/VA activos)."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "Según MM I, sin impuestos, el valor de la empresa no depende de su estructura de capital.",
+      "answer": "V",
+      "justification": "VL = VU."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "La proposición I de MM afirma que la rentabilidad del capital propio crece con el endeudamiento.",
+      "answer": "F",
+      "justification": "Eso es la proposición II."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "Según MM II, rE crece proporcionalmente al ratio D/E.",
+      "answer": "V",
+      "justification": "rE = rA + D/E·(rA − rD)."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "Si rA < rD, la rentabilidad del capital propio crece al aumentar D/E.",
+      "answer": "F",
+      "justification": "Decrece, porque el diferencial (rA − rD) es negativo."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "En la posición tradicional existe una estructura de capital que minimiza el coste de capital.",
+      "answer": "V",
+      "justification": "Y por tanto maximiza el valor de la empresa."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "En la posición tradicional, rE crece siempre más deprisa que en MM.",
+      "answer": "F",
+      "justification": "Al principio más despacio y, a partir de cierto nivel, más deprisa."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "Con impuestos, el VA de los ahorros fiscales de una deuda permanente es Tc·D.",
+      "answer": "V",
+      "justification": "(Tc·rD·D)/rD = Tc·D."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "El óptimo de endeudamiento se alcanza cuando el ahorro fiscal adicional supera el aumento de los costes de insolvencia.",
+      "answer": "F",
+      "justification": "Se alcanza cuando se compensan exactamente."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "El capital propio de una empresa endeudada equivale a una opción de compra sobre sus activos.",
+      "answer": "V",
+      "justification": "E = máx(V − D; 0)."
+    },
+    {
+      "tema": "Tema 7",
+      "q": "Cerca de la insolvencia, a los accionistas les interesan los proyectos de bajo riesgo.",
+      "answer": "F",
+      "justification": "Les interesan los de alto riesgo (juego 1); a los obligacionistas, los de bajo riesgo."
+    },
+    {
+      "tema": "Tema 8",
+      "q": "El CMPC después de impuestos supone la hipótesis de deuda reequilibrada.",
+      "answer": "V",
+      "justification": "D/V constante durante toda la vida del proyecto."
+    },
+    {
+      "tema": "Tema 8",
+      "q": "El VAN descontado al CMPC coincide con el VAA de deuda fija.",
+      "answer": "F",
+      "justification": "Coincide con el VAA de deuda reequilibrada."
+    },
+    {
+      "tema": "Tema 8",
+      "q": "Con deuda fija, los ahorros fiscales se descuentan a la rentabilidad de la deuda.",
+      "answer": "V",
+      "justification": "Su riesgo es similar al de la deuda."
+    },
+    {
+      "tema": "Tema 8",
+      "q": "El VA de los ahorros fiscales es mayor con deuda reequilibrada que con deuda fija.",
+      "answer": "F",
+      "justification": "Es mayor con deuda fija: se descuentan a rD, menor que rA."
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+% ---------------------------------------------------------------------
+%  PORTADA
+% ---------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-128mm]current page.north east);
+  \fill[gold] ([yshift=-128mm]current page.north west) rectangle ([yshift=-130mm]current page.north east);
+  \node[anchor=north west,text width=150mm,align=left] at ([xshift=24mm,yshift=-30mm]current page.north west)
+   {\sffamily\color{gold}\bfseries\large DIRECCIÓN FINANCIERA\\[2pt]
+    \color{white!75!navy}\mdseries\normalsize Grado en ADE · Facultad de CC.~Económicas y Empresariales · UGR};
+  \node[anchor=north west,text width=160mm,align=left] at ([xshift=24mm,yshift=-62mm]current page.north west)
+   {\sffamily\color{white}\bfseries\fontsize{34}{38}\selectfont Apuntes de examen\\[4pt]
+    \fontsize{17}{21}\selectfont\mdseries Segundo parcial · Temas 5 a 8};
+  \node[anchor=north west,text width=150mm,align=left] at ([xshift=24mm,yshift=-104mm]current page.north west)
+   {\sffamily\color{white!80!navy}\small Riesgo y carteras, CAPM, coste de capital, política de endeudamiento,\\
+    CMPC y valor actual ajustado, enfocados al test y al problema del parcial.};
+\end{tikzpicture}
+
+\vspace*{118mm}
+
+\begin{minipage}[t]{0.47\textwidth}
+{\sffamily\bfseries\color{navy}Contenido}\par\vspace{3pt}
+{\color{gold}\rule{\linewidth}{1pt}}\par\vspace{2pt}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{steel}}l L@{}}
+0  & Qué cayó en el primer parcial y qué esperar\\
+T5 & Riesgo, Markowitz, carteras mixtas y CAPM\\
+T6 & Betas, coste de capital, riesgo específico y equivalentes ciertos\\
+T7 & Modigliani-Miller, posición tradicional, impuestos e insolvencia\\
+T8 & CMPC después de impuestos y VAA\\
+F  & Método del problema, formulario y 30 trampas de test
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+{\sffamily\bfseries\color{navy}Cómo usar este documento}\par\vspace{3pt}
+{\color{gold}\rule{\linewidth}{1pt}}\par\vspace{2pt}
+\small
+\begin{itemize}[leftmargin=1.1em]
+  \item Cada tema abre con \textbf{lo que tienes que dominar}.
+  \item \textcolor{steel}{\textbf{Azul}}: fórmulas que debes escribir de memoria.
+  \item \textcolor{gold}{\textbf{Ámbar}}: cómo se pregunta en el examen.
+  \item \textcolor{alert}{\textbf{Rojo}}: trampas de test.
+  \item Los problemas resueltos están en la \emph{Relación P26--P65}.
+\end{itemize}
+\end{minipage}
+
+\vfill
+{\sffamily\scriptsize\color{slate}
+Elaborado a partir de las presentaciones oficiales del Departamento de Economía Financiera y Contabilidad (Temas 5--8),
+las soluciones de clase de los problemas 26, 27, 32, 34, 35 y 48, el banco de test de la convocatoria ordinaria y la
+prueba parcial 1 del 10 de noviembre de 2026. Notación del Departamento: $r_A$, $r_D$, $r_E$, $\beta$, $D/V$, $E/V$,
+$t_c$, CMPC, VAA.\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  QUÉ CAYÓ EN EL PRIMER PARCIAL
+% ---------------------------------------------------------------------
+\markboth{Qué cayó en el primer parcial}{}
+\section*{Qué cayó en el primer parcial y qué esperar del segundo}
+\addcontentsline{toc}{part}{Qué cayó en el primer parcial}
+
+La \textbf{prueba parcial 1} (10 de noviembre de 2026) tuvo dos partes de 5 puntos cada una:
+
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{2.4cm} L@{}}
+\headrow \thead{Parte} & \thead{Qué se preguntó}\\
+Test (5 puntos) & 5 preguntas de 1 punto; cada fallo resta \textbf{0,25}. Todas \textbf{conceptuales}, del tipo ``indique la
+falsa/correcta'', con alternativas que se parecen mucho: bono sobre la par (rentabilidad al vencimiento frente a
+actual), valoración de acciones (horizonte, Gordon $r>g$), tratamiento de la CAF en el flujo, defectos del plazo de
+recuperación y de la TIR, y qué entra en el flujo inicial (costes hundidos, FM, inversiones complementarias).\\
+\rowcolor{mist}
+Práctica (5 puntos) & \textbf{Un único caso integrado}: valor de la empresa sin crecimiento ($BPA/r$), VAN de un proyecto
+con flujos después de impuestos (máquina, FM, amortización lineal, valor residual) y valor de la empresa con el proyecto
+(valor sin crecimiento $+$ VAN traído a hoy, es decir, el VAOC).\\
+\end{tabularx}
+
+\begin{examen}[Lecciones para el segundo parcial]
+\begin{itemize}
+  \item \textbf{El test no pide cálculos largos}: pide distinguir afirmaciones casi iguales. Cambian una palabra
+        (mayor/menor, fija/reequilibrada, $r_A$/$r_D$, proporcional/constante). Lee la frase entera y busca la palabra
+        trampa. Con $-0{,}25$ por fallo, contesta si puedes descartar dos opciones.
+  \item \textbf{El práctico encadena temas}. Lo más probable en este parcial es un \textbf{proyecto con financiación}
+        (P59--P65): flujos del Tema 4 $+$ tasa del Tema 5--6 (CAPM, Gordon, desapalancar) $+$ VAA o CMPC del Tema 8.
+        La alternativa es un caso de \textbf{carteras y CAPM} (P29, P34, P42, P47).
+  \item Muchas preguntas del test salen \textbf{literales} de la relación (P36--P58) y del banco de la ordinaria: están
+        todas en el test de repasaYA.
+\end{itemize}
+\end{examen}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{2.2cm} L >{\sffamily\small}p{3.2cm}@{}}
+\headrow \thead{Bloque} & \thead{Lo que más se repite} & \thead{Dónde}\\
+Test T5 & riesgo específico frente a sistemático, beta, SML (infra/sobrevalorado), carteras mixtas con endeudamiento,
+contribución al riesgo & 5.1--5.5\\
+\rowcolor{mist}
+Test T6 & qué pasa con $r_A$, $r_D$, $r_E$ y las betas al cambiar $D/V$; no añadir primas subjetivas; equivalentes ciertos & 6.1--6.4\\
+Test T7 & MM I y II (y su ``versión falsa''), posición tradicional, ahorro fiscal $=T_cD$, óptimo con insolvencia,
+juegos de accionistas & 7.1--7.5\\
+\rowcolor{mist}
+Test T8 & CMPC $\Leftrightarrow$ deuda reequilibrada; deuda fija $\Rightarrow$ $AF$ a $r_D$ y mayor VA & 8.1--8.4\\
+Práctico & VAA con préstamo francés o americano; sustitución o ampliación incremental; CMPC con $r_E$ por CAPM o
+Gordon; elegir equipo por CAE y luego VAA & F.1\\
+\end{tabularx}
+\end{center}
+
+\vspace{4pt}
+{\sffamily\bfseries\large\color{navy}Índice}\par
+{\color{gold}\rule{\linewidth}{1.2pt}}\par\vspace{2pt}
+\begingroup\small
+\makeatletter\@starttoc{toc}\makeatother
+\endgroup
+
+% =====================================================================
+\tema{5}{Riesgo, rentabilidad y coste de oportunidad del capital}{Riesgo de una cartera · Markowitz · carteras mixtas · CAPM · CAPM de consumo y APT}
+% =====================================================================
+
+\begin{esencial}
+Saber calcular rentabilidad y riesgo de carteras de 2, 3 y $N$ títulos, la cartera de mínimo riesgo y las carteras
+mixtas con préstamo o endeudamiento. Saber explicar con la SML cuándo un título está infravalorado o sobrevalorado y
+cuándo se acepta un proyecto, y qué riesgo remunera el mercado.
+\end{esencial}
+
+\section{Riesgo y tipos de riesgo}
+\begin{itemize}
+  \item \textbf{Riesgo}: variabilidad de la rentabilidad respecto a la esperada; se mide con $\sigma(R)$. A más riesgo,
+        más rentabilidad exigida (letras $<$ obligaciones del Estado $<$ obligaciones de empresa $<$ acciones).
+  \item \textbf{Riesgo específico, único o diversificable}: propio de la empresa; se elimina diversificando.
+  \item \textbf{Riesgo sistemático o de mercado}: depende de la economía en su conjunto; \textbf{no} se elimina. Es el
+        único que el mercado remunera.
+\end{itemize}
+
+\section{Riesgo de una cartera}
+\begin{formula}[Dos títulos y $N$ títulos]
+$E(R_P)=\sum x_iE(R_i)$ \qquad
+$\sigma^2(R_P)=x_A^2\sigma_A^2+x_B^2\sigma_B^2+2x_Ax_B\rho_{AB}\sigma_A\sigma_B$, \ con $\rho_{AB}=\dfrac{\mathrm{Cov}(R_A,R_B)}{\sigma_A\sigma_B}$\\[4pt]
+$N$ títulos: $\sigma^2(R_P)=\sum_i x_i^2\sigma_i^2+2\sum_{i<j}x_ix_j\rho_{ij}\sigma_i\sigma_j$ \ ($N$ varianzas y $N(N-1)/2$ covarianzas)
+\end{formula}
+
+\subsection{Ley de la covarianza media}
+Con pesos iguales $1/N$: \quad $\sigma^2(R_P)=\dfrac{VM}{N}+CM\left(1-\dfrac1N\right)\;\xrightarrow{N\to\infty}\;CM$.
+Al diversificar, la varianza de la cartera tiende a la \textbf{covarianza media}: el riesgo que queda es el sistemático.
+La diversificación funciona incluso con títulos correlacionados positivamente, siempre que $\rho<1$.
+
+\subsection{Contribución de un título al riesgo}
+En una cartera bien diversificada un título aporta su \textbf{riesgo de mercado} (su beta) multiplicado por su peso.
+Contribución al riesgo de la cartera $=x_i\,\beta_i$ con $\beta_i=\mathrm{Cov}(R_i,R_P)/\sigma^2(R_P)$, y $\sum x_i\beta_i=1$.
+
+\begin{formula}[Beta]
+$R_{it}=a_i+\beta_iR_{Mt}+e_{it}$ \qquad $\beta_i=\dfrac{\mathrm{Cov}(R_i,R_M)}{\sigma^2(R_M)}$\\[3pt]
+$\beta>1$ agresivo · $0<\beta<1$ defensivo · $\beta=1$ como el mercado · $\beta=0$ sin riesgo sistemático ·
+$\beta<0$ se mueve al revés (los únicos que reducen el riesgo sistemático)
+\end{formula}
+
+\section{Markowitz: carteras eficientes}
+\begin{itemize}
+  \item Inversor racional: a igual riesgo, más rentabilidad; a igual rentabilidad, menos riesgo.
+  \item \textbf{Cartera eficiente}: no hay otra con más rentabilidad para su riesgo, ni con menos riesgo para su
+        rentabilidad. El conjunto forma la \textbf{frontera eficiente}; la cartera óptima depende de la actitud ante el
+        riesgo de cada inversor.
+  \item Combinar títulos baja la desviación típica por debajo de la media ponderada gracias a $\rho<1$ (ej.\ de las
+        diapositivas: media ponderada 33,6\,\%, cartera 28,1\,\%).
+\end{itemize}
+\begin{formula}[Cartera de mínimo riesgo con dos títulos]
+$x_A^{*}=\dfrac{\sigma_B^2-\rho_{AB}\sigma_A\sigma_B}{\sigma_A^2+\sigma_B^2-2\rho_{AB}\sigma_A\sigma_B}$ \qquad
+(se obtiene derivando $\sigma^2(R_P)$ respecto a $x_A$ e igualando a 0)
+\end{formula}
+
+\section{Carteras mixtas y línea del mercado de capitales}
+Cartera $P$ $=$ activo libre ($x_1$, rentabilidad $r_f$, $\sigma=0$, $\rho=0$) $+$ cartera con riesgo $S$ ($x_2$),
+con $x_1+x_2=1$.
+\begin{formula}[Cartera mixta]
+$E(R_P)=x_1r_f+x_2E(R_S)$ \qquad $\sigma(R_P)=x_2\,\sigma(R_S)$ \qquad
+$E(R_P)=r_f+\dfrac{E(R_S)-r_f}{\sigma(R_S)}\,\sigma(R_P)$\\[3pt]
+$x_1>0$: se presta a $r_f$ (menos riesgo que $S$). \ $x_1<0$: se pide prestado a $r_f$ y se invierte en $S$ más del
+presupuesto (más riesgo y más rentabilidad que $S$, si $E(R_S)>r_f$).
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=1cm,y=0.75cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (8.4,0) node[below left]{$\sigma(R_P)$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,5.6) node[above right]{$E(R_P)$};
+  \draw[steel,line width=1pt,domain=0.9:7.2,samples=80,smooth] plot (\x,{1.2+0.9*sqrt(\x*3.2-2.2)});
+  \draw[gold,line width=1.1pt] (0,1.3) -- (8,5.4) node[above left,text=gold!70!black]{CML};
+  \fill[navy] (3.6,3.15) circle (1.7pt) node[above left]{$M$};
+  \node[left] at (0,1.3) {$r_f$};
+  \node[steel,anchor=west] at (4.6,2.6) {frontera eficiente};
+  \node[okgreen!70!black] at (1.6,1.75) {préstamo};
+  \node[alert] at (6.1,4.7) {endeudamiento};
+\end{tikzpicture}
+\end{center}
+Si la cartera con riesgo es la de \textbf{mercado} ($M$), la recta es la \textbf{CML}: las combinaciones de activo libre y
+$M$ son las más eficientes, y el préstamo o el endeudamiento a $r_f$ permiten salir de la frontera de Markowitz.
+
+\begin{trampa}[Carteras mixtas]
+\begin{itemize}
+  \item Endeudarse para invertir en renta variable \textbf{no} es ``asumir solo el riesgo de mercado'': se asume
+        \emph{más} ($x_M>1$). Repartir entre $M$ y letras es asumir \emph{menos}.
+  \item Con endeudamiento, la cantidad invertida en $S$ es \textbf{mayor que el presupuesto}; rentabilidad y riesgo son
+        \textbf{mayores} que los de $S$ (si $E(R_S)>r_f$).
+  \item Endeudarse a $r_f$ para invertir en algo que rinde menos que $r_f$ baja la rentabilidad y multiplica el riesgo (P34c).
+\end{itemize}
+\end{trampa}
+
+\section{El CAPM y la SML}
+Entre el riesgo total y la rentabilidad no hay relación consistente; entre el \textbf{riesgo de mercado} y la
+rentabilidad sí: es la línea del mercado de valores.
+\begin{formula}[SML]
+$r_i=r_f+\beta_i\,(R_M-r_f)$ \qquad prima de riesgo del título $=\beta_i\times$ prima del mercado
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=2.6cm,y=0.42cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (2.4,0) node[below left]{$\beta$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,10) node[above right]{$r$};
+  \draw[gold,line width=1.1pt] (0,2) -- (2.2,9.6) node[above left,text=gold!70!black]{SML};
+  \node[left] at (0,2) {$r_f$};
+  \fill[okgreen] (0.9,7) circle (1.8pt) node[above left,align=right]{encima: infravalorado\\(comprar) · proyecto aceptado};
+  \fill[alert] (1.6,5) circle (1.8pt) node[below right,align=left]{debajo: sobrevalorado\\(no comprar) · proyecto rechazado};
+  \draw[dashed,slate] (1,0) -- (1,5.45) -- (0,5.45) node[left]{$R_M$};
+  \node[below] at (1,0) {1};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Valoración de títulos}: si un título ofrece más de lo que exige su beta (encima de la SML) está
+        \textbf{infravalorado}; si ofrece menos (debajo), \textbf{sobrevalorado}, es decir, su precio es demasiado alto.
+  \item \textbf{Decisiones de inversión}: se acepta el proyecto si su TIR supera la $r$ exigida por su beta (encima de la
+        SML), o lo que es lo mismo, si su VAN a esa tasa es positivo.
+  \item \textbf{Limitaciones empíricas}: la rentabilidad crece con la beta, pero más despacio de lo que predice el modelo;
+        el tamaño y el ratio valor de mercado/contable también parecen influir.
+  \item \textbf{Limitaciones de hipótesis}: el activo libre de riesgo no existe del todo (inflación) y no se presta y se
+        pide prestado al mismo tipo.
+\end{itemize}
+
+\section{Alternativas al CAPM}
+\begin{itemize}
+  \item \textbf{CAPM de consumo}: el riesgo se mide por la sensibilidad al \textbf{consumo} de los inversores (beta de
+        consumo), no a la riqueza (cartera de mercado).
+  \item \textbf{APT (valoración por arbitraje)}: $R=a+b_1r_{f1}+b_2r_{f2}+\dots+\text{ruido}$. La prima de riesgo
+        depende de la prima de cada \textbf{factor macroeconómico} y de la sensibilidad a cada uno:
+        $r-r_f=b_1(r_{f1}-r_f)+b_2(r_{f2}-r_f)+\dots$. El ruido (específico) se diversifica.
+\end{itemize}
+
+% =====================================================================
+\tema{6}{Presupuesto de capital y riesgo}{Cálculo de betas · estructura de capital y coste de capital · tasas sin beta · equivalentes ciertos}
+% =====================================================================
+
+\begin{esencial}
+Saber obtener $r_A$ y $\beta_A$ a partir de deuda y acciones, qué cambia y qué no cuando cambia el endeudamiento,
+desapalancar y apalancar betas, por qué el riesgo específico se corrige en los flujos y no en la tasa, y valorar con
+equivalentes ciertos.
+\end{esencial}
+
+\section{Del riesgo de las acciones al riesgo del negocio}
+\begin{itemize}
+  \item Si la empresa solo tiene fondos propios: valor, riesgo y rentabilidad del negocio $=$ los de las acciones;
+        $r_A=r_E=r_f+\beta_E(R_M-r_f)$.
+  \item Con deuda: el negocio es una \textbf{cartera de deuda y acciones} (a valores de mercado).
+\end{itemize}
+\begin{formula}[Rentabilidad y beta de los activos]
+$r_A=\dfrac DV r_D+\dfrac EV r_E$ \qquad $\beta_A=\dfrac DV\beta_D+\dfrac EV\beta_E$ \qquad (D, E y V a valor de mercado)
+\end{formula}
+
+\section{Qué pasa al cambiar el endeudamiento}
+Si sube la deuda y los activos no cambian:
+\begin{itemize}
+  \item $r_A$ y $\beta_A$: \textbf{no cambian} (mismo riesgo económico).
+  \item $r_D$: \textbf{sube} (los obligacionistas soportan más riesgo).
+  \item $r_E$: \textbf{sube} (los accionistas soportan más riesgo).
+\end{itemize}
+\begin{formula}[Apalancar y desapalancar]
+$r_E=r_A+\dfrac DE(r_A-r_D)$ \qquad $\beta_E=\beta_A+\dfrac DE(\beta_A-\beta_D)$ \quad (con $\beta_D=0$: $\beta_E=\beta_A(1+D/E)$)
+\end{formula}
+\begin{ejemplo}{Diapositivas: emitir 10 de capital para amortizar deuda}
+Antes: $D=40$ ($r_D=8\,\%$, $\beta_D=0{,}2$), $E=60$ ($r_E=15\,\%$, $\beta_E=1{,}2$): $r_A=12{,}2\,\%$, $\beta_A=0{,}8$.\\
+Después: $D=30$ ($r_D=7{,}3\,\%$, $\beta_D=0{,}1$), $E=70$: $12{,}2=0{,}3\cdot7{,}3+0{,}7\,r_E\Rightarrow r_E=14{,}3\,\%$; \
+$0{,}8=0{,}3\cdot0{,}1+0{,}7\,\beta_E\Rightarrow\beta_E=1{,}1$.
+\end{ejemplo}
+
+\section{CMPC frente a CAPM: proyectos que no son de riesgo medio}
+\begin{itemize}
+  \item El coste de capital de la empresa solo sirve para proyectos de \textbf{riesgo medio}. Usarlo para todos lleva a
+        aceptar proyectos arriesgados malos y rechazar proyectos seguros buenos.
+  \item Si el proyecto es de activos negociados, se estima su beta y su tasa con el CAPM.
+  \item Si no hay beta (empresa que no cotiza): betas contables o del flujo de caja (movimientos cíclicos) y
+        apalancamiento operativo.
+\end{itemize}
+\begin{formula}[Apalancamiento operativo]
+$\beta_{activos}=\beta_{ingresos}\left(1+\dfrac{VA(\text{costes fijos})}{VA(\text{activos})}\right)$ \qquad
+y con deuda: $\beta_E=\beta_A+(\beta_A-\beta_D)\dfrac DE$
+\end{formula}
+Más costes fijos implican más beta de los activos: el BAIT es más variable.
+
+\section{Riesgo específico: se corrige en los flujos, no en la tasa}
+\begin{examen}[Caso de la farmacéutica (diapositivas)]
+Un proyecto de riesgo medio ($r_A=10\,\%$) con $E(C_1)=1.000.000$ tiene un 5\,\% de probabilidad de que no se autorice el
+fármaco. Ese riesgo es \textbf{específico} (diversificable): \textbf{no} se añade una prima a la tasa. Se corrige el flujo
+esperado: $E(C_1)=950.000$ y $VA=950.000/1{,}10=863.636{,}36$.
+\end{examen}
+\begin{itemize}
+  \item Primero: ¿el riesgo es sistemático o específico? Segundo: si es específico, estimar bien los flujos con sus
+        probabilidades y \textbf{nunca} añadir primas subjetivas. Tercero: si es sistemático, usar una $r_A$ con la nueva
+        $\beta_A$.
+  \item \textbf{Proyectos con fase piloto} (una sola tasa no sirve): la fase de alto riesgo se descuenta a la tasa alta
+        y, si sale bien, el resto (ya de riesgo medio) a la tasa normal. Ejemplo de clase: piloto de 125.000, 50\,\% de
+        éxito, planta de 1.000.000 que genera 250.000 a perpetuidad. Con un 25\,\% para todo, VAN $=-125.000$. Bien
+        hecho: en $t=1$ la planta vale $-1.000.000+250.000/0{,}10=1.500.000$, y
+        $VAN=-125.000+0{,}5\cdot1.500.000/1{,}25=475.000$ (P48).
+\end{itemize}
+
+\section{Equivalentes ciertos}
+\begin{formula}[Dos formas de valorar un flujo arriesgado]
+$\dfrac{C_t}{(1+r)^t}=\dfrac{EC_t}{(1+r_f)^t}$ \qquad $EC_t=C_t\left(\dfrac{1+r_f}{1+r}\right)^t$
+\end{formula}
+Ejemplo de clase ($r_f=6\,\%$, $r=12\,\%$, flujos de 100): $EC=94{,}6$; $89{,}6$; $84{,}8$. La deducción por riesgo crece
+con el tiempo: una sola tasa supone \textbf{beta constante} y un riesgo que se acumula a ritmo constante, de modo que los
+flujos lejanos son más arriesgados.
+
+% =====================================================================
+\tema{7}{Política de endeudamiento}{Modigliani-Miller sin impuestos · apalancamiento y rentabilidad · posición tradicional · impuestos e insolvencia}
+% =====================================================================
+
+\begin{esencial}
+Enunciar y distinguir la proposición I y la II de MM (y detectar sus versiones falsas), la posición tradicional, el
+efecto de los impuestos ($V=V_{FP}+T_cD$), la teoría del equilibrio con costes de insolvencia y los conflictos entre
+accionistas y obligacionistas.
+\end{esencial}
+
+\section{Proposición I de MM (sin impuestos)}
+En mercados de capitales perfectos, \textbf{la estructura de capital es irrelevante}: $V_L=V_U$.
+\begin{itemize}
+  \item \textbf{Argumento}: un inversor conservador replica el 1\,\% de $U$ comprando el 1\,\% de la deuda y de las
+        acciones de $L$; uno arriesgado replica el 1\,\% de las acciones de $L$ comprando el 1\,\% de $U$ y endeudándose
+        por su cuenta en el 1\,\% de $D_L$. Mismo resultado $\Rightarrow$ mismo coste $\Rightarrow$ $V_L=V_U$.
+  \item La empresa no hace nada que el accionista no pueda hacer (\textbf{replicar o deshacer} el endeudamiento), siempre
+        que pueda prestar y endeudarse en las mismas condiciones.
+  \item El valor depende solo de los flujos de caja operativos: $V=RO/r_A$, y \textbf{$r_A$ no cambia} con $D/E$.
+        Decisiones de inversión y de financiación se pueden analizar por separado.
+\end{itemize}
+
+\section{Proposición II de MM}
+\begin{formula}[Proposición II]
+$r_E=r_A+\dfrac DE\,(r_A-r_D)$
+\end{formula}
+\begin{itemize}
+  \item $r_E$ crece \textbf{proporcionalmente} al ratio $D/E$, con pendiente igual al diferencial $r_A-r_D$.
+  \item El aumento de rentabilidad compensa \textbf{exactamente} el aumento del riesgo del accionista; por eso el valor
+        de la acción no cambia (I y II juntas).
+  \item Si $r_A<r_D$, $r_E$ \textbf{baja} al aumentar $D/E$ (P50).
+\end{itemize}
+
+\begin{trampa}[Versiones falsas que caen en el test]
+\begin{itemize}
+  \item ``La I dice que $r_E$ crece con el endeudamiento'' (eso es la II). ``La II dice que el apalancamiento no influye
+        en el riesgo de las acciones'' (sí influye: por eso sube $r_E$).
+  \item ``$r_E$ crece proporcionalmente al ratio \emph{deuda/valor}'' (es a $D/E$). ``En la II, $r_D$ no cambia'' no es
+        lo que afirma la II.
+  \item ``La elección entre deuda a corto y a largo influye en el valor'': falso en MM I.
+  \item Sin impuestos, el CMPC es constante e igual a $r_A$; $r_E$ \textbf{no} es igual a $r_A$ si hay deuda.
+\end{itemize}
+\end{trampa}
+
+\section{La posición tradicional}
+\begin{itemize}
+  \item $r_D$ constante hasta cierto nivel de endeudamiento y luego creciente.
+  \item $r_E$ creciente, pero al principio \textbf{más despacio} que en MM (el accionista apenas percibe el riesgo con
+        poca deuda) y, a partir de cierto nivel, \textbf{más deprisa}.
+  \item Por eso el coste de capital $r_A$ baja al principio y sube después: existe una \textbf{estructura financiera
+        óptima} $L^{*}$ que minimiza $r_A$ y maximiza $V$. No se cumple la proposición I.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=1.05cm,y=0.42cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (7.4,0) node[below left]{$L=D/E$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,11) node[above right]{coste};
+  \draw[steel,dashed,line width=0.9pt] (0,4) -- (7,10.3) node[right]{$r_E$ (MM)};
+  \draw[alert,line width=1pt,domain=0:7,samples=60,smooth] plot (\x,{4+0.45*\x+0.03*\x*\x*\x}) node[right]{$r_E$ (trad.)};
+  \draw[steel,dashed,line width=0.9pt] (0,4) -- (7,4) node[right]{$r_A$ (MM)};
+  \draw[gold,line width=1pt,domain=0:7,samples=60,smooth] plot (\x,{4-0.5*\x+0.09*\x*\x}) node[right]{$r_A$ (trad.)};
+  \draw[okgreen,line width=0.9pt,domain=0:7,samples=60,smooth] plot (\x,{2+0.004*\x*\x*\x*\x/3}) node[right]{$r_D$};
+  \draw[dashed,slate] (2.78,0) -- (2.78,3.3); \node[below] at (2.78,0) {$L^{*}$};
+\end{tikzpicture}
+\end{center}
+
+\section{Impuestos: el ahorro fiscal de la deuda}
+\begin{formula}[Valor con impuestos]
+$AF_{anual}=T_c\cdot r_D\cdot D$ \qquad $VA(AF)=\dfrac{T_c\,r_D\,D}{r_D}=T_c\,D$ (deuda permanente) \qquad
+$V_L=V_{FP}+VA(AF)$\\[3pt]
+$CMPC=(1-T_c)\,r_D\dfrac DV+r_E\dfrac EV$ \quad: disminuye al aumentar la deuda
+\end{formula}
+Más deuda implica más ahorro fiscal y más valor. El VA de los ahorros fiscales es un \textbf{activo} para la empresa. Pero
+nadie se financia al 100\,\% con deuda: aparecen los costes de insolvencia.
+
+\section{Costes de insolvencia y teoría del equilibrio}
+\begin{itemize}
+  \item \textbf{Costes directos} (legales, administrativos) e \textbf{indirectos} (vender activos por debajo de su valor,
+        financiación difícil, acreedores que intervienen, renunciar a proyectos rentables). Dependen de la
+        \textbf{probabilidad} de insolvencia y de la \textbf{magnitud} de los costes.
+  \item $V=V_{FP}+VA(AF)-VA(\text{costes de insolvencia})$.
+  \item \textbf{Óptimo}: endeudarse hasta que el ahorro fiscal \emph{adicional} se compense \textbf{exactamente} con el
+        aumento del VA de los costes de insolvencia.
+\end{itemize}
+
+\section{Insolvencia sin quiebra: los juegos del accionista}
+El capital de una empresa endeudada es una \textbf{opción de compra} sobre sus activos: $E=\max(V-D;\,0)$.
+\begin{itemize}
+  \item \textbf{Juego 1 (traslado de riesgo)}: el accionista elige un proyecto muy arriesgado aunque tenga VAN negativo
+        (ej.\ $-2$, o el $-12$ de P55). Sube la volatilidad de $V$ y con ella el valor de la opción $E$; el valor se traslada
+        de los obligacionistas a los accionistas.
+  \item \textbf{Juego 2 (negarse a aportar capital)}: un proyecto seguro con VAN $+5$ financiado con 10 de ampliación
+        reparte el valor con los obligacionistas (la deuda sube 8 y las acciones 7). Al accionista no le compensa poner
+        10 y no lo hace, aunque cree valor.
+  \item Otros: repartir un dividendo líquido o alargar el plazo de la deuda interesa al accionista de una empresa al borde
+        de la insolvencia. Liquidarlo todo y comprar letras, \textbf{no} (beneficia a los obligacionistas).
+\end{itemize}
+
+% =====================================================================
+\tema{8}{Interrelación de las decisiones de inversión y financiación}{Método de la tasa ajustada (CMPC después de impuestos) · valor actual ajustado · deuda fija y reequilibrada}
+% =====================================================================
+
+\begin{esencial}
+Saber las dos formas de incluir la financiación: ajustar la tasa (CMPC después de impuestos) o ajustar el valor (VAA), con
+sus hipótesis; los tres pasos para recalcular el CMPC cuando cambia el riesgo financiero; y qué tasa usar para los
+ahorros fiscales con deuda fija y con deuda reequilibrada.
+\end{esencial}
+
+\section{El CMPC después de impuestos (tasa ajustada)}
+\begin{formula}[CMPC]
+$CMPC=r_D\,(1-t_c)\dfrac DV+r_E\dfrac EV$ \qquad (con acciones preferentes: $+\,r_P\dfrac PV$) \qquad $CMPC<r_A$
+\end{formula}
+Descontar al CMPC supone que el proyecto tiene:
+\begin{itemize}
+  \item el \textbf{mismo riesgo económico} que los demás activos, constante toda la vida del proyecto;
+  \item la \textbf{misma fracción de deuda} ($D/V$ constante): hipótesis de \textbf{deuda reequilibrada}.
+\end{itemize}
+La deuda a corto plazo puede omitirse si es temporal; los demás pasivos circulantes se restan del activo circulante (el
+FM). Ejemplo Sangría: $D=50$, $E=75$ (mercado), $r_D=8\,\%$, $r_E=14{,}6\,\%$, $t_c=35\,\%$: $CMPC=0{,}65\cdot8\cdot0{,}4+14{,}6\cdot0{,}6=10{,}84\,\%$
+(y $r_A=11{,}96\,\%$).
+
+\section{Mismo riesgo económico, distinto riesgo financiero: los tres pasos}
+\begin{formula}[Recalcular el CMPC]
+\textbf{1. Desapalancar}: $r_A=r_D\frac DV+r_E\frac EV$ (sin impuestos). \quad
+\textbf{2. Apalancar} con el nuevo $D/E$ (MM II): $r'_E=r_A+\frac{D'}{E'}(r_A-r'_D)$.\\
+\textbf{3. Nuevo CMPC}: $CMPC'=r'_D(1-t_c)\frac{D'}V+r'_E\frac{E'}V$.
+\end{formula}
+\begin{ejemplo}{Diapositivas: de un 40\,\% de deuda a un 20\,\%}
+$r_D=6\,\%$, $r_E=12{,}4\,\%$, $t_c=35\,\%$, $D/V=0{,}4$: $CMPC=9\,\%$. \ 1) $r_A=0{,}4\cdot6+0{,}6\cdot12{,}4=9{,}84\,\%$.
+\ 2) $r'_E=9{,}84+0{,}25\,(9{,}84-6)=10{,}80\,\%$. \ 3) $CMPC'=0{,}65\cdot0{,}2\cdot6+0{,}8\cdot10{,}80=9{,}42\,\%$.
+\end{ejemplo}
+
+\section{El valor actual ajustado (VAA)}
+\begin{formula}[VAA]
+$VAA=VAN_{\text{caso base}}+VA(\text{efectos de la financiación})$\\[3pt]
+VAN caso base: el que tendría el proyecto financiado solo con fondos propios (flujos sin intereses, a $r_A$).\\
+Efectos: $+$VA ahorros fiscales por intereses · $-$VA costes de emisión o formalización · $-$VA costes de insolvencia ·
+$+$valor de los préstamos subvencionados · efecto fiscal de las subvenciones.
+\end{formula}
+
+\subsection{Deuda fija frente a deuda reequilibrada}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{2.6cm} L L@{}}
+\headrow \thead{} & \thead{Deuda fija} & \thead{Deuda reequilibrada}\\
+Hipótesis & volumen de deuda con un plan de amortización pactado; $D/V$ va cambiando & la deuda se reajusta para que $D/V$
+sea constante\\
+\rowcolor{mist}
+Riesgo de los $AF$ & bajo, como el de la deuda & alto, como el de los activos\\
+Tasa para los $AF$ & $\mathbf{r_D}$ & $\mathbf{r_A}$\\
+\rowcolor{mist}
+VA de los $AF$ & \textbf{mayor} & menor\\
+Equivale a & --- & descontar al CMPC después de impuestos\\
+\end{tabularx}
+\end{center}
+
+\begin{trampa}[Lo que más se pregunta del Tema 8]
+\begin{itemize}
+  \item El VAN al CMPC coincide con el VAA de \textbf{deuda reequilibrada}, no con el de deuda fija.
+  \item El método del CMPC \textbf{no} vale para deuda fija.
+  \item El VA de los $AF$ es mayor con deuda fija \emph{porque con deuda reequilibrada son más arriesgados}. Fíjate en la
+        justificación, no solo en ``mayor/menor''.
+\end{itemize}
+\end{trampa}
+
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{part}{Método del problema, formulario y trampas}
+\markboth{Método, formulario y trampas}{}
+\section*{F.1 · Método del problema de proyecto con financiación}
+% =====================================================================
+
+\begin{examen}[Checklist (P59--P65)]
+\begin{enumerate}
+  \item \textbf{Tasa} $r_A$: CAPM con $\beta_A$; Gordon ($r_E=D_1/P_0+g$) y luego $r_A=\frac DV r_D+\frac EV r_E$; o
+        desapalancando una beta de comparables.
+  \item \textbf{$C_0\di$}: activo $+$ gastos iniciales $\cdot(1-t_c)$ $+$ FM inicial $[-$ venta neta del equipo viejo$]$.
+  \item \textbf{$Q_i\di$} $=Q_i\ai(1-t_c)+CAF\cdot t_c$, menos $\Delta FM_i$. FM operativo $=$ existencias $+$ clientes $-$
+        proveedores (sin tesorería ni partidas temporales).
+  \item \textbf{$VR_n\di$}: venta $\mp$ plusvalía/minusvalía $\cdot t_c$; FM recuperado ($p\cdot FM+(1-p)FM\,t_c$).
+  \item \textbf{VAN básico} a $r_A$, \textbf{sin} intereses ni devoluciones.
+  \item \textbf{Préstamo}: cuadro de intereses (francés: anualidad $=D\frac{i}{1-(1+i)^{-n}}$; americano: $D\cdot i$
+        cada año) y $AF_i=t_c\cdot\text{Int}_i$, a $r_D$ si la deuda es fija.
+  \item \textbf{Gastos de formalización}: $-g\,D\,(1-t_c)$ en $t=0$.
+  \item $VAA=VAN_B+VA(AF)-\text{gastos}$. Si piden la tasa ajustada: $VAN$ al CMPC con los mismos flujos.
+  \item Sustitución o ampliación: \textbf{todo incremental} (ingresos, costes, CAF, FM, VR), y di las alternativas.
+\end{enumerate}
+\end{examen}
+
+\section*{F.2 · Formulario}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{3.3cm} L@{}}
+\headrow \thead{Concepto} & \thead{Fórmula}\\
+Cartera de 2 & $E=x_AE_A+x_BE_B$; \ $\sigma^2=x_A^2\sigma_A^2+x_B^2\sigma_B^2+2x_Ax_B\rho\sigma_A\sigma_B$\\
+\rowcolor{mist} Mínimo riesgo & $x_A^{*}=(\sigma_B^2-\rho\sigma_A\sigma_B)/(\sigma_A^2+\sigma_B^2-2\rho\sigma_A\sigma_B)$\\
+$N$ iguales & $\sigma^2=VM/N+CM(1-1/N)$; \ $N\to\infty$: $\sigma^2\to CM=\rho\sigma^2$; \ $\sigma_P=\beta_P\sigma_M$\\
+\rowcolor{mist} Mixta & $E=x_1r_f+x_2E_S$; \ $\sigma=x_2\sigma_S$; \ CML: $E=r_f+\frac{E_M-r_f}{\sigma_M}\sigma$\\
+Beta & $\beta=\mathrm{Cov}(R_i,R_M)/\sigma_M^2$; \ cartera: $\beta_P=\sum x_i\beta_i$\\
+\rowcolor{mist} CAPM (SML) & $r=r_f+\beta(R_M-r_f)$\\
+Gordon & $r_E=D_1/P_0+g$\\
+\rowcolor{mist} Activos & $r_A=\frac DVr_D+\frac EVr_E$; \ $\beta_A=\frac DV\beta_D+\frac EV\beta_E$\\
+MM II & $r_E=r_A+\frac DE(r_A-r_D)$; \ $\beta_E=\beta_A+\frac DE(\beta_A-\beta_D)$\\
+\rowcolor{mist} Apalanc.\ operativo & $\beta_A=\beta_{ingresos}(1+VA_{CF}/VA_A)$\\
+Equivalente cierto & $EC_t=C_t\left(\frac{1+r_f}{1+r}\right)^t$, descontado a $r_f$\\
+\rowcolor{mist} Impuestos (MM) & $V_L=V_{FP}+T_cD$; \ $V=V_{FP}+VA(AF)-VA(\text{insolvencia})$\\
+CMPC & $r_D(1-t_c)\frac DV+r_E\frac EV$ \ $(+r_P\frac PV)$\\
+\rowcolor{mist} VAA & $VAN_B+\sum\frac{t_c\,\text{Int}_i}{(1+r_D)^i}-g\,D(1-t_c)$ \ (deuda fija)\\
+\end{tabularx}
+\end{center}
+
+\section*{F.3 · Treinta afirmaciones de test (V/F)}
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}>{\sffamily\bfseries}p{0.45cm} L >{\sffamily\bfseries\centering\arraybackslash}p{0.5cm}@{}}
+\headrow \thead{\#} & \thead{Afirmación} & \thead{V/F}\\
+1 & El riesgo específico se elimina diversificando; el sistemático, no. & \textcolor{okgreen}{V}\\
+\rowcolor{mist} 2 & El mercado remunera el riesgo total de un título. & \textcolor{alert}{F}\\
+3 & Con $N\to\infty$ la varianza de la cartera tiende a la covarianza media. & \textcolor{okgreen}{V}\\
+\rowcolor{mist} 4 & La contribución de un título al riesgo de una cartera diversificada es proporcional a su varianza. & \textcolor{alert}{F}\\
+5 & Una beta negativa puede reducir el riesgo sistemático de la cartera. & \textcolor{okgreen}{V}\\
+\rowcolor{mist} 6 & Un título por debajo de la SML está infravalorado. & \textcolor{alert}{F}\\
+7 & La prima de riesgo de un activo con $\beta=0{,}5$ es la mitad de la prima de mercado. & \textcolor{okgreen}{V}\\
+\rowcolor{mist} 8 & Endeudarse a $r_f$ para invertir en $M$ supone asumir solo el riesgo de mercado. & \textcolor{alert}{F}\\
+9 & La sensibilidad de una cartera al mercado se mide con su varianza. & \textcolor{alert}{F}\\
+\rowcolor{mist} 10 & Si aumenta $D/V$ y los activos no cambian, $\beta_A$ no cambia. & \textcolor{okgreen}{V}\\
+11 & Al aumentar la deuda suben $r_D$ y $r_E$. & \textcolor{okgreen}{V}\\
+\rowcolor{mist} 12 & Un riesgo específico del proyecto justifica añadir una prima a la tasa de descuento. & \textcolor{alert}{F}\\
+13 & El equivalente cierto de un flujo arriesgado es mayor que el flujo. & \textcolor{alert}{F}\\
+\rowcolor{mist} 14 & Usar una sola tasa supone que la beta del proyecto es constante. & \textcolor{okgreen}{V}\\
+15 & Más costes fijos implican una beta de los activos mayor. & \textcolor{okgreen}{V}\\
+\rowcolor{mist} 16 & Según MM I, sin impuestos, el valor de la empresa no depende de su estructura de capital. & \textcolor{okgreen}{V}\\
+17 & La proposición I afirma que $r_E$ crece con el endeudamiento. & \textcolor{alert}{F}\\
+\rowcolor{mist} 18 & Según MM II, $r_E$ crece proporcionalmente al ratio $D/E$. & \textcolor{okgreen}{V}\\
+19 & Si $r_A<r_D$, $r_E$ crece al aumentar $D/E$. & \textcolor{alert}{F}\\
+\rowcolor{mist} 20 & En la posición tradicional existe una estructura que minimiza el coste de capital. & \textcolor{okgreen}{V}\\
+21 & En la posición tradicional $r_E$ crece siempre más deprisa que en MM. & \textcolor{alert}{F}\\
+\rowcolor{mist} 22 & Con impuestos, el VA de los ahorros fiscales de una deuda permanente es $T_c\cdot D$. & \textcolor{okgreen}{V}\\
+23 & El óptimo de endeudamiento se alcanza cuando el ahorro fiscal adicional supera a los costes de insolvencia. & \textcolor{alert}{F}\\
+\rowcolor{mist} 24 & El capital de una empresa endeudada equivale a una opción de compra sobre sus activos. & \textcolor{okgreen}{V}\\
+25 & Cerca de la insolvencia, al accionista le interesan los proyectos de bajo riesgo. & \textcolor{alert}{F}\\
+\rowcolor{mist} 26 & El CMPC después de impuestos supone deuda reequilibrada. & \textcolor{okgreen}{V}\\
+27 & El VAN al CMPC coincide con el VAA de deuda fija. & \textcolor{alert}{F}\\
+\rowcolor{mist} 28 & Con deuda fija, los ahorros fiscales se descuentan a $r_D$. & \textcolor{okgreen}{V}\\
+29 & El VA de los ahorros fiscales es mayor con deuda reequilibrada. & \textcolor{alert}{F}\\
+\rowcolor{mist} 30 & El VAN del caso base supone el proyecto financiado solo con fondos propios. & \textcolor{okgreen}{V}\\
+\end{tabularx}
+\endgroup

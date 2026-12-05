@@ -1,0 +1,147 @@
+% =====================================================================
+\clearpage
+\bloque{Tema 6}{Coste de capital y tasa de descuento}{Problemas 44 a 48 · cambios de estructura de capital, equivalentes ciertos, desapalancar y apalancar betas, proyectos con fase piloto}
+% =====================================================================
+
+\begin{clave}[Relaciones del Tema 6]
+\begin{itemize}
+  \item $r_A=\frac DV r_D+\frac EV r_E$ \quad y \quad $\beta_A=\frac DV\beta_D+\frac EV\beta_E$ (valores de mercado).
+  \item Si cambia la estructura de capital y los activos no: $r_A$ y $\beta_A$ \textbf{no cambian}; $r_D$ y $r_E$ suben al
+        aumentar la deuda.
+  \item Despejando: $r_E=r_A+\frac DE(r_A-r_D)$ \quad y \quad $\beta_E=\beta_A+\frac DE(\beta_A-\beta_D)$.
+  \item Equivalente cierto: $EC_t=C_t\left(\frac{1+r_f}{1+r}\right)^t$, que se descuenta a $r_f$.
+\end{itemize}
+\end{clave}
+
+% ---------------------------------------------------------------------
+\problema{44}{Sustituir fondos propios por deuda}{Test · Tema 6}
+
+\begin{enunciado}{44}
+La empresa Z, S.A. presenta la siguiente estructura patrimonial a valores de mercado: valor del activo 300; valor de la
+deuda 150; valor del capital propio 150; valor de la empresa 300. La $\beta_{DEUDA}$ es de 0,3, la rentabilidad del
+mercado $r_m$ es del 16\,\%, la rentabilidad libre de riesgo $r_f$ es del 4\,\%, la rentabilidad de los activos $r_A$ es
+del 22\,\%. Si la empresa decide sustituir fondos propios por fondos ajenos en una cuantía de 15 u.m., la
+$\beta_{DEUDA}$ pasaría a ser de 0,4, señale la respuesta correcta:
+\begin{opciones}
+  \item La rentabilidad de los activos derivada de la nueva situación ascenderá, aproximadamente, a 16,867\,\%
+  \item La rentabilidad de la deuda derivada de la nueva situación ascenderá, aproximadamente, a 7,6\,\%
+  \item La rentabilidad de los fondos propios derivada de la nueva situación ascenderá, aproximadamente, a 38,13\,\%
+  \item Las respuestas a), b) y c) son falsas
+\end{opciones}
+\end{enunciado}
+
+\paso{Nueva situación: $D=165$, $E=135$}
+\begin{itemize}
+  \item $r_A$ no cambia: sigue en 22\,\% (a) es falsa).
+  \item $r_D=4+0{,}4\cdot12=8{,}8\,\%$. El 7,6\,\% era el de antes ($4+0{,}3\cdot12$): b) es falsa.
+  \item $r_E=22+\frac{165}{135}(22-8{,}8)=22+1{,}2222\cdot13{,}2=\mathbf{38{,}13\,\%}$ (antes: $22+1\cdot(22-7{,}6)=36{,}4\,\%$).
+\end{itemize}
+
+\begin{solucion}
+\textbf{c)}.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{45}{Más deuda, todo lo demás constante}{Test · Tema 6--7}
+
+\begin{enunciado}{45}
+Cuando la empresa realiza cambios en la estructura de capital, incrementando la proporción de deuda sobre la de capital
+propio, permaneciendo todo lo demás constante, podemos afirmar que:
+\begin{opciones}
+  \item La beta del activo debería incrementarse
+  \item El coste de capital de la empresa debe incrementarse, porque también aumenta la prima por riesgo del mercado
+  \item El riesgo de mercado del capital propio y de la deuda no se verá afectado por esta medida
+  \item Ninguna de las anteriores es correcta
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{d)}. $\beta_A$ y $r_A$ no cambian (los activos son los mismos); la prima de mercado no depende de la empresa; y
+las betas del capital y de la deuda \textbf{sí} suben porque ambos soportan más riesgo.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{46}{Equivalentes ciertos}{Test · Tema 6}
+
+\begin{enunciado}{46}
+Se estima que un determinado proyecto de inversión generará unos flujos de tesorería de 150 euros en el primer año, y de
+225 en el segundo. Si la tasa libre de riesgo es del 5\,\%, la beta del proyecto es de 2 y la rentabilidad del mercado
+del 15\,\%, indique cuál de las siguientes afirmaciones es incorrecta:
+\begin{opciones}
+  \item El flujo equivalente cierto del flujo de tesorería del año 1 es de 178,57 euros
+  \item El coste de capital del proyecto es del 25\,\%
+  \item El flujo equivalente cierto del flujo de tesorería del año 2 es de 158,76 euros
+  \item El ratio ``equivalente cierto del flujo de tesorería/flujo de tesorería'' del año 1 es del 84\,\%
+\end{opciones}
+\end{enunciado}
+
+$r=5+2\cdot10=25\,\%$ (b, cierta). $EC_1=150\cdot\frac{1{,}05}{1{,}25}=126$ (el 178,57 de la a) es
+$150\cdot\frac{1{,}25}{1{,}05}$, al revés). $EC_2=225\cdot\left(\frac{1{,}05}{1{,}25}\right)^2=158{,}76$ (c, cierta).
+$126/150=84\,\%$ (d, cierta).
+
+\begin{solucion}
+\textbf{a)} es la incorrecta. Un equivalente cierto siempre es \emph{menor} que el flujo arriesgado.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{47}{Calderas: beta de empresas comparables}{Problema · Tema 6 · desapalancar y apalancar}
+
+\begin{enunciado}{47}
+La empresa X, S.A. está intentando determinar la tasa de descuento apropiada para un nuevo proyecto de inversión
+consistente en la fabricación de calderas de calefacción. La beta media de las acciones de un grupo de fabricantes de
+calderas es 1,6 y su ratio deuda/capital propio es 0,4. Por su parte, esta empresa planea tener un ratio deuda/capital
+propio de 0,3. Si la tasa libre de riesgo es del 5\,\%, la prima por riesgo del mercado es del 10\,\% y podemos
+considerar nula la beta de la deuda, cuantifique: a) La exigencia de rentabilidad para el proyecto.
+\textit{SOL: $r_A=16{,}42\,\%$}. b) La exigencia de rentabilidad para las acciones de la empresa.
+\textit{SOL: $r_E=19{,}85\,\%$}.
+\end{enunciado}
+
+\paso{a) Desapalancar la beta del sector}
+$D/E=0{,}4\Rightarrow D/V=0{,}4/1{,}4$ y $E/V=1/1{,}4$. Con $\beta_D=0$:
+$\beta_A=\frac EV\beta_E=\frac{1{,}6}{1{,}4}=1{,}1429$. \quad $r_A=5+1{,}1429\cdot10=\mathbf{16{,}43\,\%}$.
+
+\paso{b) Volver a apalancar con $D/E=0{,}3$}
+$\beta_E=\beta_A+\frac DE(\beta_A-\beta_D)=1{,}1429\cdot1{,}3=1{,}4857$. \quad $r_E=5+1{,}4857\cdot10=\mathbf{19{,}86\,\%}$.
+
+\begin{solucion}
+$r_A=16{,}43\,\%$ y $r_E=19{,}86\,\%$ (la solución trunca a 16,42 y 19,85). La tasa del \textbf{proyecto} es $r_A$:
+refleja el riesgo económico del negocio de calderas, no el de las acciones.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{48}{Starbucks: vino y cerveza}{Problema · Tema 6 · solución de clase}
+
+\begin{enunciado}{48}
+En el año 2010 Starbucks lanzó en Seattle un proyecto piloto para vender también en sus establecimientos vino y
+cerveza. En enero del 2012, tras el éxito en Seattle, anuncia la venta en Atlanta y Carolina del Sur a final de año.
+Datos del proyecto piloto: inversión inicial de 200.000 dólares a 01.01.2010; no genera flujos de caja positivos en
+los dos años; la exigencia de rentabilidad fue del 30\,\%. Datos de la extensión a Atlanta y Carolina del Sur: inversión
+de 10.000.000 de dólares a final de 2012; flujos netos de caja adicionales de 1.000.000 de dólares al año a
+perpetuidad; riesgo medio, una vez superada favorablemente la prueba piloto. La empresa no tiene deudas, su rentabilidad
+por dividendos es del 1,47\,\% y la tasa esperada de crecimiento de los dividendos es del 5\,\%. Se pide:
+1. Determine el VAN a 31.12.2012 del proyecto de expansión. \textit{SOL: 5.455.950,54}.
+2. Situándonos a 01.01.2010, si la probabilidad de éxito fuese del 70\,\% (y en caso de fracaso se retirase este tipo
+de bebida), determine la estimación del VAN del proyecto (incluida la prueba piloto). \textit{SOL: 1.538.354,75}.
+3. Comente cuál sería la tasa de descuento apropiada para el lanzamiento del modelo en el resto de EEUU.
+\end{enunciado}
+
+\flujos{4}{0/n/$-200.000$\\{\tiny piloto},3/n/$-10.000.000$\\{\tiny expansión},4/p/$1.000.000$\\{\tiny a perpetuidad}}
+
+\paso{1. Tasa de riesgo medio y VAN a 31.12.2012}
+Sin deuda, $r_A=r_E$. Por Gordon: $r=\frac{D_1}{P_0}+g=1{,}47\,\%+5\,\%=6{,}47\,\%$.\\
+$VAN_{31.12.2012}=-10.000.000+\dfrac{1.000.000}{0{,}0647}=\mathbf{5.455.950{,}54}$.
+
+\paso{2. VAN a 01.01.2010 con un 70\,\% de éxito}
+El éxito solo se conoce al final del piloto: el VAN de la expansión se pondera por la probabilidad (el fracaso vale 0) y
+se trae tres años al 30\,\% del piloto:
+$VAN_{2010}=-200.000+\dfrac{0{,}7\cdot5.455.950{,}54}{1{,}30^3}=\mathbf{1.538.354{,}75}$.
+
+\begin{solucion}
+3. Si el resto de EEUU tiene el riesgo medio de la empresa y no se financia con deuda, la tasa es la del negocio actual,
+6,47\,\%. El 30\,\% solo se justifica mientras dura la incertidumbre del piloto.
+\end{solucion}
+
+\begin{trampa}[Una sola tasa no sirve para todo el proyecto]
+Es el caso de la diapositiva ``cuando no se puede usar una sola tasa de descuento'': la fase piloto (alto riesgo) se
+descuenta a la tasa alta, y la fase posterior, ya de riesgo medio, a la tasa normal.
+\end{trampa}

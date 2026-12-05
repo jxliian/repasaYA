@@ -3,6 +3,7 @@ layout: ../../layouts/GuideLayout.astro
 title: "Plan para el parcial del Tema 4 de MDA: Scrum (27 de noviembre de 2026)"
 description: "Cómo es la segunda prueba parcial de Metodologías de Desarrollo Ágil (en grupo, sin apuntes, una hora), qué entra del Tema 4 y un plan que cabe junto al examen de SCD del jueves."
 badge: "MDA · Grado en Ingeniería Informática · UGR"
+subject: "informatica/metodologias-de-desarrollo-agil"
 ---
 
 # Segundo parcial de MDA: Tema 4, Scrum

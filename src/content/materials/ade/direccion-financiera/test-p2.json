@@ -1,0 +1,1056 @@
+{
+  "subject": "ade/direccion-financiera",
+  "type": "test",
+  "group": "p2",
+  "order": -8,
+  "title": "Test Segundo Parcial (Temas 5 a 8)",
+  "description": "87 preguntas tipo test de carteras, CAPM, coste de capital, Modigliani-Miller, CMPC y VAA, con justificación. Incluye las cuestiones de test de la relación (P26-P58) y las del banco de la ordinaria. Descuento por fallo de 0,25, como en el parcial.",
+  "penalty": 0.25,
+  "examSize": 5,
+  "items": [
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "[Relación P30] Cuando se considera la posibilidad de añadir un título a una cartera bien diversificada, el inversor se interesa:",
+      "opts": [
+        "En aquellas proporciones del riesgo del título que se pueden diversificar.",
+        "En aquellas proporciones del riesgo del título que no se pueden diversificar.",
+        "En la totalidad del riesgo del título.",
+        "En la calificación crediticia de la empresa emisora."
+      ],
+      "correct": 1,
+      "justification": "En una cartera bien diversificada el riesgo específico ya ha desaparecido: lo que aporta el nuevo título es su riesgo de mercado (su beta), que no se puede diversificar."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "¿Qué tipo de riesgo se puede eliminar mediante la diversificación?",
+      "opts": [
+        "El riesgo sistemático.",
+        "El riesgo específico, único o diversificable.",
+        "El riesgo de mercado.",
+        "Ninguno: diversificar solo reparte el riesgo entre más títulos."
+      ],
+      "correct": 1,
+      "justification": "El riesgo específico se debe a factores propios de cada empresa y se compensa entre títulos. El sistemático (o de mercado) afecta a todos y no se elimina."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "Según la ley de la covarianza media, cuando el número de títulos de una cartera con pesos iguales tiende a infinito, la varianza de la cartera tiende a:",
+      "opts": [
+        "La varianza media de los títulos.",
+        "La covarianza media de los títulos.",
+        "Cero.",
+        "La varianza del título con más peso."
+      ],
+      "correct": 1,
+      "justification": "σ²(Rp) = VM/N + CM·(1 − 1/N). Si N → ∞, el primer término desaparece y queda la covarianza media: el riesgo sistemático, que no se diversifica."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "[Relación P28] Todas las acciones de una cartera tienen una desviación típica de 0,5 y una correlación con las demás de 0,3. Con la misma cuantía invertida en 100 acciones, la desviación típica de la cartera es aproximadamente:",
+      "opts": [
+        "0,50",
+        "0,250",
+        "0,277",
+        "Las respuestas a), b) y c) son falsas."
+      ],
+      "correct": 2,
+      "justification": "VM = 0,25 y CM = 0,3 · 0,25 = 0,075. σ² = 0,25/100 + 0,075 · 0,99 = 0,07675, luego σ = 0,277."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "[Relación P27] Títulos A (E = 5,75 %, σ = 6 %) y B (E = 7 %, σ = 8 %) con correlación 0,4. Si el inversor quiere minimizar el riesgo, su cartera debería tener:",
+      "opts": [
+        "27,27 % de A y 72,72 % de B.",
+        "100 % de A, porque es el de menor riesgo.",
+        "72,72 % de A y 27,27 % de B.",
+        "Las respuestas a), b) y c) son falsas."
+      ],
+      "correct": 2,
+      "justification": "xA* = (σB² − ρσAσB)/(σA² + σB² − 2ρσAσB) = (0,0064 − 0,00192)/(0,0036 + 0,0064 − 0,00384) = 0,7273. Combinar con B reduce el riesgo por debajo del de A porque ρ < 1."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "[Relación P26] Un inversor tiene 50 % en obligaciones (E = 8 %, σ = 6 %) y 50 % en acciones (E = 12 %, σ = 10 %), con ρ = 0,2. Si sustituye las obligaciones por letras del Tesoro (5 %) sin alterar el riesgo:",
+      "opts": [
+        "No le interesa: para el mismo riesgo obtendría aproximadamente un 9,4 %, menos que ahora.",
+        "No le interesa: para el mismo riesgo obtendría aproximadamente un 8,5 %, menos que ahora.",
+        "No es posible formar una cartera de acciones y letras sin alterar el riesgo.",
+        "Las respuestas a), b) y c) son falsas."
+      ],
+      "correct": 0,
+      "justification": "Riesgo actual: σ = 6,32 %. Con letras σ = xS · 10 %, luego xS = 63,2 % y E = 0,368 · 5 % + 0,632 · 12 % = 9,4 % < 10 %."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "Cuando un inversor forma una cartera P endeudándose a la tasa libre de riesgo para invertir en una cartera con riesgo S:",
+      "opts": [
+        "Su rentabilidad y su riesgo son iguales a los de la cartera S.",
+        "La cantidad invertida en S es mayor que el presupuesto del que disponía inicialmente.",
+        "Su rentabilidad es mayor y su riesgo menor que los de S.",
+        "Su rentabilidad y su riesgo son menores que los de S."
+      ],
+      "correct": 1,
+      "justification": "Endeudarse es x1 < 0, así que x2 > 1: invierte en S más que su presupuesto. Rentabilidad y riesgo son ambos mayores que los de S (si E(RS) > rf)."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "[Relación P36] Indique la afirmación correcta:",
+      "opts": [
+        "Si un inversor con tolerancia al riesgo pide prestado para invertir en renta variable es porque piensa asumir sólo el riesgo de la cartera de mercado.",
+        "En un mercado en el que todos tienen la misma información, la cartera con riesgo más diversificada que tomarían como referencia sería la cartera de mercado.",
+        "Si un inversor con aversión al riesgo invierte parte en la cartera de mercado y parte en letras, es porque piensa asumir sólo el riesgo de la cartera de mercado.",
+        "La sensibilidad de una cartera de renta variable ante variaciones del mercado puede aproximarse por la varianza de su rentabilidad."
+      ],
+      "correct": 1,
+      "justification": "Endeudarse supone más riesgo que el de mercado (a falsa); con letras se asume menos (c falsa); la sensibilidad al mercado es la beta, no la varianza (d falsa)."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "[Relación P37] La contribución de un título al riesgo de una cartera bien diversificada:",
+      "opts": [
+        "Es directamente proporcional a la covarianza del rendimiento del título con el del mercado.",
+        "Es directamente proporcional a la varianza del rendimiento del título.",
+        "Es directamente proporcional a la varianza del rendimiento del mercado.",
+        "Ninguna de las anteriores es cierta."
+      ],
+      "correct": 0,
+      "justification": "La contribución es xi·βi y βi = Cov(Ri, RM)/σ²(RM): depende de cómo covaría con el mercado. La varianza propia no cuenta porque su parte específica se diversifica."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "¿Qué mide la desviación típica de la rentabilidad de una inversión?",
+      "opts": [
+        "Su rentabilidad media.",
+        "La dispersión de las rentabilidades alrededor de su valor esperado.",
+        "Su coste de capital.",
+        "Su rentabilidad contable."
+      ],
+      "correct": 1,
+      "justification": "El riesgo se define como la variabilidad de la rentabilidad respecto a la esperada, y se mide con σ(R)."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "Si la correlación entre dos títulos es +1:",
+      "opts": [
+        "La desviación típica de la cartera es la media ponderada de las desviaciones típicas: no hay reducción de riesgo.",
+        "Se puede construir una cartera sin riesgo.",
+        "El riesgo de la cartera es siempre menor que el del título menos arriesgado.",
+        "La rentabilidad esperada de la cartera es menor que la media ponderada."
+      ],
+      "correct": 0,
+      "justification": "Con ρ = 1, σ²(Rp) = (xAσA + xBσB)²: la σ es la media ponderada. La diversificación solo reduce el riesgo cuando ρ < 1."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "Un inversor invierte el 50 % en letras (rf = 4 %) y el 50 % en una cartera S con E(RS) = 12 % y σ(RS) = 20 %. Su cartera mixta tiene:",
+      "opts": [
+        "E = 8 % y σ = 10 %.",
+        "E = 8 % y σ = 20 %.",
+        "E = 12 % y σ = 10 %.",
+        "E = 16 % y σ = 40 %."
+      ],
+      "correct": 0,
+      "justification": "E = 0,5 · 4 % + 0,5 · 12 % = 8 %. El activo libre no tiene riesgo ni covaría: σ = x2 · σS = 0,5 · 20 % = 10 %."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "[Relación P31] Cartera de renta variable con E = 15 % y σ = 16 %; rf = 5 % (también para endeudarse). Si la empresa se endeuda por una cantidad igual a su riqueza y lo invierte todo en renta variable:",
+      "opts": [
+        "E = 25 % y σ = 32 %.",
+        "E = 30 % y σ = 32 %.",
+        "E = 25 % y σ = 16 %.",
+        "E = 20 % y σ = 24 %."
+      ],
+      "correct": 0,
+      "justification": "x_rf = −1 y xS = 2: E = −5 % + 2 · 15 % = 25 %; σ = 2 · 16 % = 32 %."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "Una cartera eficiente, según Markowitz, es aquella que:",
+      "opts": [
+        "Tiene la menor desviación típica de todas las posibles.",
+        "Para su nivel de riesgo no tiene otra con más rentabilidad, ni para su rentabilidad otra con menos riesgo.",
+        "Tiene la mayor rentabilidad esperada posible.",
+        "Está formada solo por títulos con beta igual a 1."
+      ],
+      "correct": 1,
+      "justification": "Es la definición de frontera eficiente. La cartera óptima de cada inversor, dentro de ella, depende de su actitud ante el riesgo."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "[Relación P29] Cartera totalmente diversificada de acciones cuya covarianza media es 0,02888, con beta media 1,2. La desviación típica del mercado es aproximadamente:",
+      "opts": [
+        "16,99 %",
+        "14,16 %",
+        "20,39 %",
+        "18,62 %"
+      ],
+      "correct": 1,
+      "justification": "Con N → ∞ queda σ²(Rp) = CM, luego σp = 16,99 %. En una cartera diversificada σp = βp·σM, así que σM = 16,99 %/1,2 = 14,16 %."
+    },
+    {
+      "tema": "Tema 5 · Riesgo y carteras (Markowitz)",
+      "q": "Coca-Cola (65 %, E = 10 %, σ = 31,5 %) y Reebok (35 %, E = 20 %, σ = 58,5 %), con ρ = 0,2. La cartera tiene:",
+      "opts": [
+        "E = 13,5 % y σ ≈ 31,7 %.",
+        "E = 13,5 % y σ ≈ 40,9 %.",
+        "E = 15 % y σ ≈ 31,7 %.",
+        "E = 13,5 % y σ ≈ 26,4 %."
+      ],
+      "correct": 0,
+      "justification": "E = 0,65 · 10 + 0,35 · 20 = 13,5 %. σ² = 0,65²·31,5² + 0,35²·58,5² + 2·0,65·0,35·0,2·31,5·58,5 = 1.006,1, luego σ = 31,72 % (por debajo de la media ponderada, 40,9 %)."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "¿Qué representa la beta de un activo?",
+      "opts": [
+        "Su riesgo total.",
+        "Su riesgo sistemático en relación con el mercado.",
+        "Su riesgo diversificable.",
+        "Su rentabilidad esperada."
+      ],
+      "correct": 1,
+      "justification": "β = Cov(Ri, RM)/σ²(RM): sensibilidad del título a las variaciones del mercado."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "¿Qué indica un coeficiente beta mayor que 1?",
+      "opts": [
+        "Que el activo es menos volátil que el mercado.",
+        "Que tiene el mismo riesgo que el mercado.",
+        "Que amplifica los movimientos del mercado (título agresivo).",
+        "Que no tiene riesgo sistemático."
+      ],
+      "correct": 2,
+      "justification": "β > 1: ante una variación del mercado responde con una variación de mayor orden. 0 < β < 1: defensivo; β = 1: como el mercado; β = 0: sin riesgo sistemático."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "Según el CAPM, un activo con beta igual a 0:",
+      "opts": [
+        "Tiene el mismo riesgo que el mercado.",
+        "No tiene riesgo sistemático y su rentabilidad exigida es rf.",
+        "Ofrece una rentabilidad superior a la del mercado.",
+        "Es menos volátil que el mercado pero se mueve en su mismo sentido."
+      ],
+      "correct": 1,
+      "justification": "r = rf + 0·(RM − rf) = rf. Puede tener riesgo específico, pero el mercado no lo remunera."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "¿Qué títulos podrían reducir el riesgo sistemático de una cartera?",
+      "opts": [
+        "Los de beta mayor que 1.",
+        "Los de beta entre 0 y 1.",
+        "Los de beta igual a 1.",
+        "Los de beta negativa."
+      ],
+      "correct": 3,
+      "justification": "Solo los títulos cuyas rentabilidades están negativamente correlacionadas con el mercado (β < 0) reducen la beta de la cartera por debajo de lo que daría invertir en activos sin riesgo."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "[Relación P38] Si un título tiene una combinación de rentabilidad esperada y beta que queda por debajo de la SML:",
+      "opts": [
+        "El título no pertenece a la cartera de mercado.",
+        "Su precio de mercado es demasiado bajo.",
+        "Su precio de mercado es demasiado alto.",
+        "Su precio de mercado no es relevante."
+      ],
+      "correct": 2,
+      "justification": "Ofrece menos rentabilidad de la que exige su riesgo: está sobrevalorado, se paga demasiado por él."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "Según el CAPM, si una acción ofrece una rentabilidad que queda por encima de la SML:",
+      "opts": [
+        "Está libre de riesgo.",
+        "No forma parte de la cartera de mercado.",
+        "Está infravalorada.",
+        "Está sobrevalorada."
+      ],
+      "correct": 2,
+      "justification": "Por el mismo riesgo da más rentabilidad de la exigida: su precio es bajo (infravalorada). Conviene comprar."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "De acuerdo con el CAPM, indique la afirmación correcta:",
+      "opts": [
+        "La prima por riesgo esperada de una inversión con beta 0,5 es la mitad de la prima por riesgo del mercado.",
+        "La rentabilidad esperada de una inversión con beta 2 es el doble de la prima por riesgo del mercado.",
+        "La rentabilidad del mercado es la mitad de la de una inversión con beta 0,5.",
+        "Ninguna de las anteriores es correcta."
+      ],
+      "correct": 0,
+      "justification": "Prima del título = β·(RM − rf). Con β = 0,5 es la mitad de la prima de mercado. La b) confunde rentabilidad con prima (falta rf)."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "En un mercado en equilibrio con Ri = 4 % + βi · 12 %, un título con beta 0,6 ofrece un 12,5 %. ¿Qué recomendaría?",
+      "opts": [
+        "Está infravalorado: no comprar.",
+        "Está infravalorado: comprar.",
+        "Está sobrevalorado: comprar.",
+        "Está sobrevalorado: no comprar."
+      ],
+      "correct": 1,
+      "justification": "Rentabilidad exigida: 4 + 0,6 · 12 = 11,2 % < 12,5 %. Está encima de la SML: infravalorado, interesa comprar."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "Las acciones de Martian S.A. tienen beta 1,5 y rentabilidad esperada del 15 %, y están en equilibrio. Un nuevo proyecto tiene beta 2 y rf = 6 %. Debería aceptarse si ofrece una rentabilidad superior al:",
+      "opts": [
+        "20 %",
+        "15 %",
+        "18 %",
+        "12 %"
+      ],
+      "correct": 2,
+      "justification": "15 = 6 + 1,5·p, luego la prima de mercado p = 6 %. Para β = 2: 6 + 2 · 6 = 18 %."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "[Relación P40] La acción A tiene beta 0,5 y rentabilidad del 7 %; la B, beta 1,5 y rentabilidad del 15 %. Si ambas están en equilibrio, la rentabilidad del mercado y su prima de riesgo son:",
+      "opts": [
+        "10 % y 5 %",
+        "10 % y 4 %",
+        "11 % y 8 %",
+        "11 % y 3,5 %"
+      ],
+      "correct": 2,
+      "justification": "7 = rf + 0,5p y 15 = rf + 1,5p: p = 8 % y rf = 3 %. RM = 3 + 8 = 11 %."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "[Relación P41] rf = 7 % y RM = 15 %. Prima de mercado; rentabilidad exigida con β = 1,25; beta de una empresa que ofrece un 11 %; VAN de una inversión con β = 1,5 y rentabilidad esperada del 20 %:",
+      "opts": [
+        "9 % / 15 % / 1,0 / VAN > 0",
+        "8 % / 14 % / 0,7 / VAN < 0",
+        "7 % / 15 % / 1,3 / VAN < 0",
+        "8 % / 17 % / 0,5 / VAN > 0"
+      ],
+      "correct": 3,
+      "justification": "Prima 8 %; 7 + 1,25·8 = 17 %; (11 − 7)/8 = 0,5; exigida 7 + 1,5·8 = 19 % < 20 %, luego VAN > 0."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "[Relación P39] Carteras A (beta 2,5) y B (beta −2,5). Ante una variación de la rentabilidad del mercado:",
+      "opts": [
+        "A varía en mayor orden que B.",
+        "B varía en mayor orden que A.",
+        "Ambas varían en idéntico orden.",
+        "Ninguna varía."
+      ],
+      "correct": 2,
+      "justification": "La magnitud de la respuesta es |β| = 2,5 en las dos; solo cambia el sentido."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "¿Qué tipo de riesgo NO afecta a la rentabilidad esperada según el CAPM?",
+      "opts": [
+        "El sistemático.",
+        "El de mercado.",
+        "El diversificable.",
+        "Ninguno: todo riesgo se remunera."
+      ],
+      "correct": 2,
+      "justification": "El riesgo diversificable se elimina gratis diversificando, así que el mercado no paga prima por él. Solo cuenta la beta."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "¿Qué es la prima de riesgo del mercado en el CAPM?",
+      "opts": [
+        "La rentabilidad del activo libre de riesgo.",
+        "La diferencia entre la rentabilidad esperada del mercado y la tasa libre de riesgo.",
+        "La rentabilidad de un activo menos volátil que el mercado.",
+        "La tasa de descuento de los proyectos de la empresa."
+      ],
+      "correct": 1,
+      "justification": "RM − rf: lo que el mercado paga por asumir el riesgo de la cartera de mercado (β = 1)."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "Entre los inconvenientes empíricos del CAPM se encuentra que:",
+      "opts": [
+        "La rentabilidad esperada crece con la beta, pero más despacio de lo que predice el modelo.",
+        "La rentabilidad esperada no guarda ninguna relación con la beta.",
+        "El modelo exige conocer el riesgo específico de cada título.",
+        "El modelo solo sirve para empresas que no reparten dividendos."
+      ],
+      "correct": 0,
+      "justification": "Es lo que recogen las diapositivas: la relación existe pero es más plana; además, el tamaño y el ratio valor de mercado/contable parecen influir. En las hipótesis, el activo libre no existe del todo y no se presta al mismo tipo al que se pide prestado."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "Según la teoría de valoración por arbitraje (APT), la prima de riesgo esperada de un título depende de:",
+      "opts": [
+        "Su beta respecto a la cartera de mercado únicamente.",
+        "La prima de riesgo de cada factor macroeconómico y la sensibilidad del título a cada factor.",
+        "Su riesgo específico.",
+        "Su sensibilidad al consumo de los inversores."
+      ],
+      "correct": 1,
+      "justification": "r − rf = b1(rfactor1 − rf) + b2(rfactor2 − rf) + … El ruido específico se diversifica. La d) es el CAPM de consumo."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "El CAPM de consumo mide el riesgo de un título por:",
+      "opts": [
+        "Su sensibilidad a la cartera de mercado.",
+        "Su sensibilidad a los cambios en el consumo de los inversores.",
+        "Su desviación típica.",
+        "Su sensibilidad a varios factores macroeconómicos."
+      ],
+      "correct": 1,
+      "justification": "La rentabilidad esperada debería moverse con la beta de consumo en lugar de con la beta de mercado."
+    },
+    {
+      "tema": "Tema 5 · CAPM, beta y SML",
+      "q": "Según el CAPM aplicado a decisiones de inversión, un proyecto se acepta cuando:",
+      "opts": [
+        "Su TIR supera la tasa libre de riesgo.",
+        "Su TIR supera rf + βproyecto·(RM − rf), es decir, queda por encima de la SML.",
+        "Su beta es menor que 1.",
+        "Su TIR supera el coste medio de capital de la empresa, sea cual sea su riesgo."
+      ],
+      "correct": 1,
+      "justification": "La tasa exigida depende del riesgo del propio proyecto. Usar siempre el coste de capital de la empresa (d) lleva a errores con proyectos que no son de riesgo medio."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "[Relación P42] rD = 12 %, βE = 1,5, rf = 10 %, RM = 18 %, D/V = 0,5. Rentabilidad de los fondos propios, beta de la deuda, rentabilidad de los activos y beta de los activos:",
+      "opts": [
+        "15 %; 0,50; 20 %; 1,500",
+        "22 %; 0,25; 17 %; 0,875",
+        "22 %; 0,30; 10 %; 0,500",
+        "22 %; 0,30; 10 %; 1,000"
+      ],
+      "correct": 1,
+      "justification": "rE = 10 + 1,5·8 = 22 %; βD = (12 − 10)/8 = 0,25; rA = 0,5·12 + 0,5·22 = 17 %; βA = 0,5·0,25 + 0,5·1,5 = 0,875."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "[Relación P43] Cuando se usa una única tasa de descuento para todos los flujos de un proyecto se supone implícitamente:",
+      "opts": [
+        "Que la beta del proyecto permanece constante durante toda su vida.",
+        "Que el riesgo acumulado no aumenta a una tasa constante con el tiempo.",
+        "Que los flujos más cercanos son más arriesgados.",
+        "Las respuestas a), b) y c) son correctas."
+      ],
+      "correct": 0,
+      "justification": "Una sola tasa supone beta constante: el riesgo se acumula a ritmo constante y los flujos lejanos son más arriesgados."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "[Relación P44] Z, S.A.: D = 150, E = 150, βD = 0,3, rM = 16 %, rf = 4 %, rA = 22 %. Si sustituye 15 de fondos propios por deuda y βD pasa a 0,4:",
+      "opts": [
+        "La rentabilidad de los activos pasa a ser aproximadamente 16,867 %.",
+        "La rentabilidad de la deuda pasa a ser aproximadamente 7,6 %.",
+        "La rentabilidad de los fondos propios pasa a ser aproximadamente 38,13 %.",
+        "Las respuestas a), b) y c) son falsas."
+      ],
+      "correct": 2,
+      "justification": "rA no cambia (22 %). rD nueva = 4 + 0,4·12 = 8,8 % (7,6 % era la antigua). rE = 22 + (165/135)(22 − 8,8) = 38,13 %."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "[Relación P45] Si la empresa aumenta la proporción de deuda sobre capital propio, todo lo demás constante:",
+      "opts": [
+        "La beta del activo debería aumentar.",
+        "El coste de capital debe aumentar porque sube la prima de mercado.",
+        "El riesgo de mercado del capital propio y de la deuda no se ve afectado.",
+        "Ninguna de las anteriores es correcta."
+      ],
+      "correct": 3,
+      "justification": "βA y rA no cambian (mismos activos), la prima de mercado no depende de la empresa, y las betas de la deuda y del capital sí suben."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "[Relación P46] Flujos de 150 (año 1) y 225 (año 2); rf = 5 %, β = 2, RM = 15 %. Indique la afirmación INCORRECTA:",
+      "opts": [
+        "El equivalente cierto del flujo del año 1 es 178,57 euros.",
+        "El coste de capital del proyecto es del 25 %.",
+        "El equivalente cierto del flujo del año 2 es 158,76 euros.",
+        "El ratio equivalente cierto/flujo del año 1 es del 84 %."
+      ],
+      "correct": 0,
+      "justification": "r = 5 + 2·10 = 25 %. EC1 = 150·1,05/1,25 = 126 (no 178,57, que es la fórmula al revés). EC2 = 225·(1,05/1,25)² = 158,76. 126/150 = 84 %."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "Si aumenta la deuda en la estructura de capital y los activos no cambian:",
+      "opts": [
+        "rA sube, rD sube y rE baja.",
+        "rA no cambia, rD sube y rE sube.",
+        "rA baja, rD no cambia y rE sube.",
+        "rA, rD y rE no cambian."
+      ],
+      "correct": 1,
+      "justification": "Mismo riesgo económico: rA constante. Obligacionistas y accionistas soportan más riesgo: rD y rE suben."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "Si una empresa se financia exclusivamente con fondos propios:",
+      "opts": [
+        "rA = rE y βA = βE.",
+        "rA > rE.",
+        "rA = rD.",
+        "La beta del activo es siempre 1."
+      ],
+      "correct": 0,
+      "justification": "Cada acción es una parte alícuota del negocio: valor, riesgo y rentabilidad del negocio coinciden con los de las acciones."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "[Relación P47] La beta de las acciones de las empresas del sector es 1,6 con D/E = 0,4 y βD = 0. Con rf = 5 % y prima de mercado del 10 %, la rentabilidad exigida al proyecto es aproximadamente:",
+      "opts": [
+        "21,0 %",
+        "16,43 %",
+        "19,86 %",
+        "11,43 %"
+      ],
+      "correct": 1,
+      "justification": "Desapalancar: βA = βE·E/V = 1,6/1,4 = 1,143. rA = 5 + 1,143·10 = 16,43 %. El 19,86 % es la rE de la empresa con D/E = 0,3."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "Un proyecto de riesgo medio tiene un 5 % de probabilidad de que no se autorice el producto (riesgo específico). Lo correcto es:",
+      "opts": [
+        "Añadir una prima de riesgo subjetiva a la tasa de descuento.",
+        "Corregir los flujos esperados con esa probabilidad y descontar a la tasa normal.",
+        "Usar la tasa libre de riesgo.",
+        "Ignorar ese riesgo porque es diversificable."
+      ],
+      "correct": 1,
+      "justification": "El riesgo específico no se remunera en la tasa, pero sí cambia el flujo esperado: E(C1) pasa de 1.000.000 a 950.000 y VA = 950.000/1,10 = 863.636,36."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "Respecto al apalancamiento operativo:",
+      "opts": [
+        "Más costes fijos implican una beta de los activos mayor.",
+        "Más costes fijos implican una beta de los activos menor.",
+        "Los costes fijos no influyen en la beta.",
+        "Solo influyen los costes variables."
+      ],
+      "correct": 0,
+      "justification": "βactivos = βingresos·(1 + VA costes fijos/VA activos): los costes fijos amplifican la variabilidad del BAIT."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "¿Qué son los flujos equivalentes ciertos?",
+      "opts": [
+        "Flujos ajustados por riesgo que se tratan como seguros y se descuentan a la tasa libre de riesgo.",
+        "Flujos sin descontar.",
+        "Flujos ajustados solo por inflación.",
+        "Flujos que se descuentan a la tasa ajustada al riesgo."
+      ],
+      "correct": 0,
+      "justification": "Ct/(1 + r)^t = ECt/(1 + rf)^t: primero se ajusta por riesgo y después por tiempo."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "Lauson S.A. se financia solo con fondos propios (rE = 14 %) y pasa a un 45 % de deuda al 9,5 % y 55 % de capital; tc = 25 %. Tras el cambio:",
+      "opts": [
+        "La rentabilidad exigida por el accionista será del 14 %.",
+        "El coste de oportunidad del capital será del 12,93 %.",
+        "El coste medio ponderado después de impuestos será del 17,68 %.",
+        "Ninguna de las anteriores es correcta."
+      ],
+      "correct": 3,
+      "justification": "rA sigue siendo 14 %. rE = 14 + (45/55)(14 − 9,5) = 17,68 % (no 14 %). CMPC = 0,45·9,5·0,75 + 0,55·17,68 = 12,93 %. Cada cifra está asignada al concepto equivocado."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "Cuando no se puede estimar la beta de un proyecto (la empresa no cotiza), lo aconsejable es:",
+      "opts": [
+        "Usar la tasa libre de riesgo.",
+        "Estimar bien los flujos y aproximar el riesgo con betas contables, movimientos cíclicos y apalancamiento operativo.",
+        "Usar siempre el coste medio de capital del sector.",
+        "Añadir una prima subjetiva al coste de capital."
+      ],
+      "correct": 1,
+      "justification": "Las diapositivas proponen analizar la ciclicidad (betas contables o del flujo de caja) y el efecto de los costes fijos."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "El coste de capital de la empresa es la tasa adecuada para:",
+      "opts": [
+        "Todos sus proyectos.",
+        "Los proyectos de riesgo medio, similares a los que ya realiza.",
+        "Solo los proyectos de alto riesgo.",
+        "Los proyectos financiados con deuda."
+      ],
+      "correct": 1,
+      "justification": "Aplicarlo a todos lleva a aceptar proyectos arriesgados malos y a rechazar proyectos seguros buenos."
+    },
+    {
+      "tema": "Tema 6 · Coste de capital y riesgo",
+      "q": "Activos 100; D = 40 (rD = 8 %), E = 60 (rE = 15 %). Se emiten 10 de capital para amortizar deuda y rD baja al 7,3 %. La nueva rE es:",
+      "opts": [
+        "15 %",
+        "14,3 %",
+        "12,2 %",
+        "16,1 %"
+      ],
+      "correct": 1,
+      "justification": "rA = 0,4·8 + 0,6·15 = 12,2 % y no cambia. 12,2 = 0,3·7,3 + 0,7·rE, luego rE = 14,3 %."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "[Relación P49] Indique la afirmación correcta:",
+      "opts": [
+        "La proposición I de MM dice que el apalancamiento no afecta a la riqueza del accionista, pero la II indica que su rentabilidad esperada crece al aumentar el endeudamiento, lo que se explica por el mayor riesgo que soporta.",
+        "La proposición I dice lo mismo, pero la II indica que la rentabilidad esperada del accionista crece a medida que disminuye el endeudamiento, por el mayor riesgo.",
+        "La proposición I dice lo mismo, pero la II indica que la rentabilidad crece al aumentar el endeudamiento, por el menor riesgo que soporta el accionista.",
+        "Las respuestas a), b) y c) son falsas."
+      ],
+      "correct": 0,
+      "justification": "rE = rA + D/E·(rA − rD): sube con el endeudamiento para compensar el mayor riesgo, y por eso la riqueza no cambia."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "[Relación P50] En un mercado como el de MM, rA = 8 %, D/V = 30 % y rD = 9 %. Podemos afirmar que:",
+      "opts": [
+        "Si aumenta D/E, la rentabilidad del capital propio crecerá proporcionalmente.",
+        "Si aumenta D/E, la rentabilidad del capital propio decrecerá proporcionalmente.",
+        "La rentabilidad del capital propio es independiente del endeudamiento.",
+        "Ninguna de las anteriores es correcta."
+      ],
+      "correct": 1,
+      "justification": "rE = 8 + D/E·(8 − 9): el diferencial es negativo, así que rE baja al aumentar D/E (con D/V = 30 %, rE = 7,57 %)."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "[Relación P51] De acuerdo con la Posición Tradicional:",
+      "opts": [
+        "rE crece con el endeudamiento, al principio menos que en MM y después más; rD es constante hasta cierto nivel y luego crece.",
+        "rE crece más que en MM para cualquier nivel de deuda; rD constante hasta cierto nivel y luego creciente.",
+        "rE crece menos que en MM; rD se mantiene constante siempre.",
+        "rE crece más que en MM para cualquier nivel de deuda; rD constante siempre."
+      ],
+      "correct": 0,
+      "justification": "Esa evolución hace que rA primero baje y luego suba: hay una estructura óptima."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "[Relación P53] El intercambio entre ahorros fiscales y costes de insolvencia determina la estructura óptima, que se alcanza cuando:",
+      "opts": [
+        "El VA del ahorro fiscal adicional es mayor que el aumento del VA de los costes de insolvencia.",
+        "El ahorro fiscal adicional es menor que el aumento del VA de los costes de insolvencia.",
+        "El ahorro fiscal adicional se compensa exactamente con el aumento del VA de los costes de insolvencia.",
+        "Las respuestas a), b) y c) son falsas."
+      ],
+      "correct": 2,
+      "justification": "Mientras el ahorro adicional sea mayor conviene endeudarse más; el óptimo es la igualdad (teoría del equilibrio)."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "[Relación P54] Cuando las empresas están endeudadas:",
+      "opts": [
+        "A accionistas y obligacionistas les interesa sustituir proyectos por otros de alto riesgo.",
+        "A accionistas y obligacionistas les interesa sustituir proyectos por otros de bajo riesgo.",
+        "Accionistas y obligacionistas son indiferentes al riesgo de los proyectos, por la proposición I.",
+        "Ninguna de las anteriores."
+      ],
+      "correct": 3,
+      "justification": "Sus intereses se oponen: el accionista prefiere más riesgo (su acción es una opción de compra) y el obligacionista menos."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "[Relación P55] Una empresa con deuda de 100 (contable) que vence en un año acomete un proyecto muy arriesgado (20 € con 5 % o 10 € con 95 %) con VAN esperado de −12 €. Indique la correcta:",
+      "opts": [
+        "Es la mejor decisión: favorece a accionistas y obligacionistas.",
+        "No es la mejor: favorece a los obligacionistas pero perjudica a los accionistas.",
+        "No es la mejor: favorece a los accionistas pero no a los obligacionistas, porque probablemente no habrá recursos para amortizar la deuda.",
+        "Ninguna de las anteriores es correcta."
+      ],
+      "correct": 2,
+      "justification": "Juego 1 (traslado de riesgo): sube la volatilidad y con ella el valor de la opción del accionista, a costa de la deuda."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Según Modigliani y Miller, en una economía sin impuestos, el endeudamiento:",
+      "opts": [
+        "Aumenta el valor de la empresa.",
+        "No afecta al valor de la empresa.",
+        "Disminuye el valor de la empresa.",
+        "Aumenta el beneficio neto y por tanto el valor."
+      ],
+      "correct": 1,
+      "justification": "Proposición I: VL = VU. El inversor puede replicar o deshacer el endeudamiento por su cuenta."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Indique la afirmación FALSA sobre la proposición I de MM:",
+      "opts": [
+        "Financiarse con deuda en lugar de recursos propios no influye en el valor de mercado de la empresa.",
+        "Financiarse con deuda en lugar de recursos propios no influye en el coste de capital de la empresa.",
+        "La elección entre deuda a corto y a largo plazo influye en el valor de la empresa.",
+        "Financiarse con deuda en lugar de recursos propios no influye en el coste medio ponderado de capital."
+      ],
+      "correct": 2,
+      "justification": "Según MM I ninguna decisión de financiación (tampoco el plazo de la deuda) cambia el valor: depende solo de los flujos operativos."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Indique la afirmación FALSA:",
+      "opts": [
+        "La proposición I permite analizar por separado las decisiones de inversión y de financiación.",
+        "Según la proposición I, el valor depende exclusivamente del VA de los flujos de caja de los proyectos.",
+        "La proposición II supone que rE crece de forma constante con el endeudamiento.",
+        "La proposición II supone que el apalancamiento financiero no influye en el riesgo de las acciones."
+      ],
+      "correct": 3,
+      "justification": "Precisamente porque el apalancamiento aumenta el riesgo de las acciones, rE crece con D/E."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "En el contexto de MM sin impuestos y con deuda, indique la correcta:",
+      "opts": [
+        "Ninguna de las otras afirmaciones es correcta.",
+        "La rentabilidad requerida a los fondos propios es igual al CMPC.",
+        "La tasa para descontar los flujos de caja libres es la rentabilidad requerida a los fondos propios.",
+        "La rentabilidad requerida a los fondos propios es igual al coste de oportunidad del capital."
+      ],
+      "correct": 0,
+      "justification": "Con deuda, rE > rA. Sin impuestos el CMPC es igual a rA, que es la tasa de los flujos libres; ninguna de las tres igualdades se cumple."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Según los tradicionalistas, existe una estructura financiera óptima porque:",
+      "opts": [
+        "No se cumple la proposición II pero sí la I.",
+        "Se cumplen las proposiciones I y II.",
+        "No se cumple la proposición I.",
+        "Ninguna de las anteriores."
+      ],
+      "correct": 2,
+      "justification": "Si el coste de capital cambia con el endeudamiento, el valor también cambia: la proposición I no se cumple."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "De acuerdo con la Posición Tradicional:",
+      "opts": [
+        "No existe una estructura financiera óptima.",
+        "La estructura óptima es la que minimiza el coste de capital.",
+        "El coste del endeudamiento es siempre decreciente.",
+        "Ninguna de las anteriores."
+      ],
+      "correct": 1,
+      "justification": "Minimizar rA equivale a maximizar V. El coste de la deuda es constante y luego creciente."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Los tradicionalistas explican la evolución de rE (más lenta que en MM al principio y más rápida después) porque:",
+      "opts": [
+        "Con poca deuda los accionistas apenas perciben el riesgo; a partir de cierto nivel lo perciben mucho.",
+        "Con poca deuda los accionistas perciben mucho el riesgo y después dejan de valorarlo.",
+        "No se basan en el riesgo que perciben los accionistas.",
+        "Ninguna de las anteriores."
+      ],
+      "correct": 0,
+      "justification": "Es la justificación de la diapositiva de la posición tradicional."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "¿Qué beneficio fiscal tiene la deuda?",
+      "opts": [
+        "Los intereses son fiscalmente deducibles.",
+        "Los dividendos tributan menos.",
+        "Los intereses son opcionales.",
+        "La deuda no tiene coste fiscal."
+      ],
+      "correct": 0,
+      "justification": "Ahorro fiscal anual = Tc·rD·D. Por eso, con impuestos, el valor aumenta con la deuda: V = VFP + VA(AF)."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Una empresa mantiene permanentemente una deuda de 1.000 al 8 %, con Tc = 35 %. El valor actual de sus ahorros fiscales es:",
+      "opts": [
+        "28",
+        "80",
+        "350",
+        "1.000"
+      ],
+      "correct": 2,
+      "justification": "AF anual = 0,35·0,08·1.000 = 28; VA = 28/0,08 = 350 = Tc·D."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Indique la afirmación correcta:",
+      "opts": [
+        "El VA de los ahorros fiscales es un activo con valor para la empresa.",
+        "El VA de los ahorros fiscales es un pasivo para la empresa.",
+        "El VA de los ahorros fiscales es el coste de los fondos ajenos por la tasa impositiva.",
+        "Las tres anteriores son correctas."
+      ],
+      "correct": 0,
+      "justification": "V = VFP + VA(AF): es un activo más. La c) confunde el ahorro anual (rD·Tc·D) con su VA (Tc·D)."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "¿Cuál de estas actuaciones NO crea valor para los accionistas de una empresa muy endeudada y próxima a la insolvencia?",
+      "opts": [
+        "Repartir un dividendo líquido.",
+        "Liquidar todos los activos e invertir la tesorería en letras del Tesoro.",
+        "Renovar la deuda con un plazo mayor.",
+        "Ninguna de las medidas interesa al accionista."
+      ],
+      "correct": 1,
+      "justification": "Liquidar y comprar letras elimina la volatilidad (el valor de su opción) y asegura el cobro a los obligacionistas. El dividendo y alargar el plazo sí le benefician."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "En una empresa en situación de insolvencia financiera:",
+      "opts": [
+        "A los accionistas no les interesa un dividendo líquido porque descapitaliza la empresa.",
+        "A los accionistas les interesa un dividendo líquido: las consecuencias negativas las soportan sobre todo los obligacionistas.",
+        "Los accionistas aportarían capital sin reparos para proyectos de bajo riesgo.",
+        "A los accionistas les interesan los proyectos de bajo riesgo y aportarían capital para ellos."
+      ],
+      "correct": 1,
+      "justification": "El dividendo saca valor antes de que lo cobren los acreedores. Para proyectos seguros, el accionista se niega a aportar (juego 2)."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Según la teoría de opciones aplicada a la insolvencia, el capital propio de una empresa endeudada equivale a:",
+      "opts": [
+        "Una opción de venta sobre los activos.",
+        "Una opción de compra sobre los activos, con precio de ejercicio igual a la deuda.",
+        "Una combinación de opciones de compra y de venta.",
+        "Una obligación sin riesgo."
+      ],
+      "correct": 1,
+      "justification": "E = máx(V − D; 0). Por eso al accionista le conviene aumentar la volatilidad de V (juego 1)."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Los costes de insolvencia financiera dependen de:",
+      "opts": [
+        "La probabilidad de insolvencia y la magnitud de los costes si se produce.",
+        "Solo del tipo impositivo.",
+        "Solo del valor contable de la deuda.",
+        "Del reparto de dividendos."
+      ],
+      "correct": 0,
+      "justification": "Incluyen costes directos (legales) e indirectos (vender activos baratos, financiación difícil, abandonar proyectos)."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "Con impuestos, un aumento del endeudamiento de la empresa implica:",
+      "opts": [
+        "Una reducción del CMPC por ser más barata la financiación ajena que la propia.",
+        "Ninguna de las otras afirmaciones es correcta.",
+        "Un aumento del CMPC por el efecto fiscal del endeudamiento.",
+        "Una reducción del CMPC por ser mayor el ahorro fiscal por los intereses de la deuda."
+      ],
+      "correct": 3,
+      "justification": "Que la deuda sea más barata no reduce el coste por sí solo (rE sube y lo compensa, MM). Lo que baja el CMPC es el factor (1 − Tc) del ahorro fiscal."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "¿Qué ocurre con el coste medio ponderado de capital en el nivel óptimo de endeudamiento?",
+      "opts": [
+        "Aumenta rápidamente.",
+        "Se minimiza.",
+        "Permanece constante.",
+        "Se vuelve irrelevante."
+      ],
+      "correct": 1,
+      "justification": "El nivel óptimo es el que minimiza el coste de capital y maximiza el valor."
+    },
+    {
+      "tema": "Tema 7 · Política de endeudamiento",
+      "q": "[Relación P52] Modigliani S.A. (sin deuda, acciones valen 500) y Miller S.A. (idéntica, con 400 de deuda sin riesgo al 10 %). Sin impuestos, el capital propio de Miller vale:",
+      "opts": [
+        "500",
+        "400",
+        "100",
+        "140"
+      ],
+      "correct": 2,
+      "justification": "MM I: VMiller = VModigliani = 500, luego EMiller = 500 − 400 = 100."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "[Relación P56] Un proyecto de I+D tiene riesgo económico y financiero distintos a los demás de la empresa. ¿Qué CMPC aconsejaría usar?",
+      "opts": [
+        "El CMPC histórico de la empresa.",
+        "El CMPC promedio de la industria.",
+        "El coste de oportunidad del capital ofrecido por activos de riesgo equivalente.",
+        "Ninguna de las anteriores."
+      ],
+      "correct": 3,
+      "justification": "Criterio dudoso. El coste de oportunidad del capital (c) solo recoge el riesgo económico; si el riesgo financiero también cambia hay que apalancarlo con la estructura del proyecto (MM II) y recalcular el CMPC. Por eso la d) es la más defendible. Si el riesgo financiero fuera el mismo, sería la c)."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "[Relación P57] Indique la correcta sobre el VA de los ahorros fiscales de la deuda de un proyecto:",
+      "opts": [
+        "Es mayor con deuda fija que con deuda reequilibrada, porque con esta última los ahorros tienen menor riesgo.",
+        "Es mayor con deuda fija que con deuda reequilibrada, porque con esta última los ahorros tienen mayor riesgo.",
+        "Es menor con deuda fija que con deuda reequilibrada, porque con esta última los ahorros tienen mayor riesgo.",
+        "Ninguna de las anteriores es correcta."
+      ],
+      "correct": 1,
+      "justification": "Deuda fija: AF a rD. Reequilibrada: AF tan arriesgados como los activos, a rA > rD. Menor tasa, mayor VA."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "[Relación P58] Indique la correcta:",
+      "opts": [
+        "El VAN descontado al CMPC después de impuestos coincide con el VAA de deuda fija.",
+        "El VAN descontado al CMPC después de impuestos coincide con el VAA de deuda reequilibrada.",
+        "El método del CMPC es válido tanto para deuda fija como para deuda reequilibrada.",
+        "El método del CMPC solo es válido con deuda fija."
+      ],
+      "correct": 1,
+      "justification": "El CMPC supone D/V constante (deuda reequilibrada). Si solo hay ahorros fiscales, coincide con el VAA de esa hipótesis."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "Descontar los flujos de un proyecto al CMPC después de impuestos supone que el proyecto:",
+      "opts": [
+        "Tiene el mismo riesgo económico que la empresa y mantiene su misma proporción de deuda durante toda su vida.",
+        "Se financia solo con fondos propios.",
+        "Tiene un riesgo económico distinto al de la empresa.",
+        "Se financia con una deuda fija que se va amortizando."
+      ],
+      "correct": 0,
+      "justification": "Mismo riesgo económico y mismo riesgo financiero (D/V constante, deuda reequilibrada)."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "El valor actual ajustado (VAA) de un proyecto es:",
+      "opts": [
+        "El VAN descontado al CMPC.",
+        "El VAN del caso base (todo fondos propios) más el VA de los efectos de la financiación.",
+        "El VAN descontado a la rentabilidad de la deuda.",
+        "El VAN menos los intereses de la deuda."
+      ],
+      "correct": 1,
+      "justification": "VAA = VAN caso base + VA ahorros fiscales − costes de emisión − costes de insolvencia + préstamos subvencionados…"
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "En el VAA, con la hipótesis de deuda fija, los ahorros fiscales por intereses se descuentan a:",
+      "opts": [
+        "La rentabilidad de los activos rA.",
+        "La rentabilidad de la deuda rD.",
+        "El CMPC.",
+        "La tasa libre de riesgo."
+      ],
+      "correct": 1,
+      "justification": "Con deuda fija su variabilidad es baja, como la de la deuda: se descuentan a rD. Con deuda reequilibrada, a rA."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "¿Cómo afectan los gastos de emisión o formalización de la deuda al VAA?",
+      "opts": [
+        "No afectan, porque son un coste financiero.",
+        "Lo reducen: se restan (netos de impuestos si son deducibles).",
+        "Lo aumentan por su ahorro fiscal.",
+        "Solo afectan al VAN del caso base."
+      ],
+      "correct": 1,
+      "justification": "Reducen el dinero disponible. En los problemas de la relación se restan en t = 0 netos de impuestos: −g·D·(1 − tc)."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "Un préstamo subvencionado (a un tipo inferior al de mercado) en el VAA:",
+      "opts": [
+        "No crea valor.",
+        "Crea valor respecto a las empresas que no acceden a él.",
+        "Destruye valor.",
+        "Solo afecta a los impuestos."
+      ],
+      "correct": 1,
+      "justification": "Es uno de los efectos positivos de la financiación que recoge el VAA."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "Sangría: D = 50 y E = 75 (valores de mercado), rD = 8 %, rE = 14,6 %, tc = 35 %. Su CMPC después de impuestos es:",
+      "opts": [
+        "11,96 %",
+        "10,84 %",
+        "12,00 %",
+        "9,42 %"
+      ],
+      "correct": 1,
+      "justification": "CMPC = 0,65·8 %·0,4 + 14,6 %·0,6 = 10,84 %. El 11,96 % sería rA (sin el efecto fiscal)."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "Empresa con D/V = 40 %, rD = 6 %, rE = 12,4 %, tc = 35 %. Un proyecto con el mismo riesgo económico se financiará con un 20 % de deuda (rD sigue en 6 %). Su CMPC ajustado es:",
+      "opts": [
+        "9,00 %",
+        "9,84 %",
+        "9,42 %",
+        "10,80 %"
+      ],
+      "correct": 2,
+      "justification": "1) rA = 0,4·6 + 0,6·12,4 = 9,84 %. 2) rE = 9,84 + 0,25·(9,84 − 6) = 10,80 %. 3) CMPC = 0,65·0,2·6 + 0,8·10,80 = 9,42 %."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "Respecto a la relación entre el CMPC después de impuestos y rA:",
+      "opts": [
+        "El CMPC es mayor que rA.",
+        "El CMPC es menor que rA por el ahorro fiscal de los intereses.",
+        "Son siempre iguales.",
+        "El CMPC no depende de la estructura de capital."
+      ],
+      "correct": 1,
+      "justification": "rA = rD·D/V + rE·E/V; el CMPC multiplica rD por (1 − tc), así que es menor."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "¿Deben incluirse en el CMPC los costes de las fuentes de financiación a corto plazo?",
+      "opts": [
+        "Siempre.",
+        "Se admite no incluirlas cuando son realmente temporales.",
+        "Nunca, aunque sean permanentes.",
+        "Solo si su coste es mayor que el de la deuda a largo."
+      ],
+      "correct": 1,
+      "justification": "Las diapositivas lo admiten para la financiación temporal; los demás pasivos circulantes se restan del activo circulante (fondo de maniobra)."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "[Relación P65] Préstamo de 10.250 al 5 % amortizable al final del tercer año (sistema americano), tc = 30 %, deuda fija. El VA de los ahorros fiscales es aproximadamente:",
+      "opts": [
+        "418,70",
+        "461,25",
+        "512,50",
+        "153,75"
+      ],
+      "correct": 0,
+      "justification": "Intereses 512,50/año; AF = 0,3·512,50 = 153,75; VA = 153,75·a(3; 5 %) = 153,75·2,7232 = 418,70."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "Una comisión de apertura de 300 € deducible, con tc = 30 % y otros beneficios en la empresa, reduce el VAA en:",
+      "opts": [
+        "300",
+        "210",
+        "90",
+        "0, porque es un coste financiero"
+      ],
+      "correct": 1,
+      "justification": "−300·(1 − 0,3) = −210, en t = 0 (así cuadra la solución del problema 65)."
+    },
+    {
+      "tema": "Tema 8 · CMPC y valor actual ajustado",
+      "q": "En un problema de VAA, ¿cómo se tratan los intereses y la devolución del préstamo al calcular el VAN del caso base?",
+      "opts": [
+        "Se restan de los flujos de caja.",
+        "No entran: el caso base supone financiación solo con fondos propios; los efectos de la deuda van aparte.",
+        "Se suman a los flujos.",
+        "Solo se restan los intereses."
+      ],
+      "correct": 1,
+      "justification": "El VAN básico se calcula como en el Tema 4 y a rA; la deuda solo aparece en los ahorros fiscales y en los gastos de formalización."
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+% =====================================================================
+\clearpage
+\bloque{Tema 5}{Carteras: Markowitz y carteras mixtas}{Problemas 26 a 35 · rentabilidad y riesgo de carteras, cartera de mínimo riesgo, diversificación y endeudamiento a la tasa libre de riesgo}
+% =====================================================================
+
+\begin{clave}[Las cuatro fórmulas de este bloque]
+\begin{itemize}
+  \item Dos títulos: $E(R_P)=x_1E(R_1)+x_2E(R_2)$ \quad
+        $\sigma^2(R_P)=x_1^2\sigma_1^2+x_2^2\sigma_2^2+2x_1x_2\rho_{12}\sigma_1\sigma_2$.
+  \item Mínimo riesgo (derivar e igualar a cero): $x_1^{*}=\dfrac{\sigma_2^2-\rho_{12}\sigma_1\sigma_2}{\sigma_1^2+\sigma_2^2-2\rho_{12}\sigma_1\sigma_2}$.
+  \item $N$ títulos iguales: $\sigma^2(R_P)=\dfrac{VM}{N}+CM\left(1-\dfrac1N\right)$, con $CM=\rho\,\sigma^2$. Si $N\to\infty$, $\sigma^2(R_P)\to CM$.
+  \item Cartera mixta ($x_1$ en el activo libre, $x_2$ en la cartera $S$): $E(R_P)=x_1r_f+x_2E(R_S)$ y
+        $\sigma(R_P)=x_2\,\sigma(R_S)$. Endeudarse es $x_1<0$ y $x_2>1$.
+\end{itemize}
+\end{clave}
+
+% ---------------------------------------------------------------------
+\problema{26}{Cambiar obligaciones por letras del Tesoro}{Test · Tema 5 · solución de clase}
+
+\begin{enunciado}{26}
+Un determinado inversor posee la siguiente combinación de activos financieros: un 50\,\% de su presupuesto se encuentra
+invertido en obligaciones de empresa que ofrecen una rentabilidad del 8\,\%, con una desviación típica del 6\,\% y el
+50\,\% restante en una cartera de acciones con una rentabilidad del 12\,\% y una desviación típica del 10\,\%, siendo la
+correlación entre acciones y obligaciones de 0,2. Actualmente se está planteando la posibilidad de modificar su
+estrategia, de modo que desea invertir en una combinación de acciones como las anteriores y de letras del tesoro (cuya
+rentabilidad esperada es del 5\,\%). Si el inversor no desea alterar el riesgo asumido, determine cuál sería la
+composición adecuada de esta nueva cartera, operando en tanto por uno, e indique la opción correcta:
+\begin{opciones}
+  \item Al inversor no le interesa alterar la estrategia porque, para el mismo nivel de riesgo, obtendría una
+        rentabilidad de, aproximadamente, un 9,4\,\%, inferior a la actual.
+  \item Al inversor no le interesa el cambio de estrategia porque, para el mismo nivel de riesgo, obtendría una
+        rentabilidad de, aproximadamente, un 8,5\,\%, menor que la actual.
+  \item No es posible formar una cartera de acciones y letras del tesoro sin alterar el riesgo asumido por el inversor.
+  \item Las respuestas a), b) y c) son falsas
+\end{opciones}
+\end{enunciado}
+
+\paso{1. Cartera actual}
+$E(R_P)=0{,}5\cdot8\,\%+0{,}5\cdot12\,\%=10\,\%$\\
+$\sigma^2(R_P)=0{,}5^2\cdot0{,}06^2+0{,}5^2\cdot0{,}10^2+2\cdot0{,}5\cdot0{,}5\cdot0{,}2\cdot0{,}06\cdot0{,}10=0{,}004
+\Rightarrow\sigma(R_P)=6{,}32\,\%$
+
+\paso{2. Nueva cartera con el mismo riesgo}
+Las letras no tienen riesgo, así que $\sigma(R_P)=x_S\cdot\sigma(R_S)$: $\;0{,}0632=x_S\cdot0{,}10\Rightarrow x_S=63{,}2\,\%$ en
+acciones y $x_L=36{,}8\,\%$ en letras.\\
+$E(R_P)=0{,}368\cdot5\,\%+0{,}632\cdot12\,\%=9{,}43\,\%$.
+
+\begin{solucion}
+\textbf{a)}. Con el mismo riesgo (6,32\,\%) la nueva cartera rinde un 9,4\,\%, menos que el 10\,\% actual: no interesa
+cambiar. Las letras son el activo de menor rentabilidad; sustituir con ellas las obligaciones manteniendo el riesgo
+total empeora la cartera.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{27}{Cartera de mínimo riesgo con dos acciones}{Test · Tema 5 · solución de clase}
+
+\begin{enunciado}{27}
+Un inversor busca formar una cartera invirtiendo en los títulos A y B, cuyas características son las siguientes:
+acción A, rentabilidad media 5,75 y desviación típica 6; acción B, rentabilidad media 7 y desviación típica 8. El
+coeficiente de correlación entre ambos títulos es de 0,4. Con esta información, indique cuál de las siguientes
+afirmaciones es correcta:
+\begin{opciones}
+  \item Si el inversor pretende minimizar el riesgo de su cartera, ésta debería estar compuesta en un 27,27\,\% por el
+        título A y en un 72,72\,\% por el título B.
+  \item Si el inversor pretende minimizar el riesgo de su cartera, ésta debería estar compuesta al 100\,\% por el
+        título A, ya que es el que incorpora un menor riesgo.
+  \item Si el inversor pretende minimizar el riesgo de su cartera, ésta debería estar compuesta en un 72,72\,\% por el
+        título A y en un 27,27\,\% por el título B.
+  \item Las respuestas a), b) y c) son falsas.
+\end{opciones}
+\end{enunciado}
+
+\paso{Derivar la varianza}
+Con $x_B=1-x_A$: $\sigma^2(R_P)=0{,}06^2x_A^2+0{,}08^2(1-x_A)^2+2x_A(1-x_A)\cdot0{,}4\cdot0{,}06\cdot0{,}08
+=0{,}00616\,x_A^2-0{,}00896\,x_A+0{,}0064$.\\
+$\dfrac{d\sigma^2}{dx_A}=0{,}01232\,x_A-0{,}00896=0\Rightarrow x_A=0{,}7273$ (la segunda derivada, 0,01232, es
+positiva: es un mínimo). Con la fórmula directa: $x_A^{*}=\frac{0{,}0064-0{,}00192}{0{,}0036+0{,}0064-0{,}00384}=0{,}7273$.
+
+\begin{solucion}
+\textbf{c)}: 72,73\,\% en A y 27,27\,\% en B. La b) es la trampa: diversificar con un título algo más arriesgado
+reduce el riesgo por debajo del de A, porque $\rho<1$.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{28}{Cien acciones idénticas}{Test · Tema 5 · ley de la covarianza media}
+
+\begin{enunciado}{28}
+Todas las acciones de una cartera tienen una desviación típica de 0,5 y una correlación con las demás de 0,3. La
+desviación típica de las rentabilidades de esta cartera, sabiendo que tiene la misma cuantía invertida en 100 acciones,
+tomaría un valor aproximado de:
+\begin{opciones}
+  \item 0,50 \item 0,250 \item 0,277 \item Las respuestas a), b) y c) son falsas
+\end{opciones}
+\end{enunciado}
+
+$VM=0{,}5^2=0{,}25$; \ $CM=0{,}3\cdot0{,}25=0{,}075$.\quad
+$\sigma^2(R_P)=\frac{0{,}25}{100}+0{,}075\left(1-\frac1{100}\right)=0{,}0025+0{,}07425=0{,}07675\Rightarrow\sigma=0{,}2770$.
+
+\begin{solucion}
+\textbf{c)} 0,277. Con 100 títulos la varianza ya está casi en la covarianza media ($\sqrt{0{,}075}=0{,}274$): el riesgo
+que queda es el sistemático.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{29}{Veinte acciones, cartera mixta y beta}{Problema · Tema 5}
+
+\begin{enunciado}{29}
+Suponga que un inversor tiene una cartera en la que se ha invertido el mismo porcentaje en 20 acciones. Todos estos
+títulos tienen una desviación típica del 38\,\% y el coeficiente de correlación entre cada par de acciones es de 0,2. La
+tasa libre de riesgo es del 5\,\%. SE PIDE:
+a) Calcule la varianza y desviación típica de esta cartera. \textit{SOL: $\sigma(R_p)=18{,}62\,\%$}.
+b) Suponga que el inversor quiere formar una cartera mixta, de forma que el 50\,\% de su presupuesto lo invierta en la
+cartera con riesgo descrita en el enunciado y el 50\,\% restante en el activo libre de riesgo. Calcule la desviación
+típica de la nueva cartera. \textit{SOL: $\sigma(R_p)=9{,}31\,\%$}.
+c) Suponga que el inversor se endeuda en una cantidad equivalente al 25\,\% de su presupuesto inicial para invertir el
+total disponible en la cartera descrita en el enunciado. Calcule la desviación típica de la cartera.
+\textit{SOL: $\sigma(R_p)=23{,}27\,\%$}.
+d) Considere que formamos una cartera totalmente diversificada de acciones como las descritas. Si la beta media de las
+acciones que componen esta cartera es de 1,2, indique cuál sería la desviación típica aproximada de la rentabilidad
+del mercado. \textit{SOL: $\sigma(R_M)=14{,}16\,\%$}.
+\end{enunciado}
+
+\paso{a) Ley de la covarianza media}
+$VM=0{,}38^2=0{,}1444$; \ $CM=0{,}2\cdot0{,}1444=0{,}02888$.\\
+$\sigma^2(R_P)=\frac{0{,}1444}{20}+0{,}02888\cdot\frac{19}{20}=0{,}00722+0{,}027436=\mathbf{0{,}034656}\Rightarrow
+\sigma(R_P)=\mathbf{18{,}62\,\%}$.
+
+\paso{b) 50\,\% libre de riesgo}
+$\sigma(R_P)=x_S\,\sigma(R_S)=0{,}5\cdot18{,}62\,\%=\mathbf{9{,}31\,\%}$.
+
+\paso{c) Endeudarse el 25\,\%}
+$x_{rf}=-0{,}25$ y $x_S=1{,}25$: \ $\sigma(R_P)=1{,}25\cdot18{,}62\,\%=\mathbf{23{,}27\,\%}$.
+
+\paso{d) Cartera totalmente diversificada}
+Con $N\to\infty$ solo queda la covarianza media: $\sigma(R_P)=\sqrt{0{,}02888}=16{,}99\,\%$, todo riesgo de mercado. Para
+una cartera diversificada $\sigma(R_P)=\beta_P\,\sigma(R_M)$, así que $\sigma(R_M)=16{,}99\,\%/1{,}2=\mathbf{14{,}16\,\%}$.
+
+\begin{solucion}
+$\sigma^2=0{,}0347$ y $\sigma=18{,}62\,\%$; \ 9,31\,\%; \ 23,27\,\%; \ $\sigma(R_M)=14{,}16\,\%$.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{30}{Qué riesgo importa al añadir un título}{Test · Tema 5}
+
+\begin{enunciado}{30}
+Cuando se considera la posibilidad de añadir un título a una cartera bien diversificada, el inversor se interesa:
+\begin{opciones}
+  \item En aquellas proporciones del riesgo del título que se pueden diversificar.
+  \item En aquellas proporciones del riesgo del título que no se pueden diversificar.
+  \item En la totalidad del riesgo del título.
+  \item En la calificación crediticia de la empresa emisora.
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{b)}. En una cartera bien diversificada el riesgo específico desaparece; lo que aporta el título es su riesgo de
+mercado, medido por su beta.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{31}{Endeudarse para invertir en renta variable}{Problema · Tema 5 · cartera mixta}
+
+\begin{enunciado}{31}
+Determinada empresa invierte en una cartera de renta variable cuya rentabilidad anual esperada es del 15\,\%, y cuyo
+riesgo, medido por la desviación típica, es del 16\,\% anual. Las letras del Tesoro ofrecen un tipo de interés del 5\,\%,
+siendo éste, además, el tipo al que la banca presta el dinero. Se pide:
+a) Rentabilidad y riesgo de una cartera mixta si, ante una previsible subida bursátil, decide endeudarse por una
+cantidad igual a su riqueza inicial, invirtiendo todo el presupuesto en la cartera de renta variable.
+\textit{SOL: $E(R_p)=25\,\%$; $\sigma(R_p)=32\,\%$}.
+b) Si en las condiciones del apartado anterior la empresa consigue, a través de una selección más efectiva de títulos
+basada en el CAPM, elevar la rentabilidad de la cartera de renta variable hasta el 20\,\%, ¿cuál sería la variación en
+la rentabilidad de la cartera mixta ante variaciones en la rentabilidad de la cartera de renta variable?
+\textit{SOL: $\Delta(\text{Rentabilidad})=1{,}2$}.
+\end{enunciado}
+
+\paso{a) Endeudarse el 100\,\%}
+$x_{rf}=-1$, $x_S=2$: \ $E(R_P)=-1\cdot5\,\%+2\cdot15\,\%=\mathbf{25\,\%}$; \ $\sigma(R_P)=2\cdot16\,\%=\mathbf{32\,\%}$.
+
+\paso{b) Si la renta variable pasa a rendir el 20\,\%}
+$E(R_P)=-5\,\%+2\cdot20\,\%=35\,\%$. En puntos, la cartera mixta sube 10 puntos cuando la renta variable sube 5 (el doble,
+por el apalancamiento $x_S=2$). La solución mide la variación \emph{relativa}:
+$\dfrac{(35-25)/25}{(20-15)/15}=\dfrac{40\,\%}{33{,}3\,\%}=\mathbf{1{,}2}$.
+
+\begin{trampa}[Qué significa el 1,2]
+Es una elasticidad: si la rentabilidad de la renta variable sube un 33,3\,\% (de 15 a 20), la de la cartera mixta sube
+un 40\,\% (de 25 a 35). En puntos porcentuales la sensibilidad es 2. Si el examen pregunta así, da las dos lecturas.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\problema{32}{Cartera asesorada y frontera eficiente}{Problema · Tema 5 · solución de clase}
+
+\begin{enunciado}{32}
+Un inversor es asesorado por una sociedad de analistas financieros para formar la siguiente cartera compuesta por dos
+clases de títulos con las siguientes especificaciones: título A, $E(R_i)=11{,}5\,\%$, $\sigma(R_i)=5\,\%$, $x_i=90\,\%$;
+título B, $E(R_i)=15\,\%$, $\sigma(R_i)=8\,\%$, $x_i=10\,\%$. Sabiendo que el coeficiente de correlación entre ambas clases
+de títulos es $-0{,}2$, aplique razonadamente el modelo de selección de carteras de Markowitz en los siguientes
+supuestos: a) Rentabilidad y riesgo de dicha cartera. b) En el supuesto anterior, calcule la proporción de sendos
+títulos para que el riesgo de la cartera sea mínimo. c) Recalcule las magnitudes del primer punto respecto de la nueva
+cartera obtenida y explique razonadamente cuál de las dos carteras es preferible.
+\end{enunciado}
+
+\begin{trampa}[La solución de clase usa $\rho=+0{,}2$]
+El enunciado dice $\rho=-0{,}2$, pero las cifras de la solución de clase (varianza 0,002233, $x_A=76{,}71\,\%$) salen con
+$\rho=+0{,}2$. Abajo tienes las dos; en el examen usa el signo que ponga tu enunciado. El método y la conclusión son los
+mismos.
+\end{trampa}
+
+\paso{a) Cartera propuesta}
+$E(R_P)=0{,}9\cdot11{,}5\,\%+0{,}1\cdot15\,\%=11{,}85\,\%$\\
+$\sigma^2(R_P)=0{,}9^2\cdot0{,}05^2+0{,}1^2\cdot0{,}08^2+2\cdot0{,}9\cdot0{,}1\cdot\rho\cdot0{,}05\cdot0{,}08$
+
+\paso{b) Mínimo riesgo}
+$x_A^{*}=\dfrac{\sigma_B^2-\rho\,\sigma_A\sigma_B}{\sigma_A^2+\sigma_B^2-2\rho\,\sigma_A\sigma_B}$
+
+\begin{center}\small
+\begin{tabularx}{0.86\textwidth}{@{}L R R@{}}
+\headrow \thead{Magnitud} & \thead{Enunciado ($\rho=-0{,}2$)} & \thead{Clase ($\rho=+0{,}2$)}\\
+a) $\sigma^2(R_P)$ & 0,001945 & 0,002233\\
+\rowcolor{mist} a) $\sigma(R_P)$ & 4,41\,\% & 4,73\,\%\\
+b) $x_A^{*}$ / $x_B^{*}$ & 68,57\,\% / 31,43\,\% & 76,71\,\% / 23,29\,\%\\
+\rowcolor{mist} c) $E(R_P)$ & 12,60\,\% & 12,32\,\%\\
+c) $\sigma(R_P)$ & 3,82\,\% & 4,59\,\%\\
+\end{tabularx}
+\end{center}
+
+\begin{solucion}
+c) La cartera de mínimo riesgo es preferible: tiene \textbf{más rentabilidad y menos riesgo} que la propuesta, así que
+la domina. La cartera del asesor queda \textbf{fuera de la frontera eficiente} (por debajo de ella).
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{33}{Endeudarse el 75\,\%}{Problema · Tema 5 · cartera mixta}
+
+\begin{enunciado}{33}
+Determinada empresa invierte en una cartera de renta variable cuya rentabilidad anual esperada es del 18\,\%, y cuyo
+riesgo, medido por la desviación típica, es del 25\,\% anual. Las letras del Tesoro ofrecen un tipo de interés del 5\,\%,
+siendo éste, además, el tipo al que la banca presta el dinero. Se pide: calcular la rentabilidad y el riesgo de una
+cartera mixta si, ante una previsible subida bursátil, decide endeudarse por una cantidad igual al 75\,\% de su riqueza
+inicial, invirtiendo todo el presupuesto en la cartera de renta variable.
+\textit{SOL: $E(R_p)=27{,}75\,\%$; $\sigma(R_p)=43{,}75\,\%$}.
+\end{enunciado}
+
+$x_{rf}=-0{,}75$ y $x_S=1{,}75$: \ $E(R_P)=-0{,}75\cdot5\,\%+1{,}75\cdot18\,\%=\mathbf{27{,}75\,\%}$; \
+$\sigma(R_P)=1{,}75\cdot25\,\%=\mathbf{43{,}75\,\%}$.
+
+% ---------------------------------------------------------------------
+\problema{34}{OHL, Santander y BBVA}{Problema · Tema 5 · solución de clase}
+
+\begin{enunciado}{34}
+Suponga que un inversor tiene 100 acciones de OHL, 100 de Santander y 100 acciones de BBVA. Los datos de estas acciones
+son: OHL, cotización 16,97\eur, rentabilidad esperada 10,25\,\%, desviación típica 38,62\,\%; Santander, 5,216\eur,
+4,09\,\%, 37,96\,\%; BBVA, 5,27\eur, 4,26\,\%, 27,69\,\%. La tasa libre de riesgo es del 4,5\,\% y los coeficientes de
+correlación son: OHL-Santander 0,2; OHL-BBVA 0,15; Santander-BBVA 0,98. SE PIDE:
+a) Valor actual, rentabilidad esperada y desviación típica de la cartera de este inversor.
+\textit{SOL: VA $=2.745{,}60$\eur, $E(R_p)=7{,}93\,\%$; $\sigma(R_p)=28{,}85\,\%$}.
+b) Si en el momento actual, el inversor vende las 100 acciones de OHL, determine el valor, rentabilidad esperada y
+desviación típica de la nueva cartera. Compare las carteras de los apartados a) y b) y comente los resultados obtenidos.
+\textit{SOL: VA $=1.048{,}60$\eur, $E(R_p)=4{,}18\,\%$; $\sigma(R_p)=32{,}64\,\%$}.
+c) Suponga ahora que, tras realizar la acción descrita en el apartado anterior, el inversor se endeuda a la tasa libre
+de riesgo en 1.048,60 euros (esto es, en un importe equivalente al 100\,\% del valor de su cartera), y los invierte en
+la cartera con riesgo del apartado b). Indique la rentabilidad y riesgo de esta cartera mixta y comente los resultados
+obtenidos. \textit{SOL: VA $=1.048{,}60$\eur, $E(R_p)=3{,}85\,\%$; $\sigma(R_p)=65{,}28\,\%$}.
+\end{enunciado}
+
+\paso{a) Tres títulos}
+Valor: $1.697+521{,}60+527=2.745{,}60$\eur. Pesos: $x_{OHL}=61{,}81\,\%$, $x_{SAN}=19{,}00\,\%$, $x_{BBVA}=19{,}19\,\%$.\\
+$E(R_P)=0{,}6181\cdot10{,}25+0{,}19\cdot4{,}09+0{,}1919\cdot4{,}26=\mathbf{7{,}93\,\%}$.\\
+$\sigma^2(R_P)=\sum x_i^2\sigma_i^2+2\sum_{i<j}x_ix_j\rho_{ij}\sigma_i\sigma_j=0{,}0832\Rightarrow\sigma(R_P)=\mathbf{28{,}85\,\%}$
+(seis términos: tres varianzas y tres covarianzas).
+
+\paso{b) Sin OHL}
+Valor 1.048,60\eur; pesos 49,74\,\% y 50,26\,\%. $E(R_P)=\mathbf{4{,}18\,\%}$;
+$\sigma^2(R_P)=0{,}4974^2\cdot0{,}3796^2+0{,}5026^2\cdot0{,}2769^2+2\cdot0{,}4974\cdot0{,}5026\cdot0{,}98\cdot0{,}3796\cdot0{,}2769=0{,}1065$,
+$\sigma(R_P)=\mathbf{32{,}64\,\%}$.
+
+\paso{c) Endeudarse el 100\,\% en la cartera b)}
+$E(R_P)=2\cdot4{,}18\,\%-4{,}5\,\%=\mathbf{3{,}85\,\%}$; \ $\sigma(R_P)=2\cdot32{,}64\,\%=\mathbf{65{,}28\,\%}$.
+
+\begin{solucion}
+b) Al vender OHL baja la rentabilidad y \textbf{sube} el riesgo: la cartera queda concentrada en dos bancos con
+$\rho=0{,}98$ y se pierde la diversificación. c) Es la peor estrategia: endeudarse al 4,5\,\% para invertir en una
+cartera que rinde menos (4,18\,\%) baja la rentabilidad y dobla el riesgo.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{35}{Alimentación y banca}{Problema · Tema 5 · solución de clase}
+
+\begin{enunciado}{35}
+Un fondo de inversión va a formar una cartera de valores invirtiendo en acciones del sector Alimentación y del sector
+Banca. Las acciones del sector Alimentación tienen una rentabilidad media esperada del 12\,\% y una desviación típica del
+5\,\%. Las acciones del sector Banca tienen una rentabilidad media esperada del 10\,\% y una desviación típica del 3\,\%.
+El coeficiente de correlación entre ambos sectores históricamente se situó en el $-0{,}3$.
+1. Utilizando el modelo de Markowitz calcule la rentabilidad y riesgo esperado de la cartera anterior para el caso que
+se invierta en el sector Alimentación 100, 70, 50, 30 y 0 por 100 del presupuesto total de la inversión.
+\textit{SOL: $E(R_p)=12\,\%$, 11,4\,\%, 11\,\%, 10,6\,\%, 10\,\%; $\sigma(R_p)=5\,\%$, 3,34\,\%, 2,5\,\%, 2,18\,\%, 3\,\%}.
+2. Calcular la proporción de los sectores Alimentación y Banca para la cual el riesgo de la cartera es mínimo. Determine
+la rentabilidad asociada al riesgo mínimo. \textit{SOL: $X_1=31{,}4\,\%$; $X_2=68{,}6\,\%$}.
+\end{enunciado}
+
+\begin{center}\small
+\begin{tabularx}{0.8\textwidth}{@{}L R R R R R@{}}
+\headrow \thead{$x_{Alim}$} & \thead{100\,\%} & \thead{70\,\%} & \thead{50\,\%} & \thead{30\,\%} & \thead{0\,\%}\\
+$E(R_P)$ & 12,00\,\% & 11,40\,\% & 11,00\,\% & 10,60\,\% & 10,00\,\%\\
+\rowcolor{mist} $\sigma(R_P)$ & 5,00\,\% & 3,34\,\% & 2,50\,\% & 2,18\,\% & 3,00\,\%\\
+\end{tabularx}
+\end{center}
+
+\paso{2. Mínimo riesgo}
+$x_A^{*}=\dfrac{0{,}03^2+0{,}3\cdot0{,}05\cdot0{,}03}{0{,}05^2+0{,}03^2+2\cdot0{,}3\cdot0{,}05\cdot0{,}03}=\dfrac{0{,}00135}{0{,}0043}=\mathbf{31{,}40\,\%}$
+y Banca 68,60\,\%.\\
+$E(R_P)=0{,}314\cdot12\,\%+0{,}686\cdot10\,\%=\mathbf{10{,}63\,\%}$ \ con \ $\sigma(R_P)=\mathbf{2{,}18\,\%}$.
+
+\begin{trampa}[Errata en la diapositiva de clase]
+La solución escribe $0{,}314\cdot5\,\%+0{,}686\cdot3\,\%$ (las desviaciones típicas), aunque el resultado que da, 10,63\,\%,
+es el correcto con las rentabilidades.
+\end{trampa}
+
+% =====================================================================
+\clearpage
+\bloque{Tema 5}{CAPM, beta y línea del mercado de valores}{Problemas 36 a 43 · riesgo sistemático, SML, títulos infravalorados y sobrevalorados, betas de deuda, de capital y de activos}
+% =====================================================================
+
+\problema{36}{La cartera de mercado como referencia}{Test · Tema 5}
+
+\begin{enunciado}{36}
+Determine cuál de las siguientes afirmaciones es correcta:
+\begin{opciones}
+  \item Si un inversor con tolerancia al riesgo pide prestado para invertir en renta variable es porque piensa asumir
+        sólo el riesgo de la cartera de mercado
+  \item En un mercado en el que todos los individuos tienen la misma información, la cartera con riesgo más
+        diversificada que los inversores considerarían como referencia para diseñar su estrategia de
+        rentabilidad-riesgo sería la cartera de mercado
+  \item Si un inversor con aversión al riesgo invierte parte de su presupuesto en la cartera de mercado y parte en
+        letras del tesoro, es porque piensa asumir sólo el riesgo de la cartera de mercado
+  \item La sensibilidad de una cartera de renta variable ante variaciones del mercado puede aproximarse por la varianza
+        de la rentabilidad de dicha cartera
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{b)}. a) Endeudarse supone asumir \emph{más} riesgo que el de mercado ($x_M>1$). c) Con letras asume
+\emph{menos} riesgo que el de mercado ($x_M<1$). d) La sensibilidad al mercado es la \textbf{beta}, no la varianza.
+\end{solucion}
+
+\problema{37}{Contribución de un título al riesgo}{Test · Tema 5}
+
+\begin{enunciado}{37}
+La contribución de un título al riesgo de una cartera bien diversificada:
+\begin{opciones}
+  \item Es directamente proporcional a la covarianza del rendimiento del título con el rendimiento del mercado.
+  \item Es directamente proporcional a la varianza del rendimiento del título.
+  \item Es directamente proporcional a la varianza del rendimiento del mercado.
+  \item Ninguna de las respuestas anteriores es cierta.
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{a)}. La contribución es $x_i\beta_i$ con $\beta_i=\mathrm{Cov}(R_i,R_M)/\sigma^2(R_M)$: depende de la covarianza
+con el mercado (y del peso). La varianza propia del título no cuenta, porque su parte específica se diversifica.
+\end{solucion}
+
+\problema{38}{Por debajo de la SML}{Test · Tema 5}
+
+\begin{enunciado}{38}
+Si un título tuviera una combinación de rendimiento esperado y de beta que se encontrase por debajo de la línea del
+mercado de valores (SML) significa que:
+\begin{opciones}
+  \item El título no pertenece a la cartera de mercado. \item Su precio de mercado es demasiado bajo.
+  \item Su precio de mercado es demasiado alto. \item Su precio de mercado no es relevante.
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{c)}. Ofrece menos rentabilidad de la que exige su beta: está \textbf{sobrevalorado} (se paga demasiado por él).
+Encima de la SML estaría infravalorado (precio demasiado bajo).
+\end{solucion}
+
+\problema{39}{Beta 2,5 frente a beta $-2{,}5$}{Test · Tema 5}
+
+\begin{enunciado}{39}
+Considere dos carteras: A) cartera con beta 2,5; B) cartera con beta $-2{,}5$. Indique cuál de las siguientes
+afirmaciones es correcta:
+\begin{opciones}
+  \item Ante una variación en la rentabilidad del mercado, la rentabilidad de la cartera A experimentaría variaciones
+        de mayor orden que las que experimentaría la de la cartera B.
+  \item Ante una variación en la rentabilidad del mercado, la rentabilidad de la cartera B experimentaría variaciones
+        de mayor orden que las que experimentaría la de la cartera A.
+  \item Ante una variación en la rentabilidad del mercado, las rentabilidades de las carteras A y B experimentarían
+        variaciones de idéntico orden.
+  \item Ante una variación en la rentabilidad del mercado, las rentabilidades de las carteras A y B no experimentarían
+        variación alguna.
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{c)}. El orden (la magnitud) de la variación es $|\beta|=2{,}5$ en las dos; solo cambia el sentido: A se mueve
+con el mercado y B al contrario.
+\end{solucion}
+
+\problema{40}{Dos acciones en equilibrio}{Test · Tema 5 · SML con dos puntos}
+
+\begin{enunciado}{40}
+La acción ``A'' tiene una beta de 0,5 y una rentabilidad esperada del 7\,\%. Por su parte, la acción ``B'' tiene una
+beta de 1,5 y una rentabilidad esperada del 15\,\%. Suponiendo que ambas acciones están en equilibrio, la rentabilidad
+del mercado y la prima por riesgo que corresponden a tal mercado serán, respectivamente:
+\begin{opciones}
+  \item 10,0\,\% y 5,0\,\% \item 10,0\,\% y 4,0\,\% \item 11,0\,\% y 8,0\,\% \item 11,0\,\% y 3,5\,\%
+\end{opciones}
+\end{enunciado}
+
+Las dos están sobre la SML: $7=r_f+0{,}5\,p$ y $15=r_f+1{,}5\,p$. Restando: $8=p$, así que la prima es 8\,\% y
+$r_f=3\,\%$. $R_M=r_f+p=11\,\%$.
+
+\begin{solucion}
+\textbf{c)} 11\,\% y 8\,\%.
+\end{solucion}
+
+\problema{41}{Cuatro preguntas del CAPM}{Test · Tema 5}
+
+\begin{enunciado}{41}
+Suponga que el tipo de interés sin riesgo es del 7\,\% y la rentabilidad esperada del mercado es del 15\,\%. En base al
+CAPM especifique cuál de los apartados expuestos da la respuesta correcta a las siguientes cuatro cuestiones. 1º) ¿Cuál
+es la prima por riesgo del mercado?; 2º) ¿Cuál será la rentabilidad exigida a una inversión con una beta de 1,25?; 3º)
+¿Si el mercado espera que una empresa ofrece una rentabilidad del 11\,\%, cuál será su beta?; 4º) ¿Si una inversión tiene
+una beta de 1,5 y una rentabilidad esperada del 20\,\%, tiene un VAN positivo o negativo?
+\begin{opciones}
+  \item 9\,\% / 15\,\% / 1,0 / VAN $>0$ \item 8\,\% / 14\,\% / 0,7 / VAN $<0$
+  \item 7\,\% / 15\,\% / 1,3 / VAN $<0$ \item 8\,\% / 17\,\% / 0,5 / VAN $>0$
+\end{opciones}
+\end{enunciado}
+
+1º) $15-7=8\,\%$. \ 2º) $7+1{,}25\cdot8=17\,\%$. \ 3º) $(11-7)/8=0{,}5$. \ 4º) exigida $7+1{,}5\cdot8=19\,\%<20\,\%$: la
+inversión rinde más de lo que exige su riesgo, VAN $>0$.
+
+\begin{solucion}
+\textbf{d)}.
+\end{solucion}
+
+\problema{42}{Betas de deuda, capital y activos}{Test · Tema 5--6}
+
+\begin{enunciado}{42}
+Determinada empresa se financia con una mezcla de deuda y capital propio. De esta empresa se dispone de la siguiente
+información: rentabilidad esperada de la deuda $=12\,\%$ anual; beta del capital propio $=1{,}5$; rentabilidad de las
+letras del Tesoro $=10\,\%$; rentabilidad del mercado $=18\,\%$; ratio de endeudamiento (deudas/valor de la empresa)
+$=0{,}5$. Según los datos anteriores, indique: 1) la rentabilidad esperada de los fondos propios; 2) la beta de la
+deuda; 3) la rentabilidad esperada de los activos; 4) la beta de los activos:
+\begin{opciones}
+  \item 1) 15\,\%; 2) 0,50; 3) 20\,\%; 4) 1,500 \item 1) 22\,\%; 2) 0,25; 3) 17\,\%; 4) 0,875
+  \item 1) 22\,\%; 2) 0,30; 3) 10\,\%; 4) 0,500 \item 1) 22\,\%; 2) 0,30; 3) 10\,\%; 4) 1,000
+\end{opciones}
+\end{enunciado}
+
+1) $r_E=10+1{,}5\cdot8=22\,\%$. \ 2) $12=10+\beta_D\cdot8\Rightarrow\beta_D=0{,}25$. \
+3) $r_A=0{,}5\cdot12+0{,}5\cdot22=17\,\%$. \ 4) $\beta_A=0{,}5\cdot0{,}25+0{,}5\cdot1{,}5=0{,}875$
+(comprobación: $10+0{,}875\cdot8=17\,\%$).
+
+\begin{solucion}
+\textbf{b)}.
+\end{solucion}
+
+\problema{43}{Una única tasa de descuento}{Test · Tema 6}
+
+\begin{enunciado}{43}
+Cuando utilizamos una única tasa de descuento para actualizar los flujos de caja de un determinado proyecto de inversión,
+estamos suponiendo implícitamente:
+\begin{opciones}
+  \item Que la beta del proyecto permanece constante a lo largo de toda la vida del proyecto.
+  \item Que el riesgo acumulado no aumenta a una tasa constante a medida que avanza el tiempo.
+  \item Que los flujos de caja más cercanos en el tiempo son más arriesgados, por tardar menos tiempo en percibirse.
+  \item Las respuestas a), b) y c) son correctas.
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{a)}. Una sola tasa supone beta constante y, por tanto, un riesgo que se acumula a ritmo constante: los flujos
+lejanos son \emph{más} arriesgados (sus equivalentes ciertos son proporcionalmente menores). Por eso b) y c) son falsas.
+\end{solucion}

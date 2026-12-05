@@ -1,0 +1,313 @@
+% =====================================================================
+%  DIRECCIÓN FINANCIERA (UGR) · Relación de problemas resuelta · P26–P65
+%  Fuente LaTeX del PDF publicado en
+%  public/ade/direccion-financiera/relacion-problemas-p2-resueltos.pdf
+%  Compilar:  ./compilar.sh   (pdflatex x2)
+% =====================================================================
+\documentclass[10pt,a4paper,twoside]{article}
+
+\usepackage[a4paper,top=25mm,bottom=22mm,inner=21mm,outer=19mm,
+            headheight=19pt,headsep=6.3mm,footskip=10mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\AtBeginDocument{\spanishplainpercent}
+\usepackage{sourceserifpro}
+\usepackage[scale=0.96]{sourcesanspro}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[final]{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,tabularx,colortbl,array,multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakall]{truncate}
+\usepackage{fontawesome5}
+\usepackage{needspace}
+\usepackage{xspace}
+\raggedbottom
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Identidad corporativa (idéntica a los apuntes)
+% ---------------------------------------------------------------------
+\definecolor{navy}{HTML}{0B2545}
+\definecolor{steel}{HTML}{13315C}
+\definecolor{slate}{HTML}{5B6B7F}
+\definecolor{mist}{HTML}{EEF2F6}
+\definecolor{rule}{HTML}{C9D3DE}
+\definecolor{gold}{HTML}{B88A1B}
+\definecolor{goldbg}{HTML}{FBF5E6}
+\definecolor{alert}{HTML}{A4243B}
+\definecolor{alertbg}{HTML}{FBEEF0}
+\definecolor{okgreen}{HTML}{2E7D5B}
+\definecolor{okbg}{HTML}{EDF6F1}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.3em}
+\setlist[itemize]{label={\color{steel}\scriptsize$\blacksquare$}}
+\setlist[enumerate]{label={\sffamily\bfseries\color{steel}\arabic*.}}
+
+% Notación oficial del Departamento
+\newcommand{\di}{)_{di}}
+\newcommand{\ai}{)_{ai}}
+\newcommand{\an}[2]{a_{\overline{#1}|#2}}
+\newcommand{\eur}{\,\text{€}\xspace}
+\newcommand{\paso}[1]{\par\smallskip{\sffamily\bfseries\color{steel}#1}\par\nopagebreak}
+
+% ---------------------------------------------------------------------
+%  Títulos
+% ---------------------------------------------------------------------
+\titleformat{\section}[block]
+  {\sffamily\bfseries\Large\color{navy}}
+  {}{0pt}{}[\vspace{2pt}{\color{gold}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+
+\newcommand{\bloque}[3]{%
+  \par\needspace{0.42\textheight}\vspace{6pt}
+  \phantomsection
+  \addcontentsline{toc}{part}{#1 · #2}%
+  \markboth{#1 · #2}{}%
+  \begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0pt,
+      left=12pt,right=12pt,top=14pt,bottom=14pt,boxrule=0pt,
+      borderline north={2.5pt}{0pt}{gold}]
+    {\sffamily\color{gold}\bfseries\small #1}\par\vspace{3pt}
+    {\sffamily\color{white}\bfseries\LARGE #2}\par\vspace{6pt}
+    {\sffamily\color{white!80!navy}\small #3}
+  \end{tcolorbox}\vspace{2pt}%
+}
+
+% Cabecera de problema: P# + título + etiquetas
+\newcommand{\problema}[3]{%
+  \needspace{16\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{section}{P#1 · #2}%
+  \section*{\textcolor{gold}{P#1}\enspace#2}%
+  \vspace{-6pt}{\sffamily\footnotesize\color{slate}#3}\par\vspace{2pt}%
+}
+
+% ---------------------------------------------------------------------
+%  Cajas
+% ---------------------------------------------------------------------
+\tcbset{base/.style={enhanced,breakable,arc=1.5pt,boxrule=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=7pt,after skip=7pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=white}}
+
+\newtcolorbox{enunciado}[1]{base,colback=mist,colframe=steel,
+  borderline west={3pt}{0pt}{steel},
+  title={\faFile*\ \ Enunciado oficial · Problema #1},colbacktitle=steel}
+\newtcolorbox{solucion}[1][Resultado]{base,colback=okbg,colframe=okgreen,
+  borderline west={3pt}{0pt}{okgreen},
+  title={\faCheckCircle\ \ #1},colbacktitle=okgreen}
+\newtcolorbox{clave}[1][Idea clave]{base,colback=goldbg,colframe=gold,
+  borderline west={3pt}{0pt}{gold},title={\faLightbulb\ \ #1},
+  colbacktitle=gold}
+\newtcolorbox{trampa}[1][Ojo]{base,colback=alertbg,colframe=alert,
+  borderline west={3pt}{0pt}{alert},title={\faExclamationTriangle\ \ #1},
+  colbacktitle=alert}
+
+% Opciones de test
+\newenvironment{opciones}{\begin{enumerate}[label={\sffamily\bfseries\color{steel}\alph*)},
+  leftmargin=1.6em,itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+
+% Tablas
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{Q}{>{\raggedleft\arraybackslash}p{1.95cm}}
+\newcolumntype{N}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\thead}[1]{\leavevmode\sffamily\bfseries\color{white}#1}
+\newcommand{\headrow}{\rowcolor{steel}}
+\newcommand{\totrow}{\rowcolor{goldbg}}
+\renewcommand{\arraystretch}{1.18}
+
+% Línea temporal de flujos: \flujos[ancho por periodo]{n}{t/s/texto,...}
+%   s = p (cobro, flecha hacia arriba) · s = n (pago, flecha hacia abajo)
+\newcommand{\flujos}[3][1.9]{%
+\begin{tikzpicture}[x=#1cm,font=\sffamily\scriptsize]
+  \draw[slate,line width=0.7pt,-{Stealth[length=2mm]}] (-0.35,0) -- (#2+0.55,0);
+  \foreach \t in {0,...,#2}{\draw[slate] (\t,0.07) -- (\t,-0.07);
+    \node[slate,fill=white,inner sep=1pt] at (\t,-0.28) {$t=\t$};}
+  \foreach \t/\s/\v in {#3}{%
+    \if\s p
+      \draw[okgreen,line width=1pt,-{Stealth[length=2mm]}] (\t,0.12) -- (\t,0.85)
+        node[above,align=center,text=okgreen!70!black]{\v};
+    \else
+      \draw[alert,line width=1pt,-{Stealth[length=2mm]}] (\t,-0.45) -- (\t,-1.15)
+        node[below,align=center,text=alert]{\v};
+    \fi}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+%  Cabeceras y pies
+% ---------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[LE]{\sffamily\footnotesize\bfseries\color{navy}\thepage\hspace{1.2em}%
+  \mdseries\color{slate}\truncate{0.78\textwidth}{Dirección Financiera · Relación de problemas resuelta P26–P65}}
+\fancyhead[RO]{\sffamily\footnotesize\color{slate}\truncate{0.78\textwidth}{\leftmark}%
+  \hspace{1.2em}\bfseries\color{navy}\thepage}
+\fancyfoot[C]{\sffamily\scriptsize\color{slate!80}repasaYA · Grado en ADE · Universidad de Granada}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+\hypersetup{pdftitle={Dirección Financiera · Relación de problemas resuelta (P26–P65)},
+  pdfauthor={repasaYA},pdfsubject={Segundo parcial · UGR}}
+
+\makeatletter
+\renewcommand{\l@part}[2]{\vspace{5pt}\noindent
+  {\sffamily\bfseries\color{navy}#1\hfill\color{steel}#2}\par}
+\renewcommand{\l@section}{\@dottedtocline{1}{1.2em}{2.4em}}
+\setcounter{tocdepth}{1}
+\makeatother
+
+% =====================================================================
+\begin{document}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  PORTADA
+% ---------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-128mm]current page.north east);
+  \fill[gold] ([yshift=-128mm]current page.north west) rectangle ([yshift=-130mm]current page.north east);
+  \node[anchor=north west,text width=150mm,align=left] at ([xshift=24mm,yshift=-30mm]current page.north west)
+   {\sffamily\color{gold}\bfseries\large DIRECCIÓN FINANCIERA\\[2pt]
+    \color{white!75!navy}\mdseries\normalsize Grado en ADE · Facultad de CC.~Económicas y Empresariales · UGR};
+  \node[anchor=north west,text width=160mm,align=left] at ([xshift=24mm,yshift=-62mm]current page.north west)
+   {\sffamily\color{white}\bfseries\fontsize{34}{38}\selectfont Relación de problemas\\[4pt]
+    \fontsize{17}{21}\selectfont\mdseries Resuelta · Problemas 26 a 65 · Temas 5 a 8};
+  \node[anchor=north west,text width=150mm,align=left] at ([xshift=24mm,yshift=-104mm]current page.north west)
+   {\sffamily\color{white!80!navy}\small Segundo parcial: carteras, CAPM, coste de capital, política de endeudamiento,\\
+    CMPC y valor actual ajustado, con la forma de resolver de las soluciones de clase.};
+\end{tikzpicture}
+
+\vspace*{118mm}
+
+\begin{minipage}[t]{0.47\textwidth}
+{\sffamily\bfseries\color{navy}Contenido}\par\vspace{3pt}
+{\color{gold}\rule{\linewidth}{1pt}}\par\vspace{2pt}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{steel}}l L@{}}
+P26--P35 & Markowitz y carteras mixtas\\
+P36--P43 & CAPM, beta y SML\\
+P44--P48 & Coste de capital y tasa de descuento\\
+P49--P55 & Modigliani-Miller, posición tradicional e insolvencia\\
+P56--P58 & CMPC frente a VAA\\
+P59--P65 & Proyectos con financiación (CMPC y VAA)
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+{\sffamily\bfseries\color{navy}Cómo usar este documento}\par\vspace{3pt}
+{\color{gold}\rule{\linewidth}{1pt}}\par\vspace{2pt}
+\small
+\begin{itemize}[leftmargin=1.1em]
+  \item \textcolor{steel}{\textbf{Azul}}: enunciado oficial. Intenta resolverlo antes de seguir leyendo.
+  \item \textcolor{okgreen}{\textbf{Verde}}: resultado final, para comprobar.
+  \item \textcolor{gold}{\textbf{Ámbar}}: la idea que hay que llevarse.
+  \item \textcolor{alert}{\textbf{Rojo}}: erratas, discrepancias con la solución de clase y criterios dudosos.
+  \item La página 2 trae la plantilla de soluciones y el método.
+\end{itemize}
+\end{minipage}
+
+\vfill
+{\sffamily\scriptsize\color{slate}
+Enunciados de la Relación de Problemas de Dirección Financiera 2025/26 (Departamento de Economía Financiera y
+Contabilidad, UGR). Resoluciones siguiendo las soluciones de clase (P26, P27, P32, P34, P35 y P48) y las presentaciones
+de los Temas 5--8. Todas las cifras se han recalculado y las soluciones que da el enunciado (P29, P31, P33--P35, P47,
+P48, P52, P60, P61 y P63--P65) cuadran al céntimo salvo donde se indica.\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  PLANTILLA DE SOLUCIONES + MÉTODO + ÍNDICE
+% ---------------------------------------------------------------------
+\markboth{Plantilla de soluciones}{}
+\section*{Plantilla de soluciones}
+\addcontentsline{toc}{part}{Plantilla de soluciones}
+
+\begingroup\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{0.75cm} L >{\leavevmode\sffamily\bfseries\color{navy}}p{0.75cm} L@{}}
+\headrow \thead{P} & \thead{Solución} & \thead{P} & \thead{Solución}\\
+P26 & a) ($\sigma=6{,}32\,\%$; $x_S=63{,}2\,\%$; $E=9{,}4\,\%$) & P46 & a) es la incorrecta\\
+\rowcolor{mist}
+P27 & c) 72,73\,\% A y 27,27\,\% B & P47 & $r_A=16{,}43\,\%$; $r_E=19{,}86\,\%$\\
+P28 & c) 0,277 & P48 & $VAN_{2012}=5.455.950{,}54$; $VAN_{2010}=1.538.354{,}75$\\
+\rowcolor{mist}
+P29 & 18,62\,\%; 9,31\,\%; 23,27\,\%; $\sigma_M=14{,}16\,\%$ & P49 & a)\\
+P30 & b) & P50 & b) ($r_A<r_D$: $r_E$ baja)\\
+\rowcolor{mist}
+P31 & 25\,\% y 32\,\%; variación relativa 1,2 & P51 & a)\\
+P32 & 11,85\,\%; mín.\ riesgo con $x_A=68{,}57\,\%$ (clase: 76,71\,\%) & P52 & $E_{Mi}=100$; 4\,\% de deuda y acciones de Miller\\
+\rowcolor{mist}
+P33 & 27,75\,\% y 43,75\,\% & P53 & c)\\
+P34 & 7,93/28,85\,\%; 4,18/32,64\,\%; 3,85/65,28\,\% & P54 & d)\\
+\rowcolor{mist}
+P35 & $x_A=31{,}4\,\%$; $E=10{,}63\,\%$; $\sigma=2{,}18\,\%$ & P55 & c)\\
+P36 & b) & P56 & d) (criterio dudoso, ver P56)\\
+\rowcolor{mist}
+P37 & a) & P57 & b)\\
+P38 & c) & P58 & b)\\
+\rowcolor{mist}
+P39 & c) & P59 & $VAN=73.282{,}26$ (CMPC 8,78\,\%)\\
+P40 & c) & P60 & $VAA_{DF}=-31.237{,}31$; ingresos 43.331,59\\
+\rowcolor{mist}
+P41 & d) & P61 & $\Delta VAA_{DF}=86.395{,}12$ $\Rightarrow$ sustituir\\
+P42 & b) & P62 & $VAN=-19.930{,}79$ (CMPC 15\,\%) $\Rightarrow$ no renovar\\
+\rowcolor{mist}
+P43 & a) & P63 & $\Delta VAA_{DF}=2.675.247{,}98$ $\Rightarrow$ ampliar\\
+P44 & c) 38,13\,\% & P64 & RM.3500 (CAE 723.864,99); $VAA_{DF}=1.432.429{,}07$\\
+\rowcolor{mist}
+P45 & d) & P65 & VAN básico 536,39; $VAA=745{,}08$\\
+\end{tabularx}
+\endgroup
+
+\begin{clave}[Método común a los proyectos con financiación (P59--P65)]
+\begin{enumerate}
+  \item \textbf{VAN básico} (caso base): flujos como en el Tema 4, \emph{sin intereses ni devolución del préstamo},
+        descontados a $r_A$ (coste de oportunidad del capital).
+  \item \textbf{Efectos de la financiación} (VAA): $+$VA de los ahorros fiscales $AF_i=t_c\cdot\text{Intereses}_i$ y
+        $-$gastos de formalización netos de impuestos en $t=0$: $-g\cdot D\,(1-t_c)$.
+  \item Deuda \textbf{fija} (plan de amortización pactado): los $AF$ se descuentan a $r_D$.
+        Deuda \textbf{reequilibrada} ($D/V$ constante): se descuentan a $r_A$, y equivale a descontar los flujos al
+        CMPC después de impuestos.
+  \item \textbf{Método de la tasa ajustada}: $VAN$ con $CMPC=r_D(1-t_c)\frac{D}{V}+r_E\frac{E}{V}$ y los mismos flujos
+        del caso base.
+\end{enumerate}
+\end{clave}
+
+\begin{trampa}[Convenciones comprobadas con las soluciones del enunciado]
+\begin{itemize}
+  \item Los \textbf{gastos de formalización} del préstamo (comisión de apertura, tramitación) se restan en $t=0$ netos
+        de impuestos: así cuadran P61, P63, P64 y P65.
+  \item El \textbf{fondo de maniobra operativo} es existencias $+$ clientes $-$ proveedores. La tesorería, las
+        inversiones financieras temporales, la deuda bancaria a c/p de carácter temporal y los proveedores de
+        inmovilizado \textbf{no} entran (P65 cuadra solo así).
+  \item Si el FM se recupera por un porcentaje de su valor contable, la pérdida es deducible:
+        $VR_{FM}=p\cdot FM+(1-p)\cdot FM\cdot t_c$.
+\end{itemize}
+\end{trampa}
+
+\clearpage
+\markboth{Índice}{}
+{\sffamily\bfseries\large\color{navy}Índice}\par
+{\color{gold}\rule{\linewidth}{1.2pt}}\par\vspace{2pt}
+\begingroup\small
+\makeatletter\@starttoc{toc}\makeatother
+\endgroup
+
+\input{p2/rel_t5}
+\input{p2/rel_t6}
+\input{p2/rel_t7}
+\input{p2/rel_t8}
+
+\end{document}

@@ -1,0 +1,442 @@
+% =====================================================================
+\clearpage
+\bloque{Tema 8}{Inversión y financiación: CMPC y VAA}{Problemas 56 a 65 · tasa ajustada (coste medio ponderado después de impuestos), valor actual ajustado, deuda fija y deuda reequilibrada}
+% =====================================================================
+
+\begin{clave}[Las dos formas de meter la financiación en el valor]
+\begin{itemize}
+  \item \textbf{Tasa ajustada}: descontar los flujos del caso base al $CMPC=r_D(1-t_c)\frac DV+r_E\frac EV$. Vale si el
+        proyecto tiene el \textbf{mismo riesgo económico y financiero} que la empresa y un $D/V$ constante (deuda
+        reequilibrada).
+  \item \textbf{VAA} $=$ VAN básico (todo fondos propios, a $r_A$) $+$ VA de los efectos de la financiación: ahorros
+        fiscales $(+)$, gastos de emisión $(-)$, préstamos subvencionados $(+)$\ldots
+  \item Deuda fija: $AF$ descontados a $r_D$. Deuda reequilibrada: $AF$ descontados a $r_A$. Como $r_D<r_A$, el VA de los
+        $AF$ es \textbf{mayor con deuda fija}.
+\end{itemize}
+\end{clave}
+
+\problema{56}{Proyecto de I+D con riesgos distintos}{Test · Tema 8 · criterio dudoso}
+
+\begin{enunciado}{56}
+Determinada empresa desea evaluar un nuevo proyecto de inversión en I\&D con riesgo económico y financiero diferentes al
+resto de los proyectos que tiene la empresa actualmente. ¿Qué Coste Medio Ponderado de Capital aconsejaría usted utilizar
+a su Director Financiero?
+\begin{opciones}
+  \item El CMPC histórico de la empresa.
+  \item El CMPC promedio que actualmente tiene la industria a la que pertenece la empresa.
+  \item El coste de oportunidad del capital o tasa de rentabilidad ofrecida en el mercado de capitales por activos de
+        riesgo equivalentes.
+  \item Ninguna de las anteriores.
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{d)}. a) y b) reflejan el riesgo de otros proyectos. La c) es el coste de oportunidad del capital ($r_A$ de
+activos de riesgo equivalente), que recoge solo el riesgo \textbf{económico}. Si el riesgo \textbf{financiero} también
+cambia, hay que partir de ese $r_A$, apalancarlo con la estructura del proyecto (MM II) y recalcular el CMPC: los tres
+pasos del Tema 8.
+\end{solucion}
+
+\begin{trampa}[Por qué es dudoso]
+En las apuntaciones de Wuolah aparece la c) con la nota ``no toca el riesgo financiero''. Según el Departamento, el coste
+de oportunidad del capital refleja ``exclusivamente el riesgo económico'', así que, si el enunciado subraya que el riesgo
+financiero también es distinto, la d) es la más defendible. Si en tu examen el riesgo financiero fuera el mismo, la
+respuesta sería la c).
+\end{trampa}
+
+\problema{57}{Deuda fija frente a reequilibrada}{Test · Tema 8}
+
+\begin{enunciado}{57}
+Indique cuál de las siguientes afirmaciones es correcta:
+\begin{opciones}
+  \item El valor actual de los ahorros fiscales derivados de la deuda que financia un determinado proyecto de inversión es
+        mayor si se asume la hipótesis de deuda fija que si se toma la de deuda reequilibrada. Ello se debe a que bajo
+        esta última, la corriente de ahorros fiscales futuros tiene un menor riesgo asociado
+  \item \ldots\ es mayor si se asume la hipótesis de deuda fija \ldots\ bajo esta última, la corriente de ahorros fiscales
+        futuros tiene un \textbf{mayor} riesgo asociado
+  \item \ldots\ es \textbf{menor} si se asume la hipótesis de deuda fija \ldots\ bajo esta última, la corriente de ahorros
+        fiscales futuros tiene un mayor riesgo asociado
+  \item Ninguna de las respuestas anteriores es correcta
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{b)}. Con deuda reequilibrada los ahorros fiscales varían con el valor del proyecto: son tan arriesgados como los
+activos y se descuentan a $r_A$. Con deuda fija se descuentan a $r_D<r_A$, así que su VA es mayor.
+\end{solucion}
+
+\problema{58}{Cuándo coinciden CMPC y VAA}{Test · Tema 8}
+
+\begin{enunciado}{58}
+Indique cuál de las siguientes afirmaciones es correcta:
+\begin{opciones}
+  \item El VAN de un proyecto obtenido descontando sus flujos esperados al coste medio ponderado de capital después de
+        impuestos debe coincidir con el VAA que se obtenga asumiendo la hipótesis de deuda fija, ya que ambos métodos
+        suponen las mismas hipótesis de partida
+  \item \ldots\ debe coincidir con el VAA que se obtenga asumiendo la hipótesis de \textbf{deuda reequilibrada}, ya que
+        ambos métodos suponen las mismas hipótesis de partida
+  \item Para obtener el valor de un proyecto teniendo en cuenta los efectos de su financiación, el método del descuento
+        al CMPC después de impuestos es válido tanto para la regla de deuda fija como para la de deuda reequilibrada
+  \item \ldots\ es válido sólo cuando se asume la regla de financiación de deuda fija
+\end{opciones}
+\end{enunciado}
+
+\begin{solucion}
+\textbf{b)}. El CMPC supone un $D/V$ constante, que es la hipótesis de deuda reequilibrada. Si solo hay ahorros fiscales,
+los dos métodos dan lo mismo.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{59}{Química Galatino: VAN al CMPC}{Problema · Tema 8 · tasa ajustada}
+
+\begin{enunciado}{59}
+La Compañía Química Galatino SA se plantea un nuevo proyecto en actividades de la misma naturaleza a las que viene
+realizando, que se iniciaría en 2023 y duraría 5 años. Requeriría una inversión inicial en dos máquinas de 160.500\eur,
+amortizables linealmente en 7 años (criterio admitido fiscalmente) con un valor residual contable de 3.000\eur al final
+de los 7 años, y una dotación inicial de fondo de maniobra de 50.000\eur. Cuenta de resultados previsional (2024--2028):
+ingresos 170.500, 190.000, 220.500, 240.000, 270.000; coste de las ventas 120.250, 130.300, 150.750, 160.800, 180.900;
+otros costes 3.000, 5.000, 1.000, 4.050, 7.000; gastos de puesta en marcha 8.000 en 2023. Balance previsional
+(2024--2028): activo corriente 10.000, 12.000, 22.500, 14.000, 14.500; pasivo corriente 3.500, 4.500, 13.500, 5.000,
+4.500. Además: a) los activos fijos pueden venderse al final de la vida del proyecto por 59.000\eur; b) el fondo de
+maniobra se recupera por el 80\,\% de su valor contable al final de los 5 años; c) tasa impositiva 25\,\%; d) coste de los
+recursos propios 11,75\,\%; e) el 50\,\% de la inversión en las máquinas se financia con un préstamo a 5 años al 5\,\%
+efectivo anual, sistema americano, y el resto de la inversión inicial necesaria, neta de impuestos, con fondos propios;
+f) la empresa reparte como dividendo el 60\,\% de sus beneficios. Suponiendo que la empresa tiene otros proyectos con
+beneficios, calcule para cada año: 1. La inversión inicial después de impuestos. 2. Los flujos netos de caja de la
+explotación después de impuestos. 3. El valor residual después de impuestos. 4. El VAN teniendo en cuenta la financiación,
+descontando al coste medio ponderado de capital después de impuestos.
+\end{enunciado}
+
+\paso{1. Inversión inicial (2023)}
+$C_0\di=160.500+8.000\,(1-0{,}25)+50.000=\mathbf{216.500}$\eur. Los gastos de puesta en marcha son deducibles: cuestan
+6.000 netos porque la empresa tiene otros beneficios.
+
+\paso{2. Flujos de la explotación}
+$CAF=(160.500-3.000)/7=22.500$. $Q_i\di=Q_i\ai(1-t_c)+CAF\cdot t_c$. FM $=$ AC $-$ PC; en 2023 vale los 50.000 de la
+dotación inicial.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}L R R R R R@{}}
+\headrow \thead{Concepto} & \thead{2024} & \thead{2025} & \thead{2026} & \thead{2027} & \thead{2028}\\
+$Q_i\ai$ (ingresos $-$ costes) & 47.250 & 54.700 & 68.750 & 75.150 & 82.100\\
+\rowcolor{mist} $Q_i\di$ & 41.062,50 & 46.650,00 & 57.187,50 & 61.987,50 & 67.200,00\\
+FM (AC $-$ PC) & 6.500 & 7.500 & 9.000 & 9.000 & 10.000\\
+\rowcolor{mist} $-\Delta FM$ & $+43.500$ & $-1.000$ & $-1.500$ & 0 & $-1.000$\\
+\totrow FNC de la explotación & 84.562,50 & 45.650,00 & 55.687,50 & 61.987,50 & 66.200,00\\
+\end{tabularx}
+\end{center}
+
+\paso{3. Valor residual (2028)}
+Valor contable de las máquinas: $160.500-5\cdot22.500=48.000$. Plusvalía $59.000-48.000=11.000$:
+$VR\di=59.000-11.000\cdot0{,}25=56.250$. FM: $0{,}8\cdot10.000+0{,}2\cdot10.000\cdot0{,}25=8.500$.
+$VR_5\di=\mathbf{64.750}$.
+
+\paso{4. CMPC y VAN}
+$D=0{,}5\cdot160.500=80.250$; $E=216.500-80.250=136.250$; $D/V=37{,}07\,\%$, $E/V=62{,}93\,\%$.\\
+$CMPC=0{,}3707\cdot5\,\%\cdot0{,}75+0{,}6293\cdot11{,}75\,\%=\mathbf{8{,}78\,\%}$.\\
+$VAN=-216.500+\frac{84.562{,}50}{1{,}0878}+\frac{45.650}{1{,}0878^2}+\frac{55.687{,}50}{1{,}0878^3}+\frac{61.987{,}50}{1{,}0878^4}
++\frac{66.200+64.750}{1{,}0878^5}=\mathbf{73.282{,}26}$\eur.
+
+\begin{solucion}
+$C_0\di=216.500$; FNC 84.562,50 / 45.650 / 55.687,50 / 61.987,50 / 66.200; $VR_5\di=64.750$;
+$VAN_{CMPC}=73.282{,}26$\eur $>0$: el proyecto crea valor.
+\end{solucion}
+
+\begin{trampa}[El salto del fondo de maniobra en 2024]
+Leído literalmente, el FM pasa de 50.000 (dotación inicial) a 6.500 en 2024, y la diferencia se libera ese año. Es el
+mismo criterio con el que cuadra la solución del P65 (dotación inicial y luego los niveles del balance). Ni los intereses
+ni el 60\,\% de dividendos entran en el VAN: la financiación ya está en el CMPC.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\problema{60}{VAA con préstamo francés}{Problema · Tema 8 · deuda fija}
+
+\begin{enunciado}{60}
+Una empresa se plantea comprar una nueva maquinaria de 90.000\eur, que supondrá un incremento inicial del fondo de
+maniobra de 2.000 euros. En lo sucesivo el fondo de maniobra no variará y se recuperará al final por su valor contable.
+Los ingresos por ventas serán de 30.000\eur anuales y los gastos de explotación de 15.000\eur. El inmovilizado se
+amortizará linealmente en 5 años con valor residual nulo. Se ha solicitado un préstamo por el 30\,\% del coste de la
+maquinaria, al 7\,\% anual, amortizable por sistema francés en 5 años. El coste de capital del proyecto si se financiara
+íntegramente con fondos propios es del 12\,\%. Impuesto de Sociedades 35\,\%. SE PIDE: a) Valor Actual Ajustado bajo la
+hipótesis de deuda fija. \textit{SOL: $VAA_{DF}=-31.237{,}31$}. b) Bajo la misma hipótesis, la cifra de ingresos anuales a
+partir de la cual interesaría acometer el proyecto. \textit{SOL: Ingresos $=432.331{,}67$}.
+\end{enunciado}
+
+\paso{a) VAN básico al 12\,\%}
+$C_0\di=90.000+2.000=92.000$. \ $Q\di=(30.000-15.000)(0{,}65)+18.000\cdot0{,}35=16.050$.\\
+$VAN_B=-92.000+16.050\cdot\an{5}{12\%}+\frac{2.000}{1{,}12^5}=-92.000+57.856{,}66+1.134{,}85=\mathbf{-33.008{,}49}$.
+
+\paso{Ahorros fiscales (préstamo de 27.000 al 7\,\%, francés)}
+Anualidad $=27.000\cdot\frac{0{,}07}{1-1{,}07^{-5}}=6.585{,}05$.
+\begin{center}\footnotesize
+\begin{tabularx}{0.9\textwidth}{@{}L R R R R R@{}}
+\headrow \thead{Año} & \thead{1} & \thead{2} & \thead{3} & \thead{4} & \thead{5}\\
+Intereses & 1.890,00 & 1.561,35 & 1.209,69 & 833,41 & 430,80\\
+\rowcolor{mist} $AF=0{,}35\cdot$Int. & 661,50 & 546,47 & 423,39 & 291,69 & 150,78\\
+VA al 7\,\% ($r_D$) & 618,22 & 477,31 & 345,61 & 222,53 & 107,50\\
+\end{tabularx}
+\end{center}
+$VA(AF)=1.771{,}18$ \quad $\Rightarrow$ \quad $VAA_{DF}=-33.008{,}49+1.771{,}18=\mathbf{-31.237{,}31}$\eur.
+
+\paso{b) Ingresos mínimos}
+Hay que compensar 31.237,31 con más ingresos: $\Delta I\cdot0{,}65\cdot\an{5}{12\%}=31.237{,}31\Rightarrow\Delta I=13.331{,}59$.
+Ingresos mínimos $=30.000+13.331{,}59=\mathbf{43.331{,}59}$\eur.
+
+\begin{trampa}[Errata en la solución del enunciado]
+El enunciado da 432.331,67\eur, que no tiene sentido (sería catorce veces la cifra actual). Es 43.331,6: sobra un dígito.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\problema{61}{Sustituir la maquinaria: VAA incremental}{Problema · Tema 8 · deuda fija}
+
+\begin{enunciado}{61}
+Una empresa se plantea sustituir la maquinaria con la que trabaja (que podría seguir usando los cinco años que quedan de
+proyecto) por otra que le ahorraría costes operativos. Ventas y gastos al contado; proyecto inicial financiado con fondos
+propios. Ventas anuales previstas: 1.000.000\eur; costes operativos (sin amortización): 650.000\eur. La máquina actual se
+amortiza 50.000\eur al año, quedaría totalmente amortizada al final del quinto año con valor residual nulo, se compró hace
+cinco años por 500.000\eur y podría venderse hoy por 325.000\eur. La nueva costaría hoy 750.000\eur, no altera el fondo de
+maniobra, se amortizaría linealmente en cinco años con un valor residual de 25.000\eur y ahorraría un 25\,\% de los costes
+operativos. Para la sustitución se tomaría un préstamo por la cuantía no cubierta con la venta neta de impuestos de la
+máquina actual, al 6\,\%, sistema francés, cinco años, con gastos de tramitación del 1\,\% del nominal pagados en efectivo.
+Impuesto de sociedades 35\,\%; cuotas de amortización deducibles; coste de oportunidad del capital 12\,\%. SE PIDE:
+1. Aconseje sobre la sustitución con el VAA (deuda fija). \textit{SOL: $\Delta VAA_{DF}=86.395{,}12$}. 2. Beneficio neto
+incremental de cada uno de los cinco años.
+\end{enunciado}
+
+\paso{Inversión incremental}
+Valor contable de la vieja: $500.000-5\cdot50.000=250.000$. Venta con plusvalía de 75.000:
+$VR_0\di=325.000-75.000\cdot0{,}35=298.750$. \ $\Delta C_0\di=750.000-298.750=\mathbf{451.250}$.
+
+\paso{Flujos incrementales}
+$CAF_{nueva}=(750.000-25.000)/5=145.000$, $\Delta CAF=95.000$; ahorro $=0{,}25\cdot650.000=162.500$.\\
+$\Delta Q\di=162.500\cdot0{,}65+95.000\cdot0{,}35=138.875$. \ $\Delta VR_5=25.000$ (sin plusvalía; la vieja valdría 0).\\
+$\Delta VAN_B=-451.250+138.875\cdot3{,}604776+\frac{25.000}{1{,}12^5}=-451.250+500.613{,}30+14.185{,}67=\mathbf{63.548{,}97}$.
+
+\paso{Financiación: préstamo de 451.250 al 6\,\% (francés)}
+\begin{center}\footnotesize
+\begin{tabularx}{0.9\textwidth}{@{}L R R R R R@{}}
+\headrow \thead{Año} & \thead{1} & \thead{2} & \thead{3} & \thead{4} & \thead{5}\\
+Intereses & 27.075,00 & 22.271,99 & 17.180,80 & 11.784,15 & 6.063,69\\
+\rowcolor{mist} $AF$ & 9.476,25 & 7.795,20 & 6.013,28 & 4.124,45 & 2.122,29\\
+VA al 6\,\% & 8.939,86 & 6.937,70 & 5.048,87 & 3.266,95 & 1.585,90\\
+\end{tabularx}
+\end{center}
+$VA(AF)=25.779{,}27$; gastos de tramitación netos: $-0{,}01\cdot451.250\cdot(1-0{,}35)=-2.933{,}13$.\\
+$\Delta VAA_{DF}=63.548{,}97+25.779{,}27-2.933{,}13=\mathbf{86.395{,}12}$\eur $\Rightarrow$ \textbf{conviene sustituir}.
+
+\paso{2. Beneficio neto incremental}
+$\Delta BAIT=162.500-95.000=67.500$ cada año; $\Delta BN=(67.500-\text{Int}_i)(1-0{,}35)$:
+\begin{center}\footnotesize
+\begin{tabularx}{0.9\textwidth}{@{}L R R R R R@{}}
+\headrow \thead{Año} & \thead{1} & \thead{2} & \thead{3} & \thead{4} & \thead{5}\\
+$\Delta BN$ & 26.276,25 & 29.398,20 & 32.707,48 & 36.215,31 & 39.933,60\\
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\problema{62}{Westwood Corp.: renovación al CMPC}{Problema · Tema 8 · tasa ajustada}
+
+\begin{enunciado}{62}
+Westwood Corp.\ estudia sustituir una máquina comprada hace 5 años por 150.000\eur (vida útil 10 años, valor residual
+fiscal nulo, amortización lineal), cuyo valor de mercado hoy es 15.000\eur, por otra de 180.000\eur que se amortizaría
+linealmente en 5 años con un valor residual contable de 30.000\eur (igual al de venta). La nueva aumentaría las ventas en
+22.000\eur anuales y reduciría los costes operativos en 20.000\eur. Requiere 10.000\eur adicionales de fondo de maniobra,
+constantes, recuperados en el año 5. El primer año la empresa recibiría una subvención a la explotación (ingreso) del 5\,\%
+del valor de la máquina nueva. Estructura de capital: 26\,\% recursos ajenos y 74\,\% propios, que no cambiará; se
+solicitará un crédito de 40.526\eur al 8\,\%, amortizable al vencimiento en el año 5. Datos: $r_A=12\,\%$; $r_f=4{,}45\,\%$;
+beta de las acciones 1,4; prima de mercado 10\,\%; $t_c=35\,\%$. En términos incrementales, calcule: 1. El beneficio neto
+de cada año. 2. La inversión inicial, flujos operativos y valor residual. 3. La tasa de descuento adecuada teniendo en
+cuenta la financiación. 4. El VAN por el método de la tasa ajustada, comentando su viabilidad.
+\end{enunciado}
+
+\paso{1. Beneficio neto incremental}
+$\Delta CAF=30.000-15.000=15.000$ (la vieja amortiza 15.000 durante los 5 años que le quedan). Subvención:
+$0{,}05\cdot180.000=9.000$ en el año 1. Intereses: $40.526\cdot8\,\%=3.242{,}08$.
+\begin{center}\footnotesize
+\begin{tabularx}{0.9\textwidth}{@{}L R R R R R@{}}
+\headrow \thead{Concepto} & \thead{1} & \thead{2} & \thead{3} & \thead{4} & \thead{5}\\
+$\Delta$ingresos $+$ ahorro & 51.000 & 42.000 & 42.000 & 42.000 & 42.000\\
+\rowcolor{mist} $-\Delta CAF$ & $-15.000$ & $-15.000$ & $-15.000$ & $-15.000$ & $-15.000$\\
+$\Delta BAIT$ & 36.000 & 27.000 & 27.000 & 27.000 & 27.000\\
+\rowcolor{mist} $-$Intereses & $-3.242{,}08$ & $-3.242{,}08$ & $-3.242{,}08$ & $-3.242{,}08$ & $-3.242{,}08$\\
+\totrow $\Delta BN$ & 21.292,65 & 15.442,65 & 15.442,65 & 15.442,65 & 15.442,65\\
+\end{tabularx}
+\end{center}
+
+\paso{2. Flujos}
+Venta de la vieja con pérdida: contable $150.000-5\cdot15.000=75.000$, venta 15.000:
+$VR_0\di=15.000+60.000\cdot0{,}35=36.000$. \ $\Delta C_0\di=180.000+10.000-36.000=\mathbf{154.000}$.\\
+$\Delta Q\di=\Delta Q\ai(0{,}65)+15.000\cdot0{,}35$: \textbf{38.400} el año 1 y \textbf{32.550} los años 2 a 5.
+$\Delta VR_5=30.000+10.000=\mathbf{40.000}$.
+
+\paso{3. Tasa ajustada}
+$r_E=4{,}45+1{,}4\cdot10=18{,}45\,\%$. Como el proyecto mantiene la estructura de capital y el riesgo del negocio:
+$CMPC=0{,}26\cdot8\,\%\cdot0{,}65+0{,}74\cdot18{,}45\,\%=\mathbf{15{,}005\,\%}\approx15\,\%$.
+
+\paso{4. VAN}
+$VAN=-154.000+\frac{38.400}{1{,}15005}+\frac{32.550}{1{,}15005^2}+\frac{32.550}{1{,}15005^3}+\frac{32.550}{1{,}15005^4}+\frac{72.550}{1{,}15005^5}
+=\mathbf{-19.930{,}79}$\eur.
+
+\begin{solucion}
+$VAN<0$: \textbf{no conviene renovar}. Aunque se usase $r_A=12\,\%$ (VAN $=-8.744{,}25$) seguiría siendo negativo.
+\end{solucion}
+
+\begin{trampa}[Un dato que no cuadra]
+Con $r_E=18{,}45\,\%$, la proposición I daría $r_A=0{,}26\cdot8+0{,}74\cdot18{,}45=15{,}73\,\%$, no el 12\,\% del
+enunciado. La tasa ajustada que pide el apartado 3 es el CMPC calculado con $r_E$ por CAPM (el $r_f=4{,}45\,\%$ está
+elegido para que salga un 15\,\% redondo); el 12\,\% sobra para este apartado.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\problema{63}{Ampliar la maquinaria}{Problema · Tema 8 · VAA incremental}
+
+\begin{enunciado}{63}
+Una empresa se plantea ampliar las máquinas con las que trabaja (que podrían seguir cinco años más) con otras que
+incrementarían los ingresos operativos. El proyecto inicial se financió con fondos propios; ventas y gastos al contado.
+Las máquinas actuales se compraron hace cinco años por 1.000.000\eur y podrían venderse hoy por 750.000\eur; el proyecto
+necesitó un fondo de maniobra de 200.000\eur, constante y recuperable al final por su valor contable. Ventas actuales:
+1.500.000\eur anuales; costes operativos: 500.000\eur. Las actuales se amortizan 100.000\eur al año y quedarían totalmente
+amortizadas al final del quinto año, con valor residual nulo. Las nuevas costarían hoy 1.000.000\eur; con la ampliación
+el fondo de maniobra se reduce en 200.000\eur. La nueva se amortizaría linealmente en cinco años y se vendería al final por
+20.000\eur. Generaría unos costes operativos un 10\,\% superiores a los de la máquina antigua y unos ingresos un 20\,\%
+superiores a los actuales. Financiación: préstamo por la cuantía necesaria al 5\,\%, amortizable al quinto año, con gastos
+de tramitación del 1\,\% del nominal pagados en efectivo. Impuesto 30\,\%; coste de oportunidad del capital 10\,\%.
+SE PIDE: 1. Las alternativas de la Dirección. 2. BAIT, BAT y BN de la ampliación (incrementales). 3. Conveniencia de la
+ampliación con el VAA (deuda fija), en términos incrementales. \textit{SOL: $\Delta VAA_{DF}=2.675.247{,}98$}.
+\end{enunciado}
+
+\paso{1. Alternativas}
+(1) Seguir como hasta ahora; (2) \textbf{ampliar}: mantener las máquinas actuales y añadir las nuevas; (3) cesar y vender
+hoy las actuales. Se pide comparar (2) con (1).
+
+\paso{2. Cuenta de resultados incremental}
+Las nuevas generan ingresos de $1{,}2\cdot1.500.000=1.800.000$ y costes de $1{,}1\cdot500.000=550.000$. $CAF=1.000.000/5=200.000$
+(la venta final de 20.000 es plusvalía). Préstamo: $1.000.000-200.000=800.000$; intereses $40.000$.
+\begin{center}\footnotesize
+\begin{tabularx}{0.75\textwidth}{@{}L R@{}}
+\headrow \thead{Años 1 a 5} & \thead{Importe}\\
+Ingresos $-$ costes & 1.250.000\\
+\rowcolor{mist} $-CAF$ & $-200.000$\\
+$\Delta BAIT$ & \textbf{1.050.000}\\
+\rowcolor{mist} $-$Intereses (5\,\% de 800.000) & $-40.000$\\
+$\Delta BAT$ & \textbf{1.010.000}\\
+\rowcolor{mist} $-$Impuesto (30\,\%) & $-303.000$\\
+\totrow $\Delta BN$ & \textbf{707.000}\\
+\end{tabularx}
+\end{center}
+
+\paso{3. VAN básico y VAA}
+$\Delta C_0\di=1.000.000-200.000=800.000$. \ $\Delta Q\di=1.050.000\cdot0{,}7+200.000=935.000$.\\
+Año 5: venta $20.000\cdot0{,}7=14.000$ y $-200.000$ (el FM que ya no se recupera, porque se liberó hoy).\\
+$\Delta VAN_B=-800.000+935.000\cdot\an{5}{10\%}+\frac{14.000-200.000}{1{,}1^5}=-800.000+3.544.385{,}63+8.692{,}90-124.184{,}26=\mathbf{2.628.894{,}26}$.\\
+$VA(AF)=800.000\cdot5\,\%\cdot0{,}3\cdot\an{5}{5\%}=12.000\cdot4{,}329477=51.953{,}72$; gastos: $-8.000\cdot0{,}7=-5.600$.\\
+$\Delta VAA_{DF}=2.628.894{,}26+51.953{,}72-5.600=\mathbf{2.675.247{,}98}$\eur.
+
+\begin{solucion}
+Conviene \textbf{ampliar}. Clave de lectura: los ingresos y costes ``un 20\,\%/10\,\% superiores'' son los que generan las
+máquinas nuevas, que se suman a los actuales; así cuadra la solución del enunciado.
+\end{solucion}
+
+% ---------------------------------------------------------------------
+\problema{64}{Bodegas Granadinas: CAE y VAA}{Problema · Tema 8 · elección de equipo y VAA}
+
+\begin{enunciado}{64}
+Bodegas Granadinas S.A.\ quiere comprar una prensa de uva y duda entre dos de idéntica capacidad. RM.3500: precio
+3.500.000\eur, costes operativos 400.000\eur/año, vida útil 10 años, valor residual 250.000\eur. ATM.3000: 3.000.000\eur,
+450.000\eur/año, 8 años, valor residual 250.000\eur. Ambas se amortizan linealmente según su vida útil. Para elegir, el
+gerente usa como tasa el coste de oportunidad del capital. Después, las ventas serían de 1.500.000\eur anuales durante 7
+años, tras los cuales la RM.3500 se vendería por 1.100.000\eur y la ATM.3000 por 350.000\eur. FM inicial 100.000\eur; al
+final de cada año, el FM será el 5\,\% de los ingresos, y se recuperará al final por su valor contable. La máquina se
+financia con deuda y capital a partes iguales: préstamo francés a 5 años al 6\,\%, con una comisión del 1\,\% sobre el
+nominal. La empresa mantiene un 30\,\% de endeudamiento y un 70\,\% de capital; rentabilidad por dividendos del 5\,\%;
+crecimiento de los dividendos 6\,\%; rentabilidad exigida a la deuda 6\,\%; impuesto 30\,\%. Se pide: a) Qué prensa conviene.
+\textit{SOL: CAE (RM.3500) $=723.864{,}99$; CAE (ATM.3000) $=741.750{,}42$}. b) Inversión inicial, flujos y valor residual
+después de impuestos. c) El VAA con deuda fija. \textit{SOL: $VAA_{DF}=1.432.429{,}07$}.
+\end{enunciado}
+
+\paso{Tasa: coste de oportunidad del capital}
+$r_E=\frac{D_1}{P_0}+g=5\,\%+6\,\%=11\,\%$. Sin impuestos en la fórmula (MM): $r_A=0{,}3\cdot6\,\%+0{,}7\cdot11\,\%=\mathbf{9{,}5\,\%}$.
+
+\paso{a) CAE de cada prensa (vida útil completa, con impuestos)}
+$VA=P+c\,(1-t_c)\,\an{n}{r}-CAF\cdot t_c\,\an{n}{r}-\frac{VR}{(1+r)^n}$ \ y \ $CAE=VA/\an{n}{r}$ (el VR coincide con el
+contable: no hay plusvalía).
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}L R R@{}}
+\headrow \thead{Concepto} & \thead{RM.3500 ($n=10$)} & \thead{ATM.3000 ($n=8$)}\\
+$CAF$ & 325.000 & 343.750\\
+\rowcolor{mist} $\an{n}{9{,}5\%}$ & 6,278798 & 5,433436\\
+VA costes netos & 1.758.063,45 & 1.711.532,28\\
+\rowcolor{mist} $-$VA ahorro fiscal CAF & $-612.182{,}81$ & $-560.323{,}07$\\
+$-$VA valor residual & $-100.878{,}55$ & $-120.955{,}90$\\
+\rowcolor{mist} VA total de costes & 4.545.002,09 & 4.030.253,31\\
+\totrow \textbf{CAE} & \textbf{723.864,99} & \textbf{741.750,42}\\
+\end{tabularx}
+\end{center}
+Se elige la \textbf{RM.3500}, de menor coste anual equivalente.
+
+\paso{b) Flujos del proyecto con la RM.3500 (7 años)}
+$C_0\di=3.500.000+100.000=3.600.000$. \ $Q\di=(1.500.000-400.000-325.000)(0{,}7)+325.000=867.500$.\\
+FM: de 100.000 a $0{,}05\cdot1.500.000=75.000$ al final del año 1 ($+25.000$) y constante después.\\
+Venta en el año 7: contable $3.500.000-7\cdot325.000=1.225.000$; pérdida 125.000:
+$VR\di=1.100.000+125.000\cdot0{,}3=1.137.500$, más 75.000 de FM.\\
+Flujos: $-3.600.000$; 892.500; 867.500 (años 2 a 6); $867.500+1.137.500+75.000=2.080.000$.
+
+\paso{c) VAA con deuda fija}
+$VAN_B$ al 9,5\,\% $=\mathbf{1.358.986{,}19}$. Préstamo de 1.750.000 al 6\,\%: anualidad 415.443,70; intereses 105.000;
+86.373,38; 66.629,16; 45.700,29; 23.515,68. $VA(AF)$ al 6\,\% $=85.692{,}88$; comisión: $-17.500\cdot0{,}7=-12.250$.\\
+$VAA_{DF}=1.358.986{,}19+85.692{,}88-12.250=\mathbf{1.432.429{,}07}$\eur.
+
+\begin{trampa}[Dos ventas distintas]
+Para elegir la máquina se usa su valor residual al final de su \emph{vida útil} (250.000); para el proyecto de 7 años, el
+precio de venta en el año 7 (1.100.000). No los mezcles.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\problema{65}{GOWEX: VAN básico y VAA}{Problema · Tema 8 · completo}
+
+\begin{enunciado}{65}
+GOWEX, S.A.\ emprende en 2015 un proyecto de 3 años en su misma actividad. Requiere un activo fijo de 20.500\eur,
+amortizable linealmente en 5 años con valor residual contable de 500\eur, y un curso de formación de 1.200\eur para su
+manejo. Ventas del primer año 15.000\eur, con un crecimiento acumulativo del 2\,\%; costes del 60\,\% de las ventas (sin
+amortización). Dotación inicial de fondo de maniobra: 400\eur. Balance previsional (31/12/2015, 2016, 2017): tesorería
+1.500, 1.000, 1.750; existencias 800, 1.000, 1.250; clientes 400, 500, 750; acciones en cartera c/p 1.000, 750, --;
+proveedores 700, 1.200, 1.000; deuda con bancos c/p (carácter temporal) 850, --, 300; proveedores de inmovilizado 300, 200,
+100. Además: a) los activos fijos se venden al final por 10.000\eur; b) el FM se recupera por el 60\,\% de su valor
+contable; c) impuesto 30\,\%; d) beta del proyecto 0,5; e) rentabilidad del mercado 10\,\% y libre de riesgo 4\,\%; f)
+reparto de dividendos del 60\,\%. Calcule: 1) BAIT, BN y dividendos de cada año. 2) Inversión inicial, flujos netos de
+caja y valor residual después de impuestos. 3) El VAN básico. 4) Si el activo fijo se financia al 50\,\% con deuda al 5\,\%,
+con una comisión de 300\eur y amortización al final del último año (sistema americano), el VAA. \textit{SOL: $VAA=745{,}08$}.
+\end{enunciado}
+
+\paso{1. Resultados}
+$CAF=(20.500-500)/5=4.000$. El curso es un gasto de $t=0$: $BN_0=-1.200\cdot0{,}7=-840$ (hay otros beneficios).
+\begin{center}\footnotesize
+\begin{tabularx}{0.85\textwidth}{@{}L R R R@{}}
+\headrow \thead{Concepto} & \thead{2015} & \thead{2016} & \thead{2017}\\
+Ventas & 15.000 & 15.300 & 15.606\\
+\rowcolor{mist} $-$Costes (60\,\%) & $-9.000$ & $-9.180$ & $-9.363{,}60$\\
+$-CAF$ & $-4.000$ & $-4.000$ & $-4.000$\\
+\rowcolor{mist} BAIT & \textbf{2.000} & \textbf{2.120} & \textbf{2.242,40}\\
+BN (sin deuda) & 1.400 & 1.484 & 1.569,68\\
+\rowcolor{mist} Dividendos (60\,\%) & 840 & 890,40 & 941,81\\
+\end{tabularx}
+\end{center}
+
+\paso{2. Flujos}
+$C_0\di=20.500+1.200\cdot0{,}7+400=\mathbf{21.740}$.\\
+FM operativo $=$ existencias $+$ clientes $-$ proveedores: 500, 300, 1.000 (fuera la tesorería, las partidas temporales y
+los proveedores de inmovilizado). $\Delta FM$: $+100$, $-200$, $+700$.\\
+$Q_i\di=BAIT(0{,}7)+4.000$: 5.400; 5.484; 5.569,68. \ FNC: \textbf{5.300}; \textbf{5.684}; \textbf{4.869,68}.\\
+VR: contable $20.500-3\cdot4.000=8.500$, venta 10.000: $10.000-1.500\cdot0{,}3=9.550$. FM: $0{,}6\cdot1.000+0{,}4\cdot1.000\cdot0{,}3=720$.
+$VR_3\di=\mathbf{10.270}$.
+
+\paso{3. VAN básico}
+$r_A=4+0{,}5\cdot6=7\,\%$. \ $VAN_B=-21.740+\frac{5.300}{1{,}07}+\frac{5.684}{1{,}07^2}+\frac{4.869{,}68+10.270}{1{,}07^3}=\mathbf{536{,}39}$\eur.
+
+\paso{4. VAA}
+$D=10.250$; intereses $512{,}50$/año; $AF=153{,}75$; $VA(AF)=153{,}75\cdot\an{3}{5\%}=418{,}70$; comisión $-300\cdot0{,}7=-210$.\\
+$VAA=536{,}39+418{,}70-210=\mathbf{745{,}08}$\eur.
+
+\begin{solucion}
+$C_0\di=21.740$; FNC 5.300 / 5.684 / 4.869,68; $VR\di=10.270$; $VAN_B=536{,}39$; $VAA=745{,}08$ (cuadra con la solución).
+\end{solucion}
