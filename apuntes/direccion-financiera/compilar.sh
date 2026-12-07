@@ -15,3 +15,4 @@ build apuntes_dfin apuntes-primer-parcial.pdf
 build relacion_dfin relacion-problemas-resueltos.pdf
 build apuntes_dfin_p2 apuntes-segundo-parcial.pdf
 build relacion_dfin_p2 relacion-problemas-p2-resueltos.pdf
+build explicado_dfin_p2 explicado-desde-cero-p2.pdf

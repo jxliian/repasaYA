@@ -1,0 +1,123 @@
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{part}{Cómo resolver el problema y repaso final}
+\markboth{Cómo resolver el problema y repaso final}{}
+\section*{F.1 · El problema con financiación, paso a paso}
+% =====================================================================
+
+El práctico más probable es un \textbf{proyecto con financiación} (problemas 59 a 65). Siempre se hace en el mismo orden.
+Primero lo valoras \textbf{como si no hubiera deuda}; después añades la deuda.
+
+\begin{enumerate}
+  \item \textbf{La tasa $r_A$.} Por CAPM con la beta de los activos; o con Gordon ($r_E=\frac{D_1}{P_0}+g$) y luego
+        $r_A=\frac DV r_D+\frac EV r_E$; o desapalancando la beta de una empresa comparable.
+  \item \textbf{El desembolso inicial $C_0$.} Inversión $+$ fondo de maniobra inicial (y, si es una sustitución, menos lo que
+        te dan por el equipo viejo después de impuestos).
+  \item \textbf{Los flujos de cada año}, sin intereses: $Q\,(1-t)+\text{amortización}\cdot t$, menos lo que aumente el fondo
+        de maniobra. El fondo de maniobra operativo es existencias $+$ clientes $-$ proveedores.
+  \item \textbf{El último año}: valor residual después de impuestos y recuperación del fondo de maniobra.
+  \item \textbf{VAN caso base} descontando todo a $r_A$.
+  \item \textbf{El préstamo}: cuadro con los intereses de cada año y el ahorro fiscal ($t\times$ intereses). Con deuda fija,
+        se descuenta a $r_D$.
+  \item \textbf{Los gastos de formalización}: $-g\cdot D\cdot(1-t)$ en $t=0$.
+  \item \textbf{VAA} $=$ VAN caso base $+$ VA de los ahorros fiscales $-$ gastos (y $\pm$ subvenciones).
+  \item \textbf{Conclusión}: si el VAA es positivo, se acepta. Escribe siempre la frase final.
+\end{enumerate}
+
+\begin{ejemplo}{Ejemplo completo, con números pequeños (no es de la relación)}
+\paso{Enunciado.} Máquina de 1.000 €, 3 años, amortización lineal, valor residual 0. Genera 500 € al año (ingresos menos
+costes, antes de impuestos). Fondo de maniobra de 100 € al inicio, que se recupera al final. Impuesto del 25\,\%; $r_A=10\,\%$.
+Se financia con un préstamo de 600 € al 6\,\%, americano (todo el principal al final), con unos gastos de formalización del
+1\,\%.
+
+\paso{Paso 1. Tasa.} $r_A=10\,\%$ (dada).
+
+\paso{Paso 2. $C_0$.} $-1.000-100=\mathbf{-1.100}$.
+
+\paso{Paso 3. Flujos anuales.} Amortización $=1.000/3=333{,}33$. \
+$Q=500\cdot(1-0{,}25)+333{,}33\cdot0{,}25=375+83{,}33=\mathbf{458{,}33}$.
+
+\paso{Paso 4. Año 3.} $458{,}33+100$ (fondo de maniobra recuperado) $=\mathbf{558{,}33}$.
+
+\paso{Paso 5. VAN caso base.}
+$-1.100+\frac{458{,}33}{1{,}1}+\frac{458{,}33}{1{,}1^2}+\frac{558{,}33}{1{,}1^3}=-1.100+416{,}67+378{,}79+419{,}48=\mathbf{114{,}94}$.
+
+\paso{Paso 6. Préstamo.} Intereses: $600\cdot6\,\%=36$ cada año. Ahorro fiscal: $0{,}25\cdot36=9$ al año. Con deuda fija, al
+6\,\%: $VA(AF)=9\cdot a_{\overline{3}|6\%}=9\cdot2{,}673=\mathbf{24{,}06}$.
+
+\paso{Paso 7. Gastos de formalización.} $-0{,}01\cdot600\cdot(1-0{,}25)=\mathbf{-4{,}50}$.
+
+\paso{Paso 8. VAA.} $114{,}94+24{,}06-4{,}50=\mathbf{134{,}50}$ €.
+
+\paso{Paso 9. Conclusión.} El VAA es positivo: \textbf{se acepta}. La financiación aporta $24{,}06-4{,}50=19{,}56$ € de valor.
+
+\paso{Variante: préstamo francés.} Anualidad $=600\cdot\frac{0{,}06}{1-1{,}06^{-3}}=224{,}47$. Intereses: 36,00; 24,69;
+12,71 (sobre la deuda viva: 600; 411,53; 211,76). Ahorros fiscales: 9,00; 6,17; 3,18. $VA(AF)=16{,}65$, menor, porque la
+deuda se devuelve antes. $VAA=114{,}94+16{,}65-4{,}50=127{,}09$.
+\end{ejemplo}
+
+\begin{trampa}[Errores típicos en el práctico]
+\begin{itemize}
+  \item Meter los intereses en los flujos del caso base: \textbf{no}, van aparte, en el ahorro fiscal.
+  \item Descontar el caso base al CMPC y además sumar el ahorro fiscal: lo cuentas dos veces.
+  \item Usar valores contables para los pesos $D/V$ y $E/V$: van a valor de mercado.
+  \item Olvidar recuperar el fondo de maniobra el último año.
+\end{itemize}
+\end{trampa}
+
+% =====================================================================
+\clearpage
+\section*{F.2 · Comprueba que lo sabes}
+% =====================================================================
+Tapa la columna de la derecha y responde. Si fallas una, vuelve al apartado.
+
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}>{\sffamily\bfseries\color{steel}}r L >{\raggedright\arraybackslash}p{6.4cm}@{}}
+\headrow \thead{} & \thead{Pregunta} & \thead{Respuesta}\\
+1 & ¿Qué riesgo remunera el mercado? & Solo el sistemático (de mercado); el específico se elimina diversificando.\\
+\rowcolor{mist} 2 & Al diversificar mucho, ¿a qué tiende la varianza? & A la covarianza media.\\
+3 & ¿Qué títulos pueden reducir el riesgo sistemático? & Los de beta negativa.\\
+\rowcolor{mist} 4 & ¿Cuánto aporta un título al riesgo de la cartera? & Su peso por su beta: $x_i\beta_i$.\\
+5 & ¿Qué es una cartera eficiente? & Ninguna da más con su riesgo ni arriesga menos con su rentabilidad.\\
+\rowcolor{mist} 6 & ¿Qué riesgo tiene una cartera mixta? & $\sigma_P=x_2\,\sigma_S$; con $x_2>1$ (endeudado), más que $S$.\\
+7 & ¿Qué mide la CML y qué la SML? & La CML relaciona $E(R)$ con $\sigma$; la SML, con $\beta$.\\
+\rowcolor{mist} 8 & Título por encima de la SML: & infravalorado (comprar).\\
+9 & Dos inconvenientes empíricos del CAPM: & la rentabilidad sube con beta más despacio; tamaño y valor de mercado/contable influyen.\\
+\rowcolor{mist} 10 & ¿Qué mide la beta de consumo? & La sensibilidad al consumo de los inversores.\\
+11 & En la APT, ¿qué riesgo no se elimina? & El de los factores macroeconómicos.\\
+\rowcolor{mist} 12 & Al subir la deuda, ¿qué pasa con $r_A$, $r_D$, $r_E$? & $r_A$ igual; $r_D$ y $r_E$ suben.\\
+13 & ¿$E$, $D$ y $V$ a qué valor? & De mercado.\\
+\rowcolor{mist} 14 & Riesgo de que no aprueben un fármaco: ¿subo la tasa? & No: es específico; se corrigen los flujos.\\
+15 & ¿Qué hace el apalancamiento operativo? & Amplifica la beta: $\beta_A=\beta_{ingr}(1+VA_{CF}/VA_A)$.\\
+\rowcolor{mist} 16 & Fase piloto: ¿cómo se descuenta? & La apuesta a la tasa alta; el negocio posterior a la de riesgo medio.\\
+17 & ¿Qué supone usar una sola tasa para todos los años? & Que el riesgo se acumula a ritmo constante (beta constante).\\
+\rowcolor{mist} 18 & ¿Qué dice la Proposición I? & Sin impuestos, $V$ no depende de la deuda.\\
+19 & ¿Y la II? & $r_E=r_A+\frac DE(r_A-r_D)$: crece con $D/E$.\\
+\rowcolor{mist} 20 & ¿Por qué no se paga más por una empresa endeudada (MM)? & El inversor puede replicar o deshacer la deuda él mismo.\\
+\end{tabularx}
+
+\begin{tabularx}{\textwidth}{@{}>{\sffamily\bfseries\color{steel}}r L >{\raggedright\arraybackslash}p{6.4cm}@{}}
+\headrow \thead{} & \thead{Pregunta} & \thead{Respuesta}\\
+21 & Si $r_A<r_D$, al endeudarse $r_E$… & baja.\\
+\rowcolor{mist} 22 & ¿Qué dice la posición tradicional? & Hay un $L^*$ que minimiza $r_A$ y maximiza $V$.\\
+23 & VA del ahorro fiscal con deuda perpetua: & $T_c\cdot D$.\\
+\rowcolor{mist} 24 & Con impuestos, al subir la deuda, el CMPC… & baja.\\
+25 & ¿Dónde está la deuda óptima con insolvencia? & Donde el ahorro fiscal adicional iguala exactamente el coste de insolvencia adicional.\\
+\rowcolor{mist} 26 & Juego 1 del accionista: & proyecto arriesgado con VAN negativo; gana el accionista, pierde la deuda.\\
+27 & Juego 2 del accionista: & rechaza aportar capital a un proyecto seguro con VAN positivo.\\
+\rowcolor{mist} 28 & ¿Cuándo sirve el CMPC? & Mismo riesgo económico y financiero (deuda reequilibrada).\\
+29 & ¿Los tres pasos para cambiar el CMPC? & Desapalancar ($r_A$), apalancar ($r'_E$), nuevo CMPC.\\
+\rowcolor{mist} 30 & ¿Lleva $(1-t)$ el cálculo de $r_A$? & No; solo el CMPC.\\
+31 & Caso base del VAA: & VAN con fondos propios solo, flujos sin intereses, a $r_A$.\\
+\rowcolor{mist} 32 & Signo de las subvenciones de capital en el VAA: & negativo (pagan impuestos).\\
+33 & Signo de un préstamo subvencionado: & positivo.\\
+\rowcolor{mist} 34 & ¿A qué tasa se valora un préstamo subvencionado? & Al tipo de mercado después de impuestos, $r_D(1-t)$.\\
+35 & Deuda fija: tasa de los AF y por qué. & $r_D$, porque son tan seguros como la deuda.\\
+\rowcolor{mist} 36 & Deuda reequilibrada: tasa de los AF. & $r_A$, porque varían con $V$.\\
+37 & ¿Con qué VAA coincide el VAN al CMPC? & Con el de deuda reequilibrada.\\
+\rowcolor{mist} 38 & ¿Con qué hipótesis los AF valen más? & Con deuda fija.\\
+39 & Gastos de formalización en el VAA: & $-g\cdot D\cdot(1-t)$ en $t=0$.\\
+\rowcolor{mist} 40 & ¿Deuda a corto plazo en el CMPC? & Se puede omitir si es temporal.\\
+\end{tabularx}
+\endgroup

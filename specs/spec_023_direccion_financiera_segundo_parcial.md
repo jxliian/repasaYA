@@ -40,3 +40,8 @@ la ordinaria, que también tiene preguntas de los Temas 5 a 8). Formato de la pr
 
 ## Revisión de cobertura (2026-12-07)
 - Se cotejaron los apuntes con las diapositivas de los Temas 5 a 8. Faltaba desarrollar el apartado 8.3 sobre subvenciones de capital y préstamos subvencionados: se añade la subsección 8.3.2 con la fórmula, el ejemplo de las diapositivas (préstamo de 100.000 al 5 % frente al 13 % de mercado, VAN 20.518,16, verificado) y una fila en el formulario.
+
+## Explicado desde cero (2026-12-07)
+- A petición del usuario («para saberlo todo al pie de la letra»): `apuntes/direccion-financiera/explicado_dfin_p2.tex` (+ `p2/explicado_intro.tex`, `explicado_t5.tex` … `explicado_t8.tex`, `explicado_final.tex`) → `public/ade/direccion-financiera/explicado-desde-cero-p2.pdf` (35 págs.).
+- Sigue las diapositivas de los Temas 5 a 8 apartado por apartado. Cada concepto lleva la idea en sencillo, la fórmula con qué significa cada letra, el ejemplo de clase resuelto paso a paso (Coca-Cola y Reebok, ABC/Big/New Corp, farmacéutica, fase piloto, equivalentes ciertos, Brealey D = E, impuestos 17.500 y 28, Fichero Circular, Sangría, caso práctico CMPC/VAA, subvenciones y préstamo subvencionado) y cómo cae en el examen. Cierra con un problema con financiación resuelto de principio a fin (americano y francés) y 40 preguntas de autocomprobación.
+- Todos los números se recalcularon con Python. Material `explicado-p2.json` (orden −11; la guía pasa a −12), enlazado en la guía y en el plan de los días 7 a 9. `compilar.sh` lo compila.

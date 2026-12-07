@@ -1,0 +1,315 @@
+% =====================================================================
+\tema{8}{Interrelación de las decisiones de inversión y financiación}{8.1 Introducción · 8.2 Tasa ajustada: el CMPC después de impuestos · 8.3 El valor actual ajustado (VAA)}
+% =====================================================================
+
+\begin{idea}[De qué va el tema en una frase]
+Ya sabemos que la deuda, con impuestos, crea valor. ¿Cómo lo metemos al valorar un proyecto? Hay \textbf{dos caminos}:
+\textbf{bajar la tasa} de descuento para que recoja el ahorro fiscal (CMPC), o valorar el proyecto como si no tuviera deuda
+y \textbf{sumar aparte} lo que aporta la financiación (VAA). Bien hechos, llegan al mismo resultado.
+\end{idea}
+
+% ---------------------------------------------------------------------
+\section{Introducción: dos formas de meter la financiación}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,node distance=6mm and 10mm,
+  b/.style={draw=steel,fill=mist,rounded corners=1.5pt,align=center,text width=58mm,minimum height=14mm,line width=0.6pt}]
+  \node[b] (a) {\textbf{1. Ajustar la tasa de descuento}\\VAN de los flujos descontados al\\\textbf{coste medio ponderado de capital}};
+  \node[b,right=of a] (b) {\textbf{2. Ajustar el valor actual}\\\textbf{VAN caso base} $+$\\\textbf{VA de los efectos de la financiación}};
+\end{tikzpicture}
+\end{center}
+Son las dos formas de considerar el valor que aportan las decisiones de financiación al valorar activos (Brealey, Myers y
+Allen, capítulo 19).
+
+% ---------------------------------------------------------------------
+\section{El método de la tasa ajustada: el CMPC después de impuestos}
+
+\paso{La idea.} El beneficio fiscal de los intereses (son deducibles) se mete en el \textbf{coste de los fondos}. Reduce el
+coste efectivo de la deuda en una proporción igual al tipo impositivo marginal: una deuda al 8\,\% con un impuesto del
+35\,\% cuesta en realidad $8\cdot(1-0{,}35)=5{,}2\,\%$.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{3.4cm} L@{}}
+\headrow \thead{Fórmula} & \thead{Qué refleja}\\
+$r_A=\frac DV r_D+\frac EV r_E$ & la fórmula del Tema 6: \textbf{solo el riesgo económico} (sin impuestos).\\
+\rowcolor{mist} $r^*=\frac DV r_D(1-t)+\frac EV r_E$ & el CMPC después de impuestos: \textbf{riesgo económico y
+financiero}, con el ahorro fiscal dentro. Siempre $r_A>CMPC$.\\
+\end{tabularx}
+\end{center}
+
+\begin{formula}[Coste medio ponderado de capital después de impuestos]
+$r^*=CMPC=\dfrac DV\,r_D\,(1-t)+\dfrac EV\,r_E$
+\end{formula}
+\begin{letras}
+$D/V$ & coeficiente de endeudamiento (a valor de mercado).\\
+$E/V$ & coeficiente de capital (a valor de mercado).\\
+$r_D(1-t)$ & coste de la deuda después de impuestos.\\
+$r_E$ & coste del capital propio (por CAPM o Gordon).\\
+\end{letras}
+
+\paso{Cuándo sirve.} Es apropiado para proyectos con el \textbf{mismo riesgo económico} que la empresa (actividad similar)
+\textbf{y el mismo riesgo financiero} (coeficiente de endeudamiento constante o casi constante: hipótesis de \textbf{deuda
+reequilibrada}).
+
+\begin{ejemplo}{Diapositivas: Corporación Sangría}
+\paso{Datos.} Impuesto del 35\,\%; $r_E=14{,}6\,\%$; $r_D=8\,\%$ antes de impuestos. Balances (millones):
+\begin{center}\small
+\begin{tabular}{@{}l r | l r@{}}
+\toprule
+\multicolumn{2}{c|}{Valores contables} & \multicolumn{2}{c}{Valores de mercado}\\
+\midrule
+Deuda & 50 & Deuda & 50\\
+Capital propio & 50 & Capital propio & \textbf{75}\\
+Total & 100 & Total & \textbf{125}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paso{Paso 1. Pesos a valor de mercado} (¡no contables!). $D/V=50/125=0{,}4$; \ $E/V=75/125=0{,}6$.
+
+\paso{Paso 2. $r_A$ (sin impuestos).} $0{,}4\cdot8+0{,}6\cdot14{,}6=3{,}2+8{,}76=\mathbf{11{,}96\,\%}$.
+
+\paso{Paso 3. CMPC.} $0{,}4\cdot8\cdot(1-0{,}35)+0{,}6\cdot14{,}6=2{,}08+8{,}76=\mathbf{10{,}84\,\%}$.
+\end{ejemplo}
+
+\begin{ejemplo}{Diapositivas: la prensa a perpetuidad de Sangría}
+\paso{Datos.} Inversión de 12,5 millones, financiada igual que la empresa ($D=5$, $E=7{,}5$). Flujo de caja antes de
+impuestos: 2,085 millones al año a perpetuidad.
+
+\paso{Paso 1. Flujo después de impuestos} (sin restar intereses: la financiación va en la tasa).
+$2{,}085-0{,}35\cdot2{,}085=2{,}085-0{,}73=\mathbf{1{,}355}$.
+
+\paso{Paso 2. VAN al CMPC.} $VAN=-12{,}5+\dfrac{1{,}355}{0{,}1084}=-12{,}5+12{,}5=\mathbf{0}$.
+
+\paso{Paso 3. Si lo hubiéramos descontado a $r_A$}: $-12{,}5+\frac{1{,}355}{0{,}1196}=\mathbf{-1{,}17}$. La diferencia (1,17)
+es el valor que crea la financiación.
+
+\paso{Paso 4. Comprobación por el lado del accionista.} Intereses: $5\cdot8\,\%=0{,}40$. Ahorro fiscal:
+$0{,}35\cdot0{,}40=0{,}14$. Flujo del accionista: $1{,}355-0{,}40+0{,}14=1{,}095$. Valor de sus acciones:
+$\frac{1{,}095}{0{,}146}=7{,}5$, justo lo que aportan. Cuadra.
+\end{ejemplo}
+
+\paso{Qué estamos suponiendo al descontar al CMPC.}
+\begin{itemize}
+  \item \textbf{Riesgo económico}: el proyecto tiene los mismos riesgos que los demás activos de la empresa, y se mantienen
+        constantes durante toda su vida.
+  \item \textbf{Riesgo financiero}: el proyecto soporta la misma fracción de deuda que el resto de la empresa, y esa
+        fracción se mantiene constante durante toda su vida.
+\end{itemize}
+
+\subsection{El CMPC en la práctica}
+\begin{itemize}
+  \item \textbf{Más de dos fuentes de financiación}: se incluye el coste de cada una y la proporción que representa sobre el
+        total.
+  \item \textbf{Deuda a corto plazo}: se admite no incluirla si es una financiación de carácter \textbf{temporal}.
+  \item \textbf{Otros pasivos circulantes}: se restan de los activos circulantes; la diferencia entra como \textbf{fondo de
+        maniobra} en el activo. La suma de la financiación a largo plazo se llama \textbf{capitalización total}.
+\end{itemize}
+
+\begin{ejemplo}{Diapositivas: Sangría con acciones preferentes}
+Valores de mercado: activos 125; deuda 50, acciones preferentes 25 (rentabilidad 10\,\%), capital ordinario 50.\\
+$CMPC=(1-0{,}35)\cdot\frac{50}{125}\cdot0{,}08+\frac{25}{125}\cdot0{,}10+\frac{50}{125}\cdot0{,}146
+=0{,}0208+0{,}020+0{,}0584=\mathbf{11{,}04\,\%}$.\\
+Las preferentes no llevan $(1-t)$: lo que se les paga no es un interés deducible.
+\end{ejemplo}
+
+% ---------------------------------------------------------------------
+\section{Mismo riesgo económico, distinto riesgo financiero: los tres pasos}
+
+\begin{idea}
+Si el proyecto es del mismo tipo de negocio que la empresa pero se financia con \textbf{otra proporción de deuda}, el CMPC
+de la empresa ya no sirve. Hay que quitarle la deuda antigua (desapalancar), ponerle la nueva (apalancar) y recalcular.
+\end{idea}
+
+\begin{formula}[Los tres pasos]
+\textbf{Paso 1. Desapalancar} (Proposición I de MM): $r_A=\dfrac DV\,r_D+\dfrac EV\,r_E$ con la deuda \textbf{actual},
+\textbf{sin} $(1-t)$.\\[3pt]
+\textbf{Paso 2. Apalancar} con la nueva deuda (Proposición II de MM): $r'_E=r_A+\dfrac{D'}{E'}\,(r_A-r'_D)$.\\[3pt]
+\textbf{Paso 3. Nuevo CMPC} (después de impuestos): $CMPC'=\dfrac{D'}{V}\,r'_D\,(1-t)+\dfrac{E'}{V}\,r'_E$.
+\end{formula}
+
+\begin{ejemplo}{Diapositivas: Sangría, la prensa con un 20\,\% de deuda}
+\paso{Paso 1.} $r_A=11{,}96\,\%$ (la deuda actual es del 40\,\%).
+
+\paso{Paso 2.} $D/V$ pasa al 20\,\% y $E/V$ al 80\,\%: $D/E=0{,}2/0{,}8=0{,}25$. Con $r_D=8\,\%$:
+$r'_E=11{,}96+0{,}25\,(11{,}96-8)=11{,}96+0{,}99=12{,}95\,\%\approx\mathbf{13\,\%}$.
+
+\paso{Paso 3.} $CMPC'=0{,}08\cdot(1-0{,}35)\cdot0{,}2+0{,}13\cdot0{,}8=0{,}0104+0{,}104=\mathbf{11{,}4\,\%}$. Con menos deuda,
+más CMPC (menos ahorro fiscal).
+\end{ejemplo}
+
+\begin{ejemplo}{Diapositivas: caso práctico, de un 40\,\% a un 20\,\% de deuda}
+\paso{Datos.} $r_D=6\,\%$, $r_E=12{,}4\,\%$, $t=35\,\%$, $D/V=0{,}4$. \
+CMPC actual: $0{,}4\cdot6\cdot0{,}65+0{,}6\cdot12{,}4=1{,}56+7{,}44=9{,}00\,\%$. El nuevo negocio se financiará con un 20\,\%
+de deuda; $r_D$ sigue al 6\,\%.
+
+\paso{Paso 1. Desapalancar.} $r_A=0{,}4\cdot6+0{,}6\cdot12{,}4=2{,}4+7{,}44=\mathbf{9{,}84\,\%}$.
+
+\paso{Paso 2. Nuevo $r_E$.} $D/E=0{,}25$: $r'_E=9{,}84+0{,}25\,(9{,}84-6)=9{,}84+0{,}96=\mathbf{10{,}80\,\%}$. Baja, porque hay
+menos riesgo financiero.
+
+\paso{Paso 3. Nuevo CMPC.} $0{,}2\cdot6\cdot0{,}65+0{,}8\cdot10{,}80=0{,}78+8{,}64=\mathbf{9{,}42\,\%}$.
+\end{ejemplo}
+
+\begin{trampa}
+En el paso 1 \textbf{no} se usa $(1-t)$: $r_A$ es sin impuestos. El $(1-t)$ solo va en el CMPC. Y siempre a valores de
+mercado.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\section{El criterio del valor actual ajustado (VAA)}
+
+\begin{idea}
+Primero valoras el proyecto \textbf{como si lo pagaras todo con dinero propio} (caso base, a $r_A$). Luego sumas y restas,
+uno por uno, lo que aporta la forma de financiarlo: ahorros fiscales, gastos de emisión, subvenciones… Es como el precio de
+un coche: precio base, más o menos los extras.
+\end{idea}
+
+\begin{formula}[VAA]
+$VAA=VAN_{\text{caso base}}+VA(\text{decisiones de financiación derivadas del proyecto})$\\[4pt]
+$VAN_{\text{caso base}}$: el VAN que tendría el proyecto financiado \textbf{solo con fondos propios} (flujos sin intereses,
+descontados a $r_A$).\\
+Efectos de la financiación: \ $+$VA ahorros fiscales por intereses \ $-$VA costes de insolvencia \ $-$VA costes de emisión
+\ \dots
+\end{formula}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{4cm} c L@{}}
+\headrow \thead{Efecto de la financiación} & \thead{Signo} & \thead{Por qué}\\
+Emisión de deuda & $+$ & ahorro fiscal por los intereses\\
+\rowcolor{mist} Costes de emisión de deuda (o de acciones) & $-$ & reducen el dinero disponible\\
+Subvenciones de capital & $-$ & pagan impuestos (su efecto fiscal)\\
+\rowcolor{mist} Préstamos subvencionados & $+$ & crean valor frente a empresas que no acceden al crédito subvencionado\\
+\end{tabularx}
+\end{center}
+
+\subsection{Subvenciones de capital}
+Una subvención de capital es dinero que entra, pero \textbf{se imputa como ingreso} en los años en que se aplica, y ese ingreso
+\textbf{paga impuestos}. En el VAA, su efecto financiero es el pago de impuestos (signo menos).
+
+\begin{ejemplo}{Diapositivas: subvención de 100 imputada en dos años}
+\paso{Contabilidad.} Al cobrarla: Caja (activo) 100 a Subvenciones (pasivo) 100. El año 1: Subvenciones 50 a Aplicación de
+subvenciones (ingreso) 50. El año 2, igual.\\
+\paso{Impuesto.} Año 1: $50\times35\,\%=17{,}5$. Año 2: $50\times35\,\%=17{,}5$. Esos pagos, descontados, restan en el VAA.
+\end{ejemplo}
+
+\subsection{Préstamos subvencionados}
+
+\begin{ejemplo}{Diapositivas: préstamo de 100.000 a 5 años}
+\paso{Datos.} Préstamo de 100.000 € para comprar un equipo; 5 años; principal al vencimiento (americano); tipo subvencionado
+5\,\%; tipo de mercado 13\,\%; impuesto 35\,\%. ¿Qué valor crea recibirlo al tipo subvencionado?
+
+\paso{Paso 1. Tasa de descuento.} El tipo de mercado después de impuestos: $13\,\%\times(1-0{,}35)=\mathbf{8{,}45\,\%}$.
+
+\paso{Paso 2. Empresa que NO accede al crédito subvencionado} (paga el 13\,\%):
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Año & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Flujo del préstamo & $+100.000$ & $-13.000$ & $-13.000$ & $-13.000$ & $-13.000$ & $-113.000$\\
+Ahorro fiscal (35\,\% de 13.000) & & $+4.550$ & $+4.550$ & $+4.550$ & $+4.550$ & $+4.550$\\
+Flujo después de impuestos & $+100.000$ & $-8.450$ & $-8.450$ & $-8.450$ & $-8.450$ & $-108.450$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Descontado al 8,45\,\%: $VAN=\mathbf{0}$. Pedir prestado a precio de mercado no regala nada.
+
+\paso{Paso 3. Empresa que SÍ accede} (paga el 5\,\%):
+\begin{center}\small
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Año & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Flujo del préstamo & $+100.000$ & $-5.000$ & $-5.000$ & $-5.000$ & $-5.000$ & $-105.000$\\
+Ahorro fiscal (35\,\% de 5.000) & & $+1.750$ & $+1.750$ & $+1.750$ & $+1.750$ & $+1.750$\\
+Flujo después de impuestos & $+100.000$ & $-3.250$ & $-3.250$ & $-3.250$ & $-3.250$ & $-103.250$\\
+Descontado al 8,45\,\% & $100.000$ & $-2.996{,}77$ & $-2.763{,}28$ & $-2.547{,}97$ & $-2.349{,}44$ & $-68.824{,}38$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$VAN=100.000-2.996{,}77-2.763{,}28-2.547{,}97-2.349{,}44-68.824{,}38=\mathbf{20.518{,}16}$ €.
+
+\paso{Paso 4. Interpretación.} El préstamo subvencionado crea \textbf{20.518,16 €} de valor, que se suman en el VAA. El ahorro
+fiscal de sus intereses (1.750 al año) ya va dentro del flujo.
+\end{ejemplo}
+
+\begin{formula}[Valor de un préstamo subvencionado]
+$VAN_{\text{préstamo}}=D-\displaystyle\sum_{t=1}^{n}\frac{\text{Int}_t\,(1-t_c)+\text{Amort}_t}{\bigl(1+r_D(1-t_c)\bigr)^t}$
+\qquad con $r_D$ el tipo \textbf{de mercado}
+\end{formula}
+
+% ---------------------------------------------------------------------
+\section{Deuda fija frente a deuda reequilibrada}
+
+El VAA sirve tanto si la empresa mantiene constante su coeficiente de endeudamiento (\textbf{deuda reequilibrada}) como si no
+(\textbf{deuda fija}). La diferencia está en \textbf{la tasa a la que se descuentan los ahorros fiscales}.
+
+\begin{idea}
+Con \textbf{deuda fija} sabes desde hoy cuánto deberás cada año (el cuadro del préstamo): los ahorros fiscales son tan
+seguros como la deuda $\Rightarrow$ se descuentan a $r_D$. Con \textbf{deuda reequilibrada} la deuda sube y baja con el
+valor del proyecto: si al proyecto le va bien pides más, si le va mal pides menos. Los ahorros fiscales son tan
+arriesgados como el proyecto $\Rightarrow$ se descuentan a $r_A$.
+\end{idea}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{2.6cm} L L@{}}
+\headrow \thead{} & \thead{Deuda fija} & \thead{Deuda reequilibrada}\\
+Hipótesis & un volumen de deuda que se devuelve según un \textbf{plan de amortización} pactado; el $D/V$ va cambiando & la
+empresa \textbf{reajusta} la deuda cada periodo para que sea siempre una fracción constante del valor ($D/V$ constante)\\
+\rowcolor{mist} Variabilidad de los AF & \textbf{baja}, riesgo similar al de la deuda & \textbf{más alta}, similar a la de
+los activos: el ahorro fiscal es tan arriesgado como $V$\\
+Tasa para los AF & $\mathbf{r_D}$ & $\mathbf{r_A}$\\
+\rowcolor{mist} VA de los AF & \textbf{mayor} (tasa más baja) & menor\\
+Equivale a & --- & descontar al \textbf{CMPC}\\
+\end{tabularx}
+\end{center}
+
+\paso{Por qué con deuda reequilibrada el riesgo es el de los activos:} si $V$ aumenta $\Rightarrow$ $D$ aumenta $\Rightarrow$
+$VA(AF)$ aumenta; si $V$ disminuye $\Rightarrow$ $D$ disminuye $\Rightarrow$ $VA(AF)$ disminuye.
+
+\begin{ejemplo}{Diapositivas: caso práctico completo, CMPC frente a VAA}
+\paso{Datos.} Empresa: $r_D=6\,\%$, $r_E=12{,}4\,\%$, $t=35\,\%$, $D/V=0{,}4$: $r_A=9{,}84\,\%$ y $CMPC=9{,}00\,\%$. Proyecto
+a perpetuidad: inversión 12,5, con $D=5$ y $E=7{,}5$. Flujo antes de impuestos 1,731; después de impuestos
+$1{,}731\cdot0{,}65=\mathbf{1{,}125}$.
+
+\paso{Método CMPC.} $VAN=-12{,}5+\frac{1{,}125}{0{,}09}=-12{,}5+12{,}5=\mathbf{0{,}00}$.\\
+Comprobación del accionista: intereses $5\cdot6\,\%=0{,}30$; ahorro fiscal $0{,}35\cdot0{,}30=0{,}105$; flujo del accionista
+$1{,}125-0{,}30+0{,}105=0{,}930$; valor $\frac{0{,}930}{0{,}124}=7{,}5$.
+
+\paso{Método VAA, paso 1: caso base a $r_A$.} $VAN_B=-12{,}5+\frac{1{,}125}{0{,}0984}=-12{,}5+11{,}433=\mathbf{-1{,}066}$.
+
+\paso{Paso 2a: deuda reequilibrada (AF a $r_A$).} $VA(AF)=\frac{0{,}105}{0{,}0984}=1{,}067$. \
+$VAA=-1{,}066+1{,}067=\mathbf{0{,}00}$. \textbf{Igual que con el CMPC.}
+
+\paso{Paso 2b: deuda fija (AF a $r_D$).} $VA(AF)=\frac{0{,}105}{0{,}06}=\mathbf{1{,}75}$, más que antes.
+
+\paso{Paso 3: otros efectos.} Costes de emisión: deuda $2\,\%\times5=0{,}10$; acciones $7\,\%\times7{,}5=0{,}525$; total
+$0{,}625$.
+
+\paso{Resultado.} $VAA_{\text{deuda fija}}=-1{,}066+1{,}75-0{,}625=\mathbf{0{,}059}$.
+\end{ejemplo}
+
+\begin{formula}[La conclusión que más se pregunta]
+Si solo se considera el efecto de los ahorros fiscales, el método del \textbf{CMPC coincide con el VAA con deuda
+reequilibrada}. El CMPC supone \textbf{implícitamente} que la deuda se reequilibra.
+\end{formula}
+
+\begin{trampa}[Lo que más cae del Tema 8]
+\begin{itemize}
+  \item ``El VAN al CMPC coincide con el VAA con deuda fija'': \textbf{falso}, con reequilibrada.
+  \item ``Con deuda fija los ahorros fiscales valen menos porque son más arriesgados'': \textbf{falso}, valen \textbf{más}
+        porque son \textbf{menos} arriesgados (se descuentan a $r_D$). Fíjate en la justificación.
+  \item ``En el CMPC se usan valores contables'': falso, de mercado.
+  \item ``Las subvenciones de capital suman en el VAA'': su efecto fiscal \textbf{resta}. Los préstamos subvencionados
+        \textbf{suman}.
+\end{itemize}
+\end{trampa}
+
+\begin{examen}[Cómo cae el Tema 8]
+\begin{itemize}
+  \item \textbf{Test}: CMPC $\Leftrightarrow$ deuda reequilibrada; tasa de los AF en cada hipótesis; signo de cada efecto
+        de la financiación; cuándo sirve el CMPC.
+  \item \textbf{Práctico}: un proyecto con préstamo (francés o americano), gastos de formalización y VAA con deuda fija; o
+        el CMPC con los tres pasos. Problemas 56 a 65. El método completo está en la página siguiente.
+\end{itemize}
+\end{examen}

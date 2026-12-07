@@ -1,0 +1,516 @@
+% =====================================================================
+\tema{5}{Riesgo, rentabilidad y coste de oportunidad del capital}{5.1 Riesgo y rentabilidad · 5.2 Riesgo de una cartera · 5.3 Markowitz y carteras mixtas · 5.4 CAPM · 5.5 CAPM de consumo y APT}
+% =====================================================================
+
+\begin{idea}[De qué va el tema en una frase]
+Queremos saber \textbf{cuánta rentabilidad hay que exigir} a una inversión. La respuesta: depende de su riesgo, pero no de
+todo su riesgo, solo del que no se puede eliminar juntando muchas inversiones. Ese riesgo se mide con la beta, y el CAPM
+convierte la beta en una rentabilidad exigida.
+\end{idea}
+
+% ---------------------------------------------------------------------
+\section{Introducción: la relación riesgo-rentabilidad}
+
+Las diapositivas abren con \textbf{75 años de historia del mercado de capitales de EE.\,UU.} (Brealey, Myers y Allen). La
+conclusión es una sola frase que tienes que saber: \textbf{cuanto mayor es el riesgo de una inversión, mayor debe ser su
+rentabilidad}.
+
+\begin{center}\small
+\begin{tabularx}{0.9\textwidth}{@{}L R R R@{}}
+\headrow \thead{Cartera} & \thead{Nominal} & \thead{Real} & \thead{Prima de riesgo}\\
+Letras del Tesoro & 3,90\,\% & 0,80\,\% & 0,00\,\%\\
+\rowcolor{mist} Obligaciones del Estado & 5,70\,\% & 2,60\,\% & 1,80\,\%\\
+Obligaciones de empresas & 6,00\,\% & 2,90\,\% & 2,10\,\%\\
+\rowcolor{mist} Acciones ordinarias (S\&P-500) & 13,00\,\% & 9,90\,\% & 9,10\,\%\\
+Acciones ordinarias de pymes & 17,30\,\% & 14,20\,\% & 13,40\,\%\\
+\end{tabularx}\\[2pt]
+{\footnotesize Inflación media del periodo: 3,10\,\%.}
+\end{center}
+
+\paso{Cómo se lee la tabla.}
+\begin{itemize}
+  \item \textbf{Nominal}: lo que rindió cada año de media.
+  \item \textbf{Real}: lo que rindió descontando la inflación (más o menos, nominal $-$ 3,1\,\%).
+  \item \textbf{Prima de riesgo}: lo que rindió \emph{por encima de las letras del Tesoro}, que se toman como inversión
+        sin riesgo. Por ejemplo, las acciones del S\&P-500: $13{,}00-3{,}90=9{,}10\,\%$.
+  \item De arriba abajo, cada inversión es más arriesgada (más sube y baja su rentabilidad de un año a otro) y por eso
+        paga más. Las pymes son lo más arriesgado y lo que más paga.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Concepto y medida del riesgo. Tipos de riesgo}
+
+\begin{idea}
+El riesgo es \textbf{no saber cuánto vas a ganar}. Si una acción da siempre un 10\,\%, no tiene riesgo. Si un año da un
+40\,\% y otro un $-$20\,\%, aunque la media sea un 10\,\%, tiene mucho riesgo. Por eso se mide con la desviación típica:
+cuánto se aleja, de media, lo que pasa de lo que esperabas.
+\end{idea}
+
+\textbf{Riesgo} $=$ variabilidad de la rentabilidad esperada de una inversión, medida con $\sigma(R)$.
+
+Hay \textbf{dos tipos de riesgo} y es lo más importante del tema:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{2.6cm} L L@{}}
+\headrow \thead{} & \thead{Riesgo específico o único} & \thead{Riesgo sistemático o de mercado}\\
+Otros nombres & diversificable, propio & no diversificable\\
+\rowcolor{mist} De dónde viene & de factores \textbf{de esa empresa}: una huelga, un producto que fracasa, un juicio, un
+directivo que se va & de la \textbf{economía en su conjunto}: tipos de interés, recesión, inflación, petróleo. Afecta a
+todo el mercado de acciones\\
+¿Se elimina diversificando? & \textbf{Sí}: lo malo de una empresa se compensa con lo bueno de otra & \textbf{No}: si llega
+una crisis, caen casi todas a la vez\\
+\rowcolor{mist} ¿Lo paga el mercado? & \textbf{No} (cualquiera puede quitárselo gratis) & \textbf{Sí}: es el único que
+se remunera\\
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=0.55cm,y=0.42cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (13,0) node[below left]{nº de títulos};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,8.5) node[above right]{$\sigma(R_P)$};
+  \fill[mist] (0.8,3) -- plot[domain=0.8:12.5,samples=40] (\x,{3+4.2/\x}) -- (12.5,3) -- cycle;
+  \draw[steel,line width=1pt,domain=0.8:12.5,samples=40] plot (\x,{3+4.2/\x});
+  \draw[gold,line width=1pt] (0,3) -- (12.5,3);
+  \node[steel] at (6.5,4.4) {riesgo único (se va al diversificar)};
+  \node[gold!70!black] at (6.5,1.5) {riesgo de mercado (se queda)};
+\end{tikzpicture}
+\end{center}
+Al añadir títulos a la cartera, el riesgo total baja deprisa al principio y luego se para: lo que queda es el riesgo de
+mercado.
+
+\begin{trampa}
+``Diversificando se puede eliminar todo el riesgo'': \textbf{falso}, solo el específico. ``El mercado remunera el riesgo
+total'': \textbf{falso}, solo el sistemático.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\section{Riesgo de una cartera de dos títulos}
+
+\begin{idea}
+La \textbf{rentabilidad} de una cartera es fácil: la media ponderada de las rentabilidades. El \textbf{riesgo}, no: es
+menor que la media ponderada de los riesgos, porque cuando un título baja el otro no siempre baja a la vez, y se
+compensan. Cuánto se compensan lo dice la correlación $\rho$.
+\end{idea}
+
+\begin{formula}[Cartera de dos títulos A y B]
+Rentabilidad: \quad $E(R_P)=x_A\,E(R_A)+x_B\,E(R_B)$\\[4pt]
+Varianza: \quad $\sigma^2(R_P)=x_A^2\,\sigma^2(R_A)+x_B^2\,\sigma^2(R_B)+2\,x_A\,x_B\,\mathrm{Cov}(R_A,R_B)$\\[4pt]
+Como $\rho_{AB}=\dfrac{\mathrm{Cov}(R_A,R_B)}{\sigma(R_A)\,\sigma(R_B)}$: \quad
+$\sigma^2(R_P)=x_A^2\sigma_A^2+x_B^2\sigma_B^2+2\,x_Ax_B\,\rho_{AB}\,\sigma_A\sigma_B$
+\end{formula}
+
+\begin{letras}
+$x_A,\ x_B$ & proporción del dinero en cada título; suman 1 (100\,\%).\\
+$E(R_A)$ & rentabilidad esperada del título A.\\
+$\sigma_A$ & desviación típica (riesgo) de A; $\sigma_A^2$ es su varianza.\\
+$\mathrm{Cov}$, $\rho$ & cómo se mueven juntos. Con $\rho=1$ no hay compensación; cuanto más bajo, más se compensan.\\
+\end{letras}
+
+La varianza se ve como una \textbf{tabla de 2$\times$2 casillas}: en la diagonal, los términos de varianza
+($x_A^2\sigma_A^2$ y $x_B^2\sigma_B^2$); fuera de la diagonal, dos casillas iguales de covarianza ($x_Ax_B\rho\sigma_A\sigma_B$
+cada una). Por eso aparece el ``2'' delante.
+
+\begin{ejemplo}{Diapositivas: 65\,\% en Coca-Cola y 35\,\% en Reebok}
+Datos: $E(R_{CC})=10\,\%$, $\sigma_{CC}=31{,}5\,\%$; $E(R_{R})=20\,\%$, $\sigma_R=58{,}5\,\%$; $\rho=0{,}2$.
+
+\paso{Paso 1. Rentabilidad.} $E(R_P)=0{,}65\cdot10\,\%+0{,}35\cdot20\,\%=6{,}5\,\%+7{,}0\,\%=\mathbf{13{,}5\,\%}$.
+
+\paso{Paso 2. Las cuatro casillas.} Trabajamos con los porcentajes como números (31,5 y 58,5):
+\begin{itemize}
+  \item Coca-Cola con Coca-Cola: $0{,}65^2\times31{,}5^2=0{,}4225\times992{,}25=419{,}23$.
+  \item Reebok con Reebok: $0{,}35^2\times58{,}5^2=0{,}1225\times3.422{,}25=419{,}23$.
+  \item Cada casilla cruzada: $0{,}65\times0{,}35\times0{,}2\times31{,}5\times58{,}5=83{,}83$. Hay dos: $167{,}66$.
+\end{itemize}
+\paso{Paso 3. Sumar.} $\sigma^2(R_P)=419{,}23+419{,}23+167{,}66=\mathbf{1.006{,}1}$.
+
+\paso{Paso 4. Raíz.} $\sigma(R_P)=\sqrt{1.006{,}1}=\mathbf{31{,}72\,\%}$.
+
+\paso{Qué significa.} La media ponderada de los riesgos sería $0{,}65\cdot31{,}5+0{,}35\cdot58{,}5=40{,}95\,\%$. La cartera
+solo tiene un 31,72\,\%: ese es el efecto de diversificar.
+\end{ejemplo}
+
+% ---------------------------------------------------------------------
+\section{Cartera de $N$ títulos}
+
+\begin{formula}[Cartera de $N$ títulos]
+$E(R_P)=x_1E(R_1)+x_2E(R_2)+\dots+x_nE(R_n)=\sum_i x_i\,E(R_i)$\\[4pt]
+$\sigma^2(R_P)=\sum_i x_i^2\,\sigma^2(R_i)+2\sum_{i<j}x_i\,x_j\,\mathrm{Cov}(R_i,R_j)
+=\sum_i x_i^2\sigma_i^2+2\sum_{i<j}x_ix_j\,\rho_{ij}\,\sigma_i\sigma_j$
+\end{formula}
+
+\paso{Cómo se ve.} Es la misma tabla, ahora de $N\times N$ casillas: \textbf{$N$ casillas de varianza} en la diagonal y
+\textbf{$N^2-N$ casillas de covarianza} fuera (cada pareja aparece dos veces, por eso hay $\frac{N(N-1)}{2}$ parejas
+distintas multiplicadas por 2). Con muchos títulos hay muchísimas más covarianzas que varianzas: \textbf{lo que manda son
+las covarianzas}. Eso es la ley de la covarianza media.
+
+\begin{ejemplo}{Cartera de tres títulos (como en los problemas)}
+Para A, B y C la varianza tiene 3 varianzas y 3 parejas: \
+$\sigma^2_P=x_A^2\sigma_A^2+x_B^2\sigma_B^2+x_C^2\sigma_C^2+2x_Ax_B\mathrm{Cov}_{AB}+2x_Ax_C\mathrm{Cov}_{AC}+2x_Bx_C\mathrm{Cov}_{BC}$.
+\end{ejemplo}
+
+% ---------------------------------------------------------------------
+\section{Límites para la diversificación: ley de la covarianza media}
+
+\textbf{Diversificar} es combinar activos con distintos niveles de riesgo de forma que los riesgos de unos se compensen con
+los de otros y se obtenga una rentabilidad media relativamente estable. Funciona \textbf{incluso con activos que se mueven en
+la misma dirección} (correlación positiva), basta con incluir un número suficiente de activos.
+
+\paso{Supuestos de la demostración.}
+\begin{itemize}
+  \item $N$ títulos con el \textbf{mismo peso}: $x_1=x_2=\dots=x_N=\frac1N$, así que cada $x_i^2=\frac1{N^2}$.
+  \item \textbf{Varianza media}: $VM=\frac{\sum\text{varianzas}}{N}$ $\Rightarrow$ $\sum\text{varianzas}=VM\cdot N$.
+  \item \textbf{Covarianza media}: $CM=\frac{\sum\text{covarianzas}}{N^2-N}$ $\Rightarrow$
+        $2\sum_{i<j}\text{Cov}=CM\,(N^2-N)$.
+\end{itemize}
+
+\paso{Sustituir.}
+$\sigma^2(R_P)=\frac1{N^2}\,VM\cdot N+\frac1{N^2}\,CM\,(N^2-N)$, y simplificando:
+
+\begin{formula}[Ley de la covarianza media]
+$\sigma^2(R_P)=\dfrac{VM}{N}+CM\left(1-\dfrac1N\right)\qquad\xrightarrow{\;N\to\infty\;}\qquad\sigma^2(R_P)=CM$
+\end{formula}
+
+\paso{Qué significa.} Al crecer $N$, el primer sumando ($VM/N$) se va a cero: el riesgo propio de cada título desaparece.
+El segundo tiende a $CM$: \textbf{queda la covarianza media}, porque los títulos siempre se mueven algo juntos ante
+ciertos acontecimientos. Esa covarianza media es el riesgo de mercado.
+
+\begin{ejemplo}{Para verlo con números (no es de las diapositivas)}
+Títulos con $\sigma=40\,\%$ ($VM=1.600$) y $\rho=0{,}3$ entre cada par ($CM=0{,}3\cdot40\cdot40=480$).\\
+$N=1$: $\sigma=40\,\%$. \ $N=2$: $\sqrt{800+240}=32{,}25\,\%$. \ $N=10$: $\sqrt{160+432}=24{,}33\,\%$. \
+$N=100$: $22{,}16\,\%$. \ $N\to\infty$: $\sqrt{480}=21{,}9\,\%$. \ Nunca baja de ahí.
+\end{ejemplo}
+
+% ---------------------------------------------------------------------
+\section{Cómo afecta cada título al riesgo: la beta}
+
+\begin{idea}
+En una cartera bien diversificada, el riesgo propio de cada acción ya ha desaparecido. Lo único que una acción aporta es
+\textbf{cuánto se mueve con el mercado}. Si cuando la bolsa sube un 1\,\% tu acción sube un 1,5\,\%, su beta es 1,5: amplifica
+el mercado.
+\end{idea}
+
+La contribución de un título al riesgo de una cartera bien diversificada depende de dos cosas:
+\begin{enumerate}
+  \item su \textbf{riesgo de mercado}, es decir, su sensibilidad a las variaciones del mercado: la \textbf{beta};
+  \item la \textbf{proporción} que el título ocupa en la cartera.
+\end{enumerate}
+
+La beta sale de una \textbf{regresión} entre la rentabilidad del título y la del mercado:
+
+\begin{formula}[Recta de regresión y beta]
+$R_{it}=a_i+\beta_i\,R_{Mt}+e_{it}\qquad\qquad \beta_i=\dfrac{\mathrm{Cov}(R_i,R_M)}{\sigma^2(R_M)}$
+\end{formula}
+\begin{letras}
+$R_{it}$ & rentabilidad del título $i$ en el periodo $t$.\\
+$R_{Mt}$ & rentabilidad del mercado en el periodo $t$.\\
+$a_i$ & parte de la rentabilidad del título que \textbf{no depende} del mercado.\\
+$\beta_i$ & sensibilidad del título a los cambios del mercado (su \textbf{volatilidad}). Es la pendiente de la recta.\\
+$e_{it}$ & perturbación aleatoria (lo que la recta no explica).\\
+\end{letras}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{2.2cm} L@{}}
+\headrow \thead{Beta} & \thead{Qué significa}\\
+$\beta_i>1$ & \textbf{agresivos} o muy volátiles: amplifican los movimientos del mercado. Si el mercado sube un 10\,\%,
+suben más.\\
+\rowcolor{mist} $0<\beta_i<1$ & \textbf{defensivos} o poco volátiles: se mueven en la misma dirección que el mercado, pero
+menos.\\
+$\beta_i=1$ & \textbf{normales}: se mueven exactamente como el mercado.\\
+\rowcolor{mist} $\beta_i<0$ & se mueven \textbf{al revés} que el mercado. Son los \textbf{únicos que podrían reducir el
+riesgo sistemático} de la cartera.\\
+\end{tabularx}
+\end{center}
+
+\subsection{Contribución de cada título al riesgo de la cartera}
+
+\begin{formula}[Beta respecto a la cartera]
+$\sigma^2(R_P)=\sum_i x_i\,\mathrm{Cov}(R_i,R_P)\qquad \beta_i=\dfrac{\mathrm{Cov}(R_i,R_P)}{\sigma^2(R_P)}\qquad
+x_i\beta_i+x_j\beta_j+\dots=1$
+\end{formula}
+\textbf{Contribución al riesgo de la cartera} $=x_i\times\beta_i$. Las contribuciones suman 1 (el 100\,\% del riesgo). Se lee
+así: si la cartera varía un 1\,\%, el título $i$ varía $\beta_i$.
+
+\begin{ejemplo}{Diapositivas: cuánto riesgo pone Coca-Cola y cuánto Reebok}
+\paso{Paso 1. Repartir la varianza (1.006,1) por filas de la tabla.}
+\begin{itemize}
+  \item Fila de Coca-Cola: $419{,}23+83{,}83=503{,}06=0{,}65\times\bigl[0{,}65\cdot31{,}5^2+0{,}35\cdot0{,}2\cdot31{,}5\cdot58{,}5\bigr]=0{,}65\times774$.
+        El 774 es $\mathrm{Cov}(R_{CC},R_P)$.
+  \item Fila de Reebok: $419{,}23+83{,}83=503{,}06=0{,}35\times1.437{,}3$. El 1.437,3 es $\mathrm{Cov}(R_R,R_P)$.
+\end{itemize}
+\paso{Paso 2. Betas respecto a la cartera.} $\beta_{CC}=774/1.006{,}1=0{,}77$; \ $\beta_R=1.437{,}3/1.006{,}1=1{,}43$.
+
+\paso{Paso 3. Contribuciones.} Coca-Cola: $0{,}65\times0{,}77=\mathbf{0{,}5}$. Reebok: $0{,}35\times1{,}43=\mathbf{0{,}5}$.
+
+\paso{Qué significa.} Aunque Reebok solo es el 35\,\% del dinero, aporta la mitad del riesgo, porque es mucho más volátil.
+\end{ejemplo}
+
+% ---------------------------------------------------------------------
+\section{Teoría de carteras de Markowitz}
+
+Tres ideas de las diapositivas:
+\begin{itemize}
+  \item Combinar acciones en carteras \textbf{reduce la desviación típica por debajo de la media ponderada}.
+  \item Esto es posible gracias a los \textbf{coeficientes de correlación} (si $\rho<1$).
+  \item Las combinaciones que mejor lo consiguen forman el \textbf{conjunto de carteras eficientes}.
+\end{itemize}
+
+\paso{¿Qué prefiere un inversor racional?} Las diapositivas comparan cuatro inversiones (con forma de campana normal):
+\begin{itemize}
+  \item A: $E=10\,\%$, $\sigma=15\,\%$ \ frente a \ B: $E=10\,\%$, $\sigma=7{,}5\,\%$ $\Rightarrow$ \textbf{todos prefieren B}:
+        misma rentabilidad, menos riesgo.
+  \item C: $E=20\,\%$, $\sigma=15\,\%$ \ frente a \ D: $E=10\,\%$, $\sigma=15\,\%$ $\Rightarrow$ \textbf{todos prefieren C}:
+        mismo riesgo, más rentabilidad.
+\end{itemize}
+Regla: \textbf{a igualdad de riesgo, más rentabilidad; a igualdad de rentabilidad, menos riesgo}. En un gráfico con el
+riesgo en horizontal y la rentabilidad en vertical, \textbf{queremos ir hacia arriba y a la izquierda}.
+
+\begin{formula}[Carteras eficientes, frontera y cartera óptima]
+\textbf{Cartera eficiente}: para su nivel de riesgo no hay otra con más rentabilidad, y para su rentabilidad no hay otra con
+menos riesgo.\\
+\textbf{Frontera eficiente}: la línea que forman todas las carteras eficientes (la parte de arriba de la curva).\\
+\textbf{Cartera óptima}: la que elige cada inversor dentro de la frontera; depende de su \textbf{actitud ante el riesgo}.
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=0.9cm,y=0.5cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (7,0) node[below left]{riesgo $\sigma$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,7) node[above right]{$E(R)$};
+  \draw[rule,line width=0.8pt] (3.2,1.6) .. controls (1.6,2.6) and (1.6,4) .. (2.3,4.6);
+  \draw[steel,line width=1.3pt] (2.3,4.6) .. controls (3.4,5.6) and (4.8,6.1) .. (6.2,6.4) node[right]{frontera eficiente};
+  \fill[navy] (1.95,3.4) circle (1.6pt) node[left]{mín. riesgo};
+  \fill[slate] (3.2,1.6) circle (1.4pt) node[right]{100\,\% Coca-Cola};
+  \fill[slate] (6.2,6.4) circle (1.4pt);
+  \node[slate,below] at (6.2,6.2) {100\,\% Reebok};
+\end{tikzpicture}
+\end{center}
+
+Con $N$ títulos, cada pareja de acciones genera su propio ``medio huevo'' de combinaciones; el conjunto de todos ellos da
+la frontera eficiente.
+
+\begin{ejemplo}{Diapositivas: diversificar da más rentabilidad y menos riesgo a la vez}
+\paso{Cartera inicial.} 60\,\% ABC Corp ($E=15\,\%$, $\sigma=28\,\%$) y 40\,\% Big Corp ($E=21\,\%$, $\sigma=42\,\%$),
+$\rho=0{,}4$.\\
+$E=0{,}6\cdot15+0{,}4\cdot21=\mathbf{17{,}4\,\%}$. \ Media ponderada de los riesgos: $0{,}6\cdot28+0{,}4\cdot42=33{,}6\,\%$.\\
+$\sigma^2=0{,}36\cdot784+0{,}16\cdot1.764+2\cdot0{,}6\cdot0{,}4\cdot0{,}4\cdot28\cdot42=790{,}3$ $\Rightarrow$
+$\sigma=\mathbf{28{,}1\,\%}$, menos que 33,6.
+
+\paso{Añadimos New Corp} ($E=19\,\%$, $\sigma=30\,\%$, $\rho=0{,}3$ con la cartera anterior), 50\,\% y 50\,\%:\\
+$E=0{,}5\cdot17{,}4+0{,}5\cdot19=\mathbf{18{,}2\,\%}$ (sube). \ Media ponderada de riesgos: 31,80\,\%.\\
+$\sigma^2=0{,}25\cdot28{,}1^2+0{,}25\cdot30^2+2\cdot0{,}25\cdot0{,}3\cdot28{,}1\cdot30=548{,}9$ $\Rightarrow$
+$\sigma=\mathbf{23{,}43\,\%}$ (baja).
+
+\paso{Conclusión de la diapositiva.} ``Fíjese: mayor rentabilidad y menor riesgo. ¿Cómo hicimos esto?
+\textbf{Diversificación}.''
+\end{ejemplo}
+
+\subsection{Cartera de mínimo riesgo con dos títulos}
+No viene escrita en las diapositivas, pero sale en los problemas (P29, P34). Es el punto más a la izquierda de la curva.
+\begin{formula}[Peso de A en la cartera de mínima varianza]
+$x_A^{*}=\dfrac{\sigma_B^2-\rho_{AB}\,\sigma_A\sigma_B}{\sigma_A^2+\sigma_B^2-2\rho_{AB}\,\sigma_A\sigma_B}\qquad x_B^*=1-x_A^*$
+\end{formula}
+\paso{De dónde sale.} Se deriva $\sigma^2(R_P)$ respecto a $x_A$ (sustituyendo $x_B=1-x_A$) y se iguala a cero.
+
+\begin{ejemplo}{Con los datos de Coca-Cola y Reebok}
+$x_{CC}^*=\dfrac{58{,}5^2-0{,}2\cdot31{,}5\cdot58{,}5}{31{,}5^2+58{,}5^2-2\cdot0{,}2\cdot31{,}5\cdot58{,}5}
+=\dfrac{3.053{,}7}{3.677{,}4}=0{,}8304$. \ Es decir, 83,04\,\% en Coca-Cola y 16,96\,\% en Reebok.\\
+Rentabilidad: $0{,}8304\cdot10+0{,}1696\cdot20=11{,}70\,\%$. \ Riesgo: $29{,}77\,\%$, menor que el de Coca-Cola sola (31,5\,\%).
+\end{ejemplo}
+
+% ---------------------------------------------------------------------
+\section{Carteras mixtas y línea del mercado de capitales (CML)}
+
+\begin{idea}
+Ahora, además de acciones, puedes \textbf{prestar} (comprar letras del Tesoro, sin riesgo) o \textbf{pedir prestado} al
+tipo sin riesgo. Mezclando lo seguro con una cartera arriesgada consigues cualquier punto de una línea recta: si quieres
+menos riesgo, metes más en letras; si quieres más, pides prestado y lo metes todo en la cartera arriesgada.
+\end{idea}
+
+Cartera mixta $P$:
+\begin{itemize}
+  \item \textbf{Activo libre de riesgo} en proporción $x_1$: rentabilidad $r_f$, $\sigma(r_f)=0$, $\mathrm{Cov}(r_f,R_S)=0$.
+  \item \textbf{Cartera con riesgo} $S$ en proporción $x_2$: rentabilidad $E(R_S)$, riesgo $\sigma(R_S)$.
+  \item $x_1+x_2=1$ (el 100\,\% del presupuesto).
+  \item $x_1>0$: \textbf{prestas} a $r_f$ (inviertes parte en letras). \ $x_1<0$: te \textbf{endeudas} a $r_f$ y
+        metes en $S$ más dinero del que tenías.
+\end{itemize}
+
+\paso{Paso 1. Rentabilidad.} $E(R_P)=r_f\,x_1+E(R_S)\,x_2$.
+
+\paso{Paso 2. Riesgo.} En la fórmula de dos títulos, $\sigma(r_f)=0$ y $\rho=0$, así que todo desaparece menos un término:
+$\sigma^2(R_P)=\sigma^2(R_S)\,x_2^2$ $\Rightarrow$ $\sigma(R_P)=\sigma(R_S)\,x_2$.
+\textbf{El riesgo es proporcional a lo que metes en la parte arriesgada.}
+
+\paso{Paso 3. Despejar.} $x_2=\dfrac{\sigma(R_P)}{\sigma(R_S)}$ y $x_1=1-\dfrac{\sigma(R_P)}{\sigma(R_S)}$. Se sustituye en
+el paso 1:
+
+\begin{formula}[Recta de las carteras mixtas y CML]
+$E(R_P)=r_f+\dfrac{E(R_S)-r_f}{\sigma(R_S)}\,\sigma(R_P)$\qquad Si $S$ es la cartera de mercado $M$ (\textbf{CML}):\quad
+$E(R_P)=r_f+\dfrac{R_M-r_f}{\sigma(R_M)}\,\sigma(R_P)$
+\end{formula}
+Es una recta: corta el eje en $r_f$ y su pendiente es la prima de riesgo de $S$ por cada unidad de riesgo.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\leavevmode\sffamily\bfseries\color{navy}}p{3.4cm} c c L@{}}
+\headrow \thead{Caso} & \thead{$x_1$} & \thead{$x_2$} & \thead{Resultado}\\
+Todo en el activo sin riesgo & 1 & 0 & $\sigma_P=0$, \ $E(R_P)=r_f$\\
+\rowcolor{mist} Mitad y mitad & 0,5 & 0,5 & $\sigma_P=0{,}5\,\sigma_S$, \ $E(R_P)=0{,}5\,r_f+0{,}5\,E(R_S)$\\
+Todo en la cartera con riesgo & 0 & 1 & $\sigma_P=\sigma_S$, \ $E(R_P)=E(R_S)$\\
+\rowcolor{mist} Piden prestado el 100\,\% & $-1$ & 2 & $\sigma_P=2\,\sigma_S$, \ $E(R_P)=-r_f+2\,E(R_S)$\\
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=0.9cm,y=0.5cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (7.5,0) node[below left]{$\sigma(R_P)$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,8) node[above right]{$E(R_P)$};
+  \draw[rule,line width=1pt] (2.4,3.2) .. controls (3.3,5.2) and (4.8,6.0) .. (6.5,6.4);
+  \draw[gold,line width=1.2pt] (0,1.5) -- (7,7.65) node[above left,text=gold!70!black]{CML};
+  \node[left] at (0,1.5) {$r_f$};
+  \fill[navy] (3.6,4.66) circle (1.8pt) node[below right]{$M$};
+  \node[okgreen,rotate=41] at (1.6,3.6) {préstamo};
+  \node[alert,rotate=41] at (5.3,6.8) {endeudamiento};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item Entre $r_f$ y $M$: \textbf{carteras de préstamo} (parte en letras, parte en $M$).
+  \item Más allá de $M$: \textbf{carteras de endeudamiento} (pides prestado para invertir más en $M$).
+  \item Las \textbf{carteras más eficientes} son combinaciones del activo libre de riesgo y la \textbf{cartera de mercado}
+        $M$, el punto donde la recta toca la frontera (tangencia). Prestar o endeudarse a $r_f$ permite alcanzar puntos
+        \textbf{fuera de la frontera eficiente} de Markowitz, mejores que ella.
+\end{itemize}
+
+\begin{ejemplo}{Para practicar: $r_f=4\,\%$, $R_M=12\,\%$, $\sigma_M=20\,\%$}
+Inviertes 1.000 €, pides prestados 500 € a $r_f$ y metes 1.500 € en $M$: $x_1=-0{,}5$, $x_2=1{,}5$.\\
+$E(R_P)=-0{,}5\cdot4+1{,}5\cdot12=16\,\%$. \ $\sigma_P=1{,}5\cdot20=30\,\%$. \ Con la CML: $4+\frac{12-4}{20}\cdot30=16\,\%$. \ Cuadra.
+\end{ejemplo}
+
+\begin{trampa}
+``Endeudarse para invertir en la cartera de mercado es asumir solo el riesgo de mercado'': \textbf{falso}, asumes
+\textbf{más} riesgo ($x_2>1$ multiplica $\sigma$). ``La CML usa la beta'': \textbf{falso}, usa $\sigma$; la que usa beta es
+la SML.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\section{El CAPM y la línea del mercado de valores (SML)}
+
+\begin{idea}
+El riesgo total de una acción no sirve para saber cuánto debe rendir: parte de ese riesgo se quita gratis diversificando.
+Lo que sí sirve es su riesgo de mercado, la beta. El CAPM dice: \textbf{lo que rinde lo seguro, más la prima del mercado
+multiplicada por la beta}. Una acción con beta 2 debe dar el doble de prima que la bolsa.
+\end{idea}
+
+No hay relación consistente entre el \textbf{riesgo total} de un título y su rentabilidad, pero \textbf{sí entre su riesgo de
+mercado (beta) y su rentabilidad}. Esa relación es la ecuación fundamental del CAPM (Modelo de Equilibrio de Activos
+Financieros): la \textbf{línea del mercado de valores} o \emph{security market line} (SML). Cuando el mercado está en
+equilibrio:
+
+\begin{formula}[CAPM, SML]
+$r_i=r_f+\beta_i\,(R_M-r_f)$
+\end{formula}
+\begin{letras}
+$r_i$ & rentabilidad (exigida o esperada en equilibrio) del título $i$.\\
+$r_f$ & tasa libre de riesgo.\\
+$\beta_i$ & riesgo de mercado del título $i$.\\
+$R_M$ & rentabilidad esperada del mercado.\\
+\end{letras}
+
+\begin{ejemplo}{Paso a paso}
+$r_f=4\,\%$, $R_M=10\,\%$, $\beta=1{,}5$. \
+\paso{Paso 1.} Prima del mercado: $10-4=6\,\%$. \
+\paso{Paso 2.} Por la beta: $1{,}5\times6=9\,\%$. \
+\paso{Paso 3.} Sumar lo seguro: $r=4+9=\mathbf{13\,\%}$.
+\end{ejemplo}
+
+\subsection{Para qué sirve el CAPM}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=2.6cm,y=0.42cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (2.4,0) node[below left]{$\beta$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,10) node[above right]{$r$};
+  \draw[gold,line width=1.1pt] (0,2) -- (2.2,9.6) node[above left,text=gold!70!black]{SML};
+  \node[left] at (0,2) {$r_f$};
+  \fill[okgreen] (0.9,7) circle (1.8pt) node[above left,align=right]{encima: infravalorado (comprar)\\proyecto: se acepta};
+  \fill[alert] (1.6,5) circle (1.8pt) node[below right,align=left]{debajo: sobrevalorado (vender)\\proyecto: se rechaza};
+  \draw[dashed,slate] (1,0) -- (1,5.45) -- (0,5.45) node[left]{$R_M$};
+  \node[below] at (1,0) {1};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{En la valoración de títulos.}
+  \begin{itemize}
+    \item Título \textbf{por encima} de la SML: ofrece más rentabilidad de la que exige su beta. Es una ganga, su precio es
+          bajo: \textbf{infravalorado}. Todos lo compran, su precio sube y su rentabilidad baja hasta la SML.
+    \item Título \textbf{por debajo} de la SML: ofrece menos de lo que exige su beta. Su precio es demasiado alto:
+          \textbf{sobrevalorado}.
+  \end{itemize}
+  \item \textbf{En la toma de decisiones de inversión.} Se calcula la rentabilidad exigida al proyecto con su beta,
+        $r=r_f+\beta_{proy}(R_M-r_f)$, y se compara con su TIR:
+  \begin{itemize}
+    \item TIR por encima de la SML (TIR $>r$): \textbf{región de aceptación}.
+    \item TIR por debajo (TIR $<r$): \textbf{región de rechazo}.
+  \end{itemize}
+\end{enumerate}
+
+\begin{ejemplo}{¿Infravalorado o sobrevalorado?}
+Con $r_f=4\,\%$ y $R_M=10\,\%$, una acción con $\beta=1{,}5$ debería dar un 13\,\%. Si los analistas esperan que dé un
+15\,\%, está \textbf{por encima} de la SML: \textbf{infravalorada}. Si esperan un 11\,\%, está por debajo:
+\textbf{sobrevalorada}.
+\end{ejemplo}
+
+\subsection{Inconvenientes del CAPM}
+\begin{itemize}
+  \item \textbf{Relativos a su validez empírica:}
+  \begin{itemize}
+    \item Se ha observado que la rentabilidad crece con la beta, pero \textbf{menos rápidamente} de lo que predice el CAPM.
+    \item Según el CAPM, la beta es la \textbf{única} razón para que las rentabilidades difieran. Sin embargo, el
+          \textbf{tamaño de la empresa} y el \textbf{ratio valor de mercado/valor contable} también parecen influir.
+  \end{itemize}
+  \item \textbf{Relativos a sus hipótesis de partida:}
+  \begin{itemize}
+    \item Supone que existe un \textbf{activo libre de riesgo}. Las letras del Tesoro garantizan una rentabilidad nominal,
+          pero siempre queda un riesgo por \textbf{inflación}.
+    \item Supone que los inversores pueden \textbf{prestar y pedir prestado al mismo tipo}. En la realidad, el tipo al que te
+          prestan es mayor que el que te pagan.
+  \end{itemize}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Teorías alternativas al CAPM}
+
+\subsection{El CAPM de consumo}
+\begin{itemize}
+  \item El \textbf{CAPM original} supone que a los inversores les importa el nivel y la incertidumbre de su
+        \textbf{riqueza}, que es la cartera de mercado. El riesgo de una acción es lo que aporta a la incertidumbre de la
+        riqueza.
+  \item El \textbf{CAPM de consumo} relaciona directamente la incertidumbre de las rentabilidades con la incertidumbre del
+        \textbf{consumo}. El riesgo de una acción es su \textbf{sensibilidad a los cambios en el consumo} de los
+        inversores, y su rentabilidad debería moverse con su \textbf{beta de consumo}, no con su beta de mercado.
+\end{itemize}
+
+\subsection{La teoría de valoración por arbitraje (TVA o APT)}
+\begin{idea}
+En vez de un solo factor (el mercado), la rentabilidad depende de \textbf{varios factores de la economía}: el PIB, la
+inflación, los tipos de interés, el petróleo… Cada acción tiene una sensibilidad distinta a cada uno.
+\end{idea}
+\begin{formula}[APT]
+$\text{Rentabilidad}=a+b_1\,r_{\text{factor }1}+b_2\,r_{\text{factor }2}+b_3\,r_{\text{factor }3}+\dots+\text{ruido}$\\[4pt]
+Prima esperada por riesgo: \quad $r-r_f=b_1\,(r_{\text{factor }1}-r_f)+b_2\,(r_{\text{factor }2}-r_f)+\dots$
+\end{formula}
+\begin{itemize}
+  \item Dos fuentes de riesgo: el de los \textbf{factores macroeconómicos}, que \textbf{no} se elimina diversificando, y el
+        \textbf{ruido} (sucesos propios de la empresa), que \textbf{sí} se elimina.
+  \item La prima de riesgo de un título depende de la \textbf{prima de cada factor} y de la \textbf{sensibilidad} ($b$) del
+        título a cada uno.
+\end{itemize}
+
+\begin{examen}[Cómo cae el Tema 5]
+\begin{itemize}
+  \item \textbf{Test}: riesgo específico frente a sistemático, qué significa cada valor de beta, SML (encima es
+        infravalorado), carteras mixtas (endeudarse aumenta el riesgo), ley de la covarianza media, CAPM de consumo y APT.
+  \item \textbf{Práctico}: cartera de 2 o 3 títulos (rentabilidad y riesgo), cartera de mínimo riesgo, cartera mixta con
+        préstamo o endeudamiento, calcular la beta o la rentabilidad con el CAPM y decir si un título está bien valorado.
+        Problemas 26 a 35 de la relación.
+\end{itemize}
+\end{examen}

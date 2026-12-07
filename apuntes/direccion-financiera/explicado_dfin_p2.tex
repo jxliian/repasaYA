@@ -1,0 +1,180 @@
+% =====================================================================
+%  DIRECCIÓN FINANCIERA (UGR) · Explicado desde cero · Segundo parcial T5–T8
+%  Fuente LaTeX del PDF publicado en
+%  public/ade/direccion-financiera/explicado-desde-cero-p2.pdf
+%  Compilar:  ./compilar.sh   (pdflatex x2)
+% =====================================================================
+\documentclass[10pt,a4paper,twoside]{article}
+
+\usepackage[a4paper,top=25mm,bottom=22mm,inner=21mm,outer=19mm,
+            headheight=19pt,headsep=6.3mm,footskip=10mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\AtBeginDocument{\spanishplainpercent}
+\usepackage{sourceserifpro}
+\usepackage[scale=0.96]{sourcesanspro}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[final]{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,tabularx,colortbl,array,multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakall]{truncate}
+\usepackage{fontawesome5}
+\usepackage{needspace}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Identidad corporativa
+% ---------------------------------------------------------------------
+\definecolor{navy}{HTML}{0B2545}
+\definecolor{steel}{HTML}{13315C}
+\definecolor{slate}{HTML}{5B6B7F}
+\definecolor{mist}{HTML}{EEF2F6}
+\definecolor{rule}{HTML}{C9D3DE}
+\definecolor{gold}{HTML}{B88A1B}
+\definecolor{goldbg}{HTML}{FBF5E6}
+\definecolor{alert}{HTML}{A4243B}
+\definecolor{alertbg}{HTML}{FBEEF0}
+\definecolor{okgreen}{HTML}{2E7D5B}
+
+\newcommand{\sffam}{\sffamily}
+\renewcommand{\familydefault}{\rmdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.3em}
+\setlist[itemize]{label={\color{steel}\scriptsize$\blacksquare$}}
+\setlist[enumerate]{label={\sffamily\bfseries\color{steel}\arabic*.}}
+
+% Notación oficial del Departamento
+\newcommand{\di}{)_{di}}
+\newcommand{\ai}{)_{ai}}
+\newcommand{\an}[2]{a_{\overline{#1}|#2}}
+\newcommand{\eur}{\,\text{€}}
+
+% ---------------------------------------------------------------------
+%  Títulos
+% ---------------------------------------------------------------------
+\titleformat{\section}[block]
+  {\sffamily\bfseries\Large\color{navy}}
+  {\thesection}{0.8em}{}[\vspace{2pt}{\color{gold}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titleformat{\subsection}[hang]
+  {\sffamily\bfseries\large\color{steel}}
+  {\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\titleformat{\subsubsection}[runin]
+  {\sffamily\bfseries\normalsize\color{navy}}{}{0pt}{}[.]
+\titlespacing*{\subsubsection}{0pt}{7pt}{0.5em}
+
+% Portada de cada tema
+\newcommand{\tema}[3]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{part}{Tema #1 · #2}%
+  \markboth{Tema #1 · #2}{}%
+  \begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0pt,
+      left=12pt,right=12pt,top=14pt,bottom=14pt,boxrule=0pt,
+      borderline north={2.5pt}{0pt}{gold}]
+    {\sffamily\color{gold}\bfseries\small TEMA #1}\par\vspace{3pt}
+    {\sffamily\color{white}\bfseries\LARGE #2}\par\vspace{6pt}
+    {\sffamily\color{white!80!navy}\small #3}
+  \end{tcolorbox}\vspace{4pt}%
+  \setcounter{section}{0}%
+  \renewcommand{\thesection}{#1.\arabic{section}}%
+  \renewcommand{\theHsection}{#1.\arabic{section}}%
+}
+
+% ---------------------------------------------------------------------
+%  Cajas
+% ---------------------------------------------------------------------
+\tcbset{base/.style={enhanced,breakable,arc=1.5pt,boxrule=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=7pt,after skip=7pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=white}}
+
+% Fórmula clave
+\newtcolorbox{formula}[1][]{base,colback=mist,colframe=steel,
+  borderline west={3pt}{0pt}{steel},
+  title={\faSquareRoot*\ \ #1},colbacktitle=steel}
+% Lo esencial (resumen de tema)
+\newtcolorbox{esencial}{base,colback=white,colframe=rule,boxrule=0.6pt,
+  borderline west={3pt}{0pt}{gold},
+  title={\faBullseye\ \ Lo que tienes que dominar},colbacktitle=navy}
+% En el examen
+\newtcolorbox{examen}[1][En el examen]{base,colback=goldbg,colframe=gold,
+  borderline west={3pt}{0pt}{gold},title={\faClipboardCheck\ \ #1},
+  colbacktitle=gold}
+% Trampa
+\newtcolorbox{trampa}[1][Trampa de examen]{base,colback=alertbg,colframe=alert,
+  borderline west={3pt}{0pt}{alert},title={\faExclamationTriangle\ \ #1},
+  colbacktitle=alert}
+% Ejemplo resuelto
+\newtcolorbox{ejemplo}[1]{base,colback=white,colframe=rule,boxrule=0.6pt,
+  title={\faCalculator\ \ #1},colbacktitle=slate}
+
+% Tablas
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcommand{\thead}[1]{\leavevmode\sffamily\bfseries\color{white}#1}
+\newcommand{\headrow}{\rowcolor{steel}}
+\renewcommand{\arraystretch}{1.18}
+
+% ---------------------------------------------------------------------
+%  Cabeceras y pies
+% ---------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[LE]{\sffamily\footnotesize\bfseries\color{navy}\thepage\hspace{1.2em}%
+  \mdseries\color{slate}\truncate{0.78\textwidth}{Dirección Financiera · Explicado desde cero T5–T8}}
+\fancyhead[RO]{\sffamily\footnotesize\color{slate}\truncate{0.78\textwidth}{\leftmark}%
+  \hspace{1.2em}\bfseries\color{navy}\thepage}
+\fancyfoot[C]{\sffamily\scriptsize\color{slate!80}repasaYA · Grado en ADE · Universidad de Granada}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+\hypersetup{pdftitle={Dirección Financiera · Explicado desde cero (Temas 5–8)},
+  pdfauthor={repasaYA},pdfsubject={Segundo parcial · UGR}}
+
+% Índice
+\makeatletter
+\renewcommand{\l@part}[2]{\vspace{5pt}\noindent
+  {\sffamily\bfseries\color{navy}#1\hfill\color{steel}#2}\par}
+\renewcommand{\l@section}{\@dottedtocline{1}{1.2em}{2.4em}}
+\setcounter{tocdepth}{1}
+\makeatother
+\renewcommand{\contentsname}{Índice}
+
+% Cajas propias de este documento
+\definecolor{ideabg}{HTML}{EEF7F2}
+% La idea en sencillo
+\newtcolorbox{idea}[1][La idea en sencillo]{base,colback=ideabg,colframe=okgreen,
+  borderline west={3pt}{0pt}{okgreen},title={\faLightbulb\ \ #1},colbacktitle=okgreen}
+% Qué significa cada letra
+\newenvironment{letras}{\begin{center}\small\begin{tabular}{@{}>{\leavevmode\color{navy}}p{2.3cm}
+  >{\raggedright\arraybackslash}p{\dimexpr\linewidth-2.3cm-2\tabcolsep\relax}@{}}}%
+  {\end{tabular}\end{center}}
+% Paso numerado dentro de un ejemplo
+\newcommand{\paso}[1]{\par\smallskip{\sffamily\bfseries\color{steel}#1}\quad}
+
+% =====================================================================
+\begin{document}
+% =====================================================================
+\input{p2/explicado_intro}
+\input{p2/explicado_t5}
+\input{p2/explicado_t6}
+\input{p2/explicado_t7}
+\input{p2/explicado_t8}
+\input{p2/explicado_final}
+\end{document}

@@ -1,0 +1,443 @@
+% =====================================================================
+\tema{7}{Política de endeudamiento}{7.1 Panorámica · 7.2 Endeudamiento sin impuestos (MM I) · 7.3 Apalancamiento y rentabilidad (MM II) · 7.4 Posición tradicional · 7.5 Impuestos y costes de insolvencia}
+% =====================================================================
+
+\begin{idea}[De qué va el tema en una frase]
+¿Gana valor una empresa por endeudarse? Modigliani y Miller dicen que, en un mundo perfecto sin impuestos, \textbf{no}: da
+igual cómo cortes la pizza. Con impuestos, \textbf{sí}, porque los intereses ahorran impuestos. Pero demasiada deuda trae
+riesgo de quiebra, que resta valor. La deuda óptima está en el equilibrio entre las dos cosas.
+\end{idea}
+
+% ---------------------------------------------------------------------
+\section{El objetivo y la pregunta del tema}
+
+\begin{itemize}
+  \item El objetivo financiero de la empresa es \textbf{maximizar su valor de mercado} $V$.
+  \item Con las decisiones de inversión y la política de dividendos ya fijadas, queremos saber \textbf{cómo afecta la política
+        de endeudamiento al valor de la empresa}, para buscar el máximo $V$.
+  \item Dos empresas con los mismos activos y los mismos resultados operativos:
+  \begin{itemize}
+    \item \textbf{Empresa U} (\emph{unlevered}, sin deuda, $L=D/E=0$): todo el flujo va al accionista. $V_U=E_U$.
+    \item \textbf{Empresa L} (\emph{levered}, endeudada, $L=D/E>0$): el flujo se reparte entre obligacionistas y
+          accionistas. $V_L=D_L+E_L$.
+  \end{itemize}
+  \item La pregunta: \textbf{¿es irrelevante la política de endeudamiento?} Hay dos respuestas: \textbf{MM sin impuestos}
+        (sí, es irrelevante; $V$ y $r_A$ constantes) y la \textbf{posición tradicional} (no; hay un $L^*$ óptimo con $r_A$
+        mínimo y $V$ máximo).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Proposición I de Modigliani y Miller (sin impuestos)}
+
+\begin{formula}[Proposición I]
+En mercados de capitales perfectos, la estructura de capital es \textbf{irrelevante} para el valor de la empresa:
+\qquad $V_L=V_U$
+\end{formula}
+
+\begin{idea}
+¿Por qué iba a pagar un inversor más por una empresa endeudada, si él mismo puede pedir un préstamo y conseguir lo mismo?
+Y si la empresa se endeuda y a él no le gusta, puede deshacerlo prestando dinero. Lo que el inversor puede hacer por su
+cuenta, no lo paga.
+\end{idea}
+
+La demostración usa una regla: \textbf{en un mercado eficiente, dos estrategias que dan el mismo resultado deben costar lo
+mismo}. Suponemos que se reparte el 100\,\% del beneficio como dividendo.
+
+\paso{Caso 1. Inversor poco arriesgado.} Compra el 1\,\% de las acciones de U (sin deuda).
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Estrategia & Inversión & Resultado\\
+\midrule
+1\,\% de las acciones de U & $0{,}01\,V_U$ & $0{,}01\cdot$Beneficios\\
+\addlinespace
+1\,\% de la deuda de L & $0{,}01\,D_L$ & $0{,}01\cdot$Intereses\\
+1\,\% de las acciones de L & $0{,}01\,E_L$ & $0{,}01\cdot$(Beneficios $-$ Intereses)\\
+Total & $0{,}01\,(D_L+E_L)=0{,}01\,V_L$ & $0{,}01\cdot$Beneficios\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mismo resultado $\Rightarrow$ mismo coste: $0{,}01\,V_U=0{,}01\,V_L$ $\Rightarrow$ $\mathbf{V_U=V_L}$.
+
+\paso{Caso 2. Inversor arriesgado.} Compra el 1\,\% de las acciones de L (endeudada). La alternativa: compra el 1\,\% de U y
+se endeuda por su cuenta en el 1\,\% de la deuda de L.
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Estrategia & Inversión & Resultado\\
+\midrule
+1\,\% de las acciones de L & $0{,}01\,E_L=0{,}01\,(V_L-D_L)$ & $0{,}01\cdot$(Beneficios $-$ Intereses)\\
+\addlinespace
+Compra 1\,\% de las acciones de U & $0{,}01\,V_U$ & $0{,}01\cdot$Beneficios\\
+Se endeuda por su cuenta & $-0{,}01\,D_L$ & $-0{,}01\cdot$Intereses\\
+Total & $0{,}01\,(V_U-D_L)$ & $0{,}01\cdot$(Beneficios $-$ Intereses)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mismo resultado $\Rightarrow$ $0{,}01\,(V_L-D_L)=0{,}01\,(V_U-D_L)$ $\Rightarrow$ $\mathbf{V_L=V_U}$.
+
+\paso{Conclusión.} Tanto si el inversor es conservador como arriesgado, las dos empresas valen lo mismo. Esto se cumple
+\textbf{siempre que los mercados sean perfectos y los inversores puedan endeudarse en las mismas condiciones que las
+empresas}. Por eso nadie paga más por una empresa endeudada.
+
+\begin{ejemplo}{Diapositivas (Brealey, Myers, Marcus y Mateos): la empresa sin deuda que pasa a $D=E$}
+\paso{Situación inicial.} 100.000 acciones a 10 \$: $V=E=1$ millón \$. Sin deuda, todo el beneficio se reparte, resultados
+a perpetuidad:
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Estado de la economía & Depresión & Normal & Auge\\
+\midrule
+Resultados operativos & 75.000 & 125.000 & 175.000\\
+Beneficio por acción (BPA) & 0,75 & 1,25 & 1,75\\
+Rentabilidad de las acciones & 7,5\,\% & \textbf{12,5\,\%} & 17,5\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+El BPA es el resultado entre 100.000 acciones; la rentabilidad es el BPA entre los 10 \$ que cuesta la acción. La
+rentabilidad esperada (escenario normal) es 12,5\,\%.
+
+\paso{La propuesta.} El director financiero emite 500.000 \$ de deuda al 10\,\% y recompra 50.000 acciones ($D=E$).
+\begin{itemize}
+  \item El valor total de deuda $+$ capital sigue siendo 1 millón \$.
+  \item El capital propio cae a la mitad: $50.000\times10=500.000$ \$.
+  \item Los accionistas han recibido 500.000 \$ en efectivo.
+  \item La reestructuración \textbf{no afecta a $V$} y \textbf{ni enriquece ni empobrece} a los accionistas.
+\end{itemize}
+
+\paso{Con deuda} (intereses $=10\,\%\times500.000=50.000$; 50.000 acciones):
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Estado de la economía & Depresión & Normal & Auge\\
+\midrule
+Resultados operativos & 75.000 & 125.000 & 175.000\\
+Intereses & 50.000 & 50.000 & 50.000\\
+Beneficio después de intereses & 25.000 & 75.000 & 125.000\\
+BPA & 0,50 & 1,50 & 2,50\\
+Rentabilidad de las acciones & 5\,\% & \textbf{15\,\%} & 25\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+El BPA y $r_E$ cambian en los tres escenarios. Con deuda, \textbf{el BPA mejora solo si el resultado supera 100.000 \$}
+(en ese punto, $\frac{100.000}{100.000}=\frac{100.000-50.000}{50.000}=1$ \$ en los dos casos).
+
+\paso{Pero el accionista puede hacerlo él solo.}
+\begin{itemize}
+  \item \textbf{Replicar el endeudamiento}: pone 10 \$ suyos, pide prestados otros 10 \$ y compra 2 acciones de la empresa
+        sin deuda. Gana: depresión $1{,}50-1=0{,}50$; normal $2{,}50-1=1{,}50$; auge $3{,}50-1=2{,}50$. Sobre sus 10 \$:
+        5\,\%, 15\,\%, 25\,\%. Lo mismo que con la empresa endeudada.
+  \item \textbf{Deshacer el endeudamiento}: compra 1 acción de la empresa endeudada (10 \$) y presta otros 10 \$ al 10\,\%.
+        Gana: $0{,}50+1=1{,}50$; $1{,}50+1=2{,}50$; $2{,}50+1=3{,}50$. Sobre sus 20 \$: 7,5\,\%, 12,5\,\%, 17,5\,\%. Lo
+        mismo que sin deuda.
+\end{itemize}
+Por tanto, siempre que los inversores puedan prestar y pedir prestado en las mismas condiciones que la empresa, el valor de
+la empresa endeudada $=$ el de la no endeudada (\textbf{Proposición I}).
+\end{ejemplo}
+
+% ---------------------------------------------------------------------
+\section{Apalancamiento y rentabilidad: Proposición II de MM}
+
+\paso{Qué hace la deuda con el riesgo.} En el ejemplo, la reestructuración no cambia el resultado operativo (el
+\textbf{riesgo operativo} es el mismo), pero \textbf{amplifica las subidas y las bajadas} del BPA: con deuda pasa de 0,50 a
+2,50 en vez de 0,75 a 1,75. Eso es el \textbf{riesgo financiero} (apalancamiento). El apalancamiento sube $r_E$, pero
+también el riesgo, y los dos efectos se anulan: el valor para los accionistas no cambia.
+
+\paso{De dónde sale la fórmula.} Partimos de $r_A=\frac{D}{D+E}r_D+\frac{E}{D+E}r_E$ y despejamos $r_E$:
+\begin{enumerate}
+  \item Multiplicar por $(D+E)$: \ $r_A\,D+r_A\,E=D\,r_D+E\,r_E$.
+  \item Despejar: \ $E\,r_E=E\,r_A+D\,r_A-D\,r_D$.
+  \item Dividir entre $E$: \ $r_E=r_A+\frac DE\,(r_A-r_D)$.
+\end{enumerate}
+
+\begin{formula}[Proposición II]
+$r_E=r_A+\dfrac DE\,(r_A-r_D)$
+\end{formula}
+
+\begin{itemize}
+  \item La rentabilidad que esperan los accionistas de una empresa endeudada \textbf{crece proporcionalmente al ratio de
+        endeudamiento $D/E$}.
+  \item La velocidad a la que crece depende del \textbf{diferencial $r_A-r_D$}.
+  \item $r_E$ es lo que rendiría sin deudas ($r_A$) \textbf{más una prima por riesgo financiero} igual a $D/E$ veces el
+        diferencial.
+  \item Como $V=\frac{RO}{r_A}$ (resultado operativo entre $r_A$) y $r_A$ es constante, $V$ es constante. Cuando cambian los
+        pesos $D/V$ y $E/V$, el cambio de $r_E$ lo compensa exactamente y $r_A$ se queda igual.
+\end{itemize}
+
+\begin{ejemplo}{Con los números de las diapositivas}
+Sin deuda, $r_A=r_E=12{,}5\,\%$. Con $D=E$ y $r_D=10\,\%$: \
+$r_E=12{,}5+\frac{500.000}{500.000}(12{,}5-10)=12{,}5+2{,}5=\mathbf{15\,\%}$. Es justo la rentabilidad del escenario
+normal con deuda. \ Comprobación: $r_A=0{,}5\cdot10+0{,}5\cdot15=12{,}5\,\%$. No cambia.
+\end{ejemplo}
+
+\begin{formula}[Síntesis de las dos proposiciones]
+\textbf{I}: el valor de la empresa es independiente de cómo se financia.\\
+\textbf{II}: la rentabilidad esperada por los accionistas crece con el endeudamiento.\\
+\textbf{Juntas}: al aumentar la deuda el accionista asume más riesgo y exige más rentabilidad; ese aumento de rentabilidad
+compensa \textbf{exactamente} el aumento de riesgo. Por eso el valor de la acción en el mercado no varía.
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=1.1cm,y=0.32cm]
+  \begin{scope}
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (4.5,0) node[below left]{$D/E$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,12) node[above right]{$r$};
+  \draw[alert,line width=1.1pt] (0,5) -- (4.2,11.3) node[above left]{$r_E$};
+  \draw[steel,line width=1.1pt] (0,5) -- (4.2,5) node[above left]{$r_A$};
+  \draw[gold,line width=1.1pt] (0,2.5) -- (4.2,2.5) node[above left,text=gold!70!black]{$r_D$};
+  \node[below,align=center] at (2.1,-1) {MM sin impuestos: $r_A$ constante};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (4.5,0) node[below left]{$D$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,12) node[above right]{$V$};
+  \draw[steel,line width=1.1pt] (0,7) -- (4.2,7) node[above left]{$V$};
+  \node[below,align=center] at (2.1,-1) {MM sin impuestos: $V$ constante};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+El \textbf{coste de capital} (coste de oportunidad del capital, $r_A$) refleja \textbf{solo el riesgo económico} de la
+empresa: es lo que se exigiría si se financiara solo con fondos propios.
+
+\begin{trampa}[Versiones falsas que caen en el test]
+\begin{itemize}
+  \item ``La Proposición I dice que $r_E$ crece con el endeudamiento'': falso, eso es la II.
+  \item ``La II dice que el apalancamiento no influye en el riesgo de las acciones'': falso, influye y por eso sube $r_E$.
+  \item ``$r_E$ crece proporcionalmente a $D/V$'': falso, es a $D/E$.
+  \item ``Hay una estructura de capital óptima según MM sin impuestos'': falso, eso es la posición tradicional.
+  \item Si $r_A<r_D$, $r_E$ \textbf{baja} al endeudarse (problema 50): el diferencial es negativo.
+\end{itemize}
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\section{La posición tradicional}
+
+\paso{Supuestos.}
+\begin{itemize}
+  \item El coste de la deuda $r_D$ se mantiene \textbf{constante} para cualquier nivel de endeudamiento, aunque a partir de
+        cierto nivel puede subir algo.
+  \item El coste del capital propio $r_E$ crece con el endeudamiento (como en MM), pero \textbf{a niveles bajos de deuda crece
+        más despacio} que $L$. A partir de cierto nivel, cada aumento de deuda sube $r_E$ \textbf{más que
+        proporcionalmente}.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=1.1cm,y=0.32cm]
+  \begin{scope}
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (4.8,0) node[below left]{$L=D/E$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,13) node[above right]{$r$};
+  \draw[alert!40,dashed,line width=0.8pt] (0,5) -- (4.3,11.3) node[right]{$r_E$ (MM)};
+  \draw[alert,line width=1.1pt] (0,5) .. controls (2,6) and (3.2,7.5) .. (4.3,12.5) node[right]{$r_E$ trad.};
+  \draw[steel!40,dashed,line width=0.8pt] (0,5) -- (4.3,5) node[right]{$r_A$ (MM)};
+  \draw[steel,line width=1.1pt] (0,5) .. controls (1.5,3.2) and (2.6,3.2) .. (4.3,6.5) node[right]{$r_A$ trad.};
+  \draw[gold,line width=1.1pt] (0,2.2) -- (3,2.2) .. controls (3.6,2.3) and (4,3) .. (4.3,3.6) node[right]{$r_D$};
+  \draw[dotted,slate] (2.05,0) node[below]{$L^*$} -- (2.05,3.7);
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (4.5,0) node[below left]{$L$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,13) node[above right]{$V$};
+  \draw[steel,line width=1.1pt] (0,6) .. controls (1.5,10.5) and (2.6,10.5) .. (4.2,5);
+  \draw[dotted,slate] (2.05,0) node[below]{$L^*$} -- (2.05,9.4) node[above]{$V_{max}$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paso{Conclusiones.}
+\begin{itemize}
+  \item Al aumentar la deuda, el coste de capital $r_A$ \textbf{baja}, pero a partir de cierto nivel \textbf{empieza a subir}.
+  \item Existe una \textbf{estructura financiera óptima}: el nivel de deuda $L^*$ que \textbf{minimiza $r_A$} y, por tanto,
+        \textbf{maximiza $V$}.
+  \item En valor de mercado, el óptimo se alcanza endeudándose hasta el punto de inflexión.
+\end{itemize}
+
+\begin{trampa}
+MM sin impuestos: $r_A$ y $V$ \textbf{constantes}, no hay óptimo. Posición tradicional: $r_A$ con forma de U, hay un óptimo.
+No los mezcles.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\section{La influencia de los impuestos}
+
+\begin{idea}
+Los intereses de la deuda se restan antes de pagar el impuesto de sociedades. Si pagas 50.000 € de intereses y el impuesto
+es del 35\,\%, Hacienda te cobra 17.500 € menos. Ese ahorro es dinero que se queda en la empresa para accionistas y
+obligacionistas: \textbf{con impuestos, endeudarse sí crea valor}.
+\end{idea}
+
+\begin{ejemplo}{Diapositivas: deuda cero frente a deuda de 500.000 al 10\,\%, impuesto del 35\,\%}
+\begin{center}\small
+\begin{tabular}{@{}l r r@{}}
+\toprule
+ & Deuda cero & Deuda 500.000\\
+\midrule
+Resultado operativo esperado & 125.000 & 125.000\\
+Intereses al 10\,\% & 0 & 50.000\\
+Beneficio antes de impuestos & 125.000 & 75.000\\
+Impuestos al 35\,\% & 43.750 & 26.250\\
+Beneficio después de impuestos & 81.250 & 48.750\\
+\textbf{Deuda $+$ capital} (intereses $+$ beneficio) & \textbf{81.250} & \textbf{98.750}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paso{Paso 1. Ahorro anual.} $98.750-81.250=17.500$, que es $43.750-26.250$ de impuestos y también
+$35\,\%\times50.000$ de intereses.
+
+\paso{Paso 2. Valor actual del ahorro.} Es perpetuo y tan seguro como la deuda, así que se descuenta a $r_D$:
+$VA=\frac{17.500}{0{,}10}=\mathbf{175.000}$ \$, que es $T_c\times D=0{,}35\times500.000$.
+\end{ejemplo}
+
+\begin{formula}[Valor actual de los ahorros fiscales (deuda perpetua)]
+$VA(AF)=\dfrac{\text{ahorro fiscal anual}}{r_D}=\dfrac{T_c\,(r_D\,D)}{r_D}=T_c\,D$
+\end{formula}
+
+\begin{ejemplo}{Diapositivas: ¿de quién es el ahorro fiscal?}
+Empresa U: 2.000 de fondos propios. Empresa L: 1.000 de fondos propios y 1.000 de deuda al 8\,\%. Las dos tienen un BAIT de
+1.000 y un impuesto del 35\,\%.
+\begin{center}\small
+\begin{tabular}{@{}l r r@{}}
+\toprule
+ & U (sin deuda) & L (con deuda)\\
+\midrule
+BAIT & 1.000 & 1.000\\
+Renta del obligacionista (intereses) & 0 & 80\\
+Renta antes de impuestos & 1.000 & 920\\
+Impuesto & 350 & 322\\
+Renta neta del accionista & 650 & 598\\
+\textbf{Renta total} (accionista $+$ obligacionista) & \textbf{650} & \textbf{678} $=598+80$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paso{Paso 1.} Ahorro fiscal por intereses: $35\,\%\times8\,\%\times1.000=28$, que es también $350-322$ y $678-650$.\\
+\paso{Paso 2.} Un inversor que es a la vez accionista y obligacionista prefiere L: cobra 678 en vez de 650. El ahorro
+fiscal es \textbf{de los inversores}, que se lo quitan a Hacienda.\\
+\paso{Paso 3.} $VA(AF)=\frac{0{,}35\cdot0{,}08\cdot1.000}{0{,}08}=350$. \ Valor de L: $2.000+350=\mathbf{2.350}$ (activos
+2.000 $+$ VA del ahorro fiscal 350), con 1.000 de deuda y 1.350 de fondos propios.
+\end{ejemplo}
+
+\begin{formula}[Valor de la empresa con impuestos]
+$V_a=V_{fp}+VA(af)$
+\end{formula}
+\begin{letras}
+$V_a$ & valor de la empresa \textbf{apalancada} (con deuda).\\
+$V_{fp}$ & valor que tendría financiada \textbf{solo con fondos propios}.\\
+$VA(af)$ & valor actual de los \textbf{ahorros fiscales} por intereses.\\
+\end{letras}
+Con impuestos: más deuda $\Rightarrow$ más ahorro fiscal $\Rightarrow$ \textbf{más valor}. Y el CMPC después de impuestos,
+$CMPC=(1-T_c)\,r_D\frac{D}{D+E}+r_E\frac{E}{D+E}$, \textbf{baja} al aumentar la deuda.
+
+% ---------------------------------------------------------------------
+\section{Los costes de insolvencia y la teoría del equilibrio}
+
+\paso{¿Entonces hay que financiarse al 100\,\% con deuda?} Es evidente que las empresas no lo hacen. Falta una variable: los
+\textbf{costes de insolvencia financiera}.
+
+\paso{Qué son.} Costes \textbf{directos} (legales y administrativos) e \textbf{indirectos} (lo difícil que es dirigir una
+empresa al borde de la quiebra). Incluyen:
+\begin{itemize}
+  \item liquidar activos por debajo de su precio de mercado;
+  \item contratar abogados y técnicos;
+  \item que conseguir financiación se vuelva difícil;
+  \item que los acreedores intervengan en las decisiones de la empresa;
+  \item abandonar proyectos rentables futuros y dejar de pagar dividendos.
+\end{itemize}
+\paso{De qué dependen.} De la \textbf{probabilidad} de insolvencia y de la \textbf{magnitud} de los costes si se produce.
+
+\begin{formula}[Teoría del equilibrio de la estructura de capital]
+$V_{\text{total}}=V_{\text{financiación propia}}+VA(\text{ahorro fiscal})-VA(\text{costes de insolvencia})$\\[3pt]
+\textbf{Óptimo}: endeudarse hasta que el valor del ahorro fiscal de la deuda \textbf{adicional} se compense
+\textbf{exactamente} con el valor de los costes de insolvencia de esa deuda adicional.
+\end{formula}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=1.3cm,y=0.42cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (5,0) node[below left]{deuda};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,10) node[above right]{$V$};
+  \draw[slate,line width=0.8pt] (0,4) -- (4.8,4) node[right]{sin deuda};
+  \draw[okgreen,dashed,line width=0.9pt] (0,4) -- (4.8,9.4) node[right]{$+$ ahorro fiscal};
+  \draw[steel,line width=1.2pt] (0,4) .. controls (1.6,6.2) and (2.4,6.9) .. (4.8,5) node[right]{valor real};
+  \draw[dotted,slate] (2.4,0) node[below]{óptimo} -- (2.4,6.4);
+  \node[alert,align=center] at (3.9,7.4) {costes de\\insolvencia};
+\end{tikzpicture}
+\end{center}
+Al aumentar la deuda aumenta el peligro de insolvencia; los inversores lo penalizan y la cotización cae.
+
+% ---------------------------------------------------------------------
+\section{Insolvencia sin quiebra: los juegos del accionista}
+
+\begin{idea}
+Cuando la empresa va mal pero aún no ha quebrado, el accionista (que manda) puede tomar decisiones que le benefician a él y
+perjudican al banco. Es un \textbf{conflicto de agencia} entre accionistas y obligacionistas, y es otro coste de la deuda.
+\end{idea}
+
+\begin{itemize}
+  \item No todas las empresas en dificultades llegan a la quiebra. Si tienen liquidez para pagar los intereses, pueden
+        posponerla un tiempo.
+  \item Estas situaciones generan \textbf{costes de agencia} por el conflicto entre accionistas y obligacionistas, que
+        afectan a las decisiones de inversión, financiación y producción.
+  \item Las acciones son como una \textbf{opción de compra} sobre la empresa: $E=\text{CALL}=\max(V-D;\,0)$. Si la empresa
+        vale menos que la deuda, el accionista no pierde más (vale 0), pero si las cosas salen bien se queda con todo lo que
+        supere la deuda.
+\end{itemize}
+
+\paso{La empresa del ejemplo: Fichero Circular.} Hay una acción y una obligación. El accionista es el director financiero.
+La deuda vence en un año.
+\begin{center}\small
+\begin{tabular}{@{}l r | l r@{}}
+\toprule
+\multicolumn{4}{c}{\textbf{Valor contable}}\\
+\midrule
+Fondo de maniobra & 20 & Obligaciones (D) & 50\\
+Activo fijo & 80 & Acciones (E) & 50\\
+Total & 100 & Total & 100\\
+\midrule
+\multicolumn{4}{c}{\textbf{Valor de mercado}}\\
+\midrule
+Fondo de maniobra & 20 & Obligaciones (D) & 25\\
+Activo fijo & 10 & Acciones (E) & 5\\
+Total (V) & 30 & Total & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+La empresa vale 30 y debe 50: está en apuros. Las acciones aún valen 5 porque falta un año para que venza la deuda y algo
+puede salir bien (valor temporal de la opción).
+
+\begin{ejemplo}{Juego 1: trasladar el riesgo a los obligacionistas}
+Hay liquidez para ir pagando intereses. El accionista apuesta por un proyecto \textbf{muy arriesgado}: invierte 10 hoy; en
+$t=1$ da 120 con un 10\,\% de probabilidad o 0 con un 90\,\%.
+
+\paso{Paso 1. VAN.} Valor esperado: $120\cdot0{,}1+0\cdot0{,}9=12$, que descontado a $r_A$ da 8. $VAN=-10+8=\mathbf{-2}$. Es
+un mal proyecto.
+
+\paso{Paso 2. Nuevo balance a mercado.} Fondo de maniobra $20-10=10$; activo fijo $10+8=18$; total $V=28$ (bajó 2).
+Pero la deuda pasa a valer \textbf{20} (bajó 5) y las acciones \textbf{8} (subieron 3).
+
+\paso{Por qué.} Al aumentar la volatilidad de $V$ (el subyacente de la opción), sube el valor de la opción, que son las
+acciones. El riesgo se \textbf{traslada} de las acciones a la deuda: la deuda pierde valor y las acciones ganan. Los
+accionistas de empresas endeudadas \textbf{ganan asumiendo proyectos que aumentan el riesgo}, aunque destruyan valor.
+\end{ejemplo}
+
+\begin{ejemplo}{Juego 2: negarse a aportar capital}
+Ahora la empresa \textbf{no tiene liquidez suficiente}. Se le presenta un proyecto \textbf{relativamente seguro}: invertir 10,
+que se financian con una ampliación de capital (los pone el accionista), con $VA(\text{flujos})=15$.
+
+\paso{Paso 1. VAN.} $VAN=-10+15=\mathbf{+5}$. Es un buen proyecto.
+
+\paso{Paso 2. Nuevo balance a mercado.} Fondo de maniobra 20; activo fijo $10+15=25$; total $V=45$ (subió 15). La deuda pasa
+a \textbf{33} (sube 8) y las acciones a \textbf{12} (suben 7).
+
+\paso{Paso 3. Lo que gana el accionista.} Pone 10 y sus acciones suben solo 7: \textbf{pierde 3}. El VAN se reparte con el
+obligacionista, que gana 8 sin poner nada.
+
+\paso{Conclusión.} Al proyecto seguro le conviene a la empresa (crea valor), pero \textbf{no al accionista}, que lo rechaza.
+Ahí aparece el coste de insolvencia derivado del conflicto de agencia.
+\end{ejemplo}
+
+\begin{examen}[Cómo cae el Tema 7]
+\begin{itemize}
+  \item \textbf{Test}: distinguir la Proposición I de la II y sus versiones falsas; posición tradicional (óptimo) frente a
+        MM (sin óptimo); $VA(AF)=T_c\,D$; el óptimo con insolvencia (ahorro adicional $=$ coste adicional
+        \emph{exactamente}); qué hace cada juego del accionista.
+  \item \textbf{Práctico}: replicar o deshacer endeudamiento con cifras, calcular $r_E$ con la Proposición II y el valor de
+        una empresa con deuda e impuestos. Problemas 49 a 55.
+\end{itemize}
+\end{examen}

@@ -1,0 +1,115 @@
+% ---------------------------------------------------------------------
+%  PORTADA
+% ---------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-128mm]current page.north east);
+  \fill[gold] ([yshift=-128mm]current page.north west) rectangle ([yshift=-130mm]current page.north east);
+  \node[anchor=north west,text width=150mm,align=left] at ([xshift=24mm,yshift=-30mm]current page.north west)
+   {\sffamily\color{gold}\bfseries\large DIRECCIÓN FINANCIERA\\[2pt]
+    \color{white!75!navy}\mdseries\normalsize Grado en ADE · Facultad de CC.~Económicas y Empresariales · UGR};
+  \node[anchor=north west,text width=160mm,align=left] at ([xshift=24mm,yshift=-62mm]current page.north west)
+   {\sffamily\color{white}\bfseries\fontsize{34}{38}\selectfont Explicado desde cero\\[4pt]
+    \fontsize{17}{21}\selectfont\mdseries Segundo parcial · Temas 5 a 8};
+  \node[anchor=north west,text width=150mm,align=left] at ([xshift=24mm,yshift=-104mm]current page.north west)
+   {\sffamily\color{white!80!navy}\small Todo lo que dicen las diapositivas, en el mismo orden, explicado paso a paso:\\
+    la idea en sencillo, qué significa cada letra, un ejemplo cuenta a cuenta y cómo lo preguntan.};
+\end{tikzpicture}
+
+\vspace*{118mm}
+
+\begin{minipage}[t]{0.47\textwidth}
+{\sffamily\bfseries\color{navy}Qué hay dentro}\par\vspace{3pt}
+{\color{gold}\rule{\linewidth}{1pt}}\par\vspace{2pt}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{steel}}l L@{}}
+0  & Las cinco ideas que lo unen todo\\
+T5 & Riesgo, carteras, Markowitz, CML, CAPM, APT\\
+T6 & Betas, coste de capital, riesgo específico, fase piloto, equivalentes ciertos\\
+T7 & Modigliani y Miller, posición tradicional, impuestos, insolvencia\\
+T8 & CMPC, tres pasos, VAA, subvenciones, deuda fija y reequilibrada\\
+F  & Cómo resolver el problema y repaso final
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+{\sffamily\bfseries\color{navy}Cómo leerlo}\par\vspace{3pt}
+{\color{gold}\rule{\linewidth}{1pt}}\par\vspace{2pt}
+\small
+\begin{itemize}[leftmargin=1.1em]
+  \item \textcolor{okgreen}{\textbf{Verde}}: la idea en sencillo. Léela primero.
+  \item \textcolor{steel}{\textbf{Azul}}: la fórmula que hay que saberse.
+  \item \textbf{Gris}: ejemplo de las diapositivas resuelto paso a paso.
+  \item \textcolor{gold}{\textbf{Ámbar}}: cómo cae en el examen.
+  \item \textcolor{alert}{\textbf{Rojo}}: trampas del test.
+\end{itemize}
+Complementa a los \emph{Apuntes de examen} (resumen para repasar) y a la \emph{Relación P26--P65 resuelta}.
+\end{minipage}
+
+\vfill
+{\sffamily\scriptsize\color{slate}
+Elaborado a partir de las presentaciones oficiales del Departamento de Economía Financiera y Contabilidad de la UGR
+(Temas 5, 6, 7 y 8) y de Brealey, Myers y Allen, \emph{Principios de Finanzas Corporativas}. Los números de los ejemplos
+son los de las diapositivas; todos se han recalculado.\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  CINCO IDEAS
+% ---------------------------------------------------------------------
+\markboth{Las cinco ideas que lo unen todo}{}
+\section*{Antes de empezar: las cinco ideas que lo unen todo}
+\addcontentsline{toc}{part}{Las cinco ideas que lo unen todo}
+
+Los cuatro temas cuentan \textbf{una sola historia}: \emph{¿a qué tasa descuento los flujos de un proyecto y cómo influye
+la forma de financiarlo?} Si tienes claras estas cinco ideas, todo lo demás encaja.
+
+\begin{enumerate}
+  \item \textbf{Más riesgo, más rentabilidad exigida.} Nadie pone su dinero en algo arriesgado si no le pagan más. Por eso
+        la tasa de descuento depende del riesgo (Tema 5).
+  \item \textbf{Solo se paga por el riesgo que no se puede quitar.} El riesgo de una empresa concreta (una huelga, un
+        fármaco que no aprueban) desaparece si tienes muchas acciones distintas. El riesgo de la economía (una crisis) no
+        desaparece. El mercado solo paga por este último, y se mide con la \textbf{beta} (Tema 5).
+  \item \textbf{La empresa es una cartera de deuda y acciones.} Lo que rinde el negocio ($r_A$) se reparte entre los
+        bancos ($r_D$) y los accionistas ($r_E$). Si cambias el reparto, no cambias el negocio (Temas 6 y 7).
+  \item \textbf{Sin impuestos, endeudarse no crea valor} (Modigliani y Miller). \textbf{Con impuestos, sí}, porque los
+        intereses se deducen y pagas menos impuestos; hasta que el miedo a la quiebra lo compensa (Tema 7).
+  \item \textbf{Ese valor de la deuda se mete en el proyecto de dos maneras}: bajando la tasa (CMPC) o sumando aparte el
+        ahorro fiscal (VAA) (Tema 8).
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,node distance=4mm and 6mm,
+  box/.style={draw=steel,fill=mist,rounded corners=1.5pt,align=center,text width=27mm,minimum height=11mm,line width=0.6pt},
+  arr/.style={-{Stealth[length=2mm]},steel,line width=0.8pt}]
+  \node[box] (t5) {\textbf{Tema 5}\\riesgo $\Rightarrow$ beta\\$\Rightarrow$ rentabilidad};
+  \node[box,right=of t5] (t6) {\textbf{Tema 6}\\beta de la empresa\\$\Rightarrow r_A$ del proyecto};
+  \node[box,right=of t6] (t7) {\textbf{Tema 7}\\¿la deuda\\crea valor?};
+  \node[box,right=of t7] (t8) {\textbf{Tema 8}\\VAN con deuda:\\CMPC o VAA};
+  \draw[arr] (t5) -- (t6); \draw[arr] (t6) -- (t7); \draw[arr] (t7) -- (t8);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Vocabulario que se repite en todos los temas}
+\begin{letras}
+$r_f$ & rentabilidad del activo \textbf{libre de riesgo} (letras del Tesoro). Lo que ganas sin arriesgar nada.\\
+$R_M$ & rentabilidad esperada del \textbf{mercado} (la bolsa entera, la ``cartera de mercado'').\\
+$R_M-r_f$ & \textbf{prima de riesgo del mercado}: lo que paga la bolsa por encima de lo seguro.\\
+$\sigma$ & \textbf{desviación típica}: cuánto se aleja la rentabilidad de lo esperado. Es la medida del riesgo total.
+            $\sigma^2$ es la varianza.\\
+$\rho_{AB}$ & \textbf{coeficiente de correlación} entre dos títulos: de $-1$ (se mueven al revés) a $+1$ (se mueven
+            igual).\\
+$\beta$ & \textbf{beta}: cuánto se mueve un título cuando se mueve el mercado. Mide solo el riesgo de mercado.\\
+$D,\ E,\ V$ & valor de mercado de la \textbf{deuda} (debt), de las \textbf{acciones} (equity) y de la \textbf{empresa},
+            $V=D+E$.\\
+$r_A,\ r_D,\ r_E$ & rentabilidad exigida a los \textbf{activos} (al negocio), a la \textbf{deuda} y a las
+            \textbf{acciones}.\\
+$t_c$ o $T_c$ & tipo del impuesto de sociedades.\\
+AF & \textbf{ahorros fiscales} por intereses: $t_c\times$ intereses.\\
+\end{letras}
+
+\vspace{4pt}
+{\sffamily\bfseries\large\color{navy}Índice}\par
+{\color{gold}\rule{\linewidth}{1.2pt}}\par\vspace{2pt}
+\begingroup\small
+\makeatletter\@starttoc{toc}\makeatother
+\endgroup

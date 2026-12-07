@@ -1,0 +1,330 @@
+% =====================================================================
+\tema{6}{Presupuesto de capital y riesgo}{6.1 Cálculo de betas · 6.2 Estructura de capital y coste de capital · 6.3 Tasas cuando no se puede usar la beta · 6.4 Equivalentes ciertos}
+% =====================================================================
+
+\begin{idea}[De qué va el tema en una frase]
+En el Tema 5 aprendimos a sacar la rentabilidad exigida a una \emph{acción}. Pero para valorar un \emph{proyecto} necesitamos
+la rentabilidad exigida al \emph{negocio}, a los activos: $r_A$. Este tema enseña a pasar de las acciones al negocio, qué
+pasa cuando la empresa se endeuda y qué hacer cuando el proyecto no se parece al negocio habitual.
+\end{idea}
+
+% ---------------------------------------------------------------------
+\section{Cálculo de betas}
+
+\begin{formula}[Beta de un título]
+$\beta_i=\dfrac{\mathrm{Cov}(R_i,R_M)}{\sigma^2(R_M)}\approx\dfrac{\Delta R_i}{\Delta R_M}$
+\end{formula}
+Se lee así: la beta es \textbf{cuánto cambia la rentabilidad del título cuando la del mercado cambia un punto}. En la
+práctica se obtiene con la regresión del Tema 5 sobre cotizaciones históricas.
+
+% ---------------------------------------------------------------------
+\section{Estructura de capital y coste de capital de la empresa}
+
+\begin{idea}
+El problema: \textbf{la maquinaria y los clientes no cotizan en bolsa}. No podemos ver directamente cuánto vale ni cuánto
+riesgo tiene el negocio. Lo que sí vemos es la cotización de sus \textbf{acciones} (y de su deuda). Así que deducimos el
+negocio a partir de los títulos que lo financian.
+\end{idea}
+
+\subsection{Empresa financiada solo con fondos propios ($FT=FP$)}
+Si todo el pasivo son fondos propios, a cada acción le corresponde una parte alícuota (proporcional) del negocio. Se
+cumplen cuatro igualdades:
+\begin{enumerate}
+  \item Valor del negocio $=$ valor de las acciones: $V=E$.
+  \item Riesgo del negocio $=$ riesgo de las acciones. El riesgo del activo no se ve, pero se ve el de las acciones.
+  \item Rentabilidad del negocio $=$ rentabilidad de las acciones.
+  \item Rentabilidad exigida a los activos $=$ rentabilidad exigida a las acciones: $r_A=r_E=r_f+\beta_E(R_M-r_f)$.
+\end{enumerate}
+
+\subsection{Empresa financiada con deuda y fondos propios ($FT=FP+FA$)}
+Ahora el negocio es una \textbf{cartera formada por deuda y acciones}. Las cuatro igualdades cambian: valor, riesgo,
+rentabilidad y rentabilidad exigida del negocio $=$ los de la \textbf{cartera de deuda $+$ acciones}.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+  \draw[steel,line width=0.8pt,fill=mist] (0,0) rectangle (3,2.4);
+  \node[align=center] at (1.5,1.2) {\textbf{Activos (A)}\\$r_A$};
+  \draw[steel,line width=0.8pt,fill=goldbg] (3,1.4) rectangle (6,2.4);
+  \node[align=center] at (4.5,1.9) {\textbf{Deuda (D)} \ $r_D$};
+  \draw[steel,line width=0.8pt,fill=ideabg] (3,0) rectangle (6,1.4);
+  \node[align=center] at (4.5,0.7) {\textbf{Capital propio (E)} \ $r_E$};
+  \draw[slate,line width=0.6pt] (6.2,2.4) -- (6.2,0) node[midway,right]{\ $V=D+E$};
+\end{tikzpicture}
+\end{center}
+
+\begin{formula}[Rentabilidad y beta de los activos (proyectos de riesgo medio)]
+$r_A=\dfrac{\text{Beneficio}}{\text{Inversión}}=\dfrac{D\,r_D+E\,r_E}{D+E}=\dfrac DV\,r_D+\dfrac EV\,r_E
+\qquad\qquad \beta_A=\dfrac DV\,\beta_D+\dfrac EV\,\beta_E$
+\end{formula}
+\textbf{Importante}: $E$, $D$ y $V$ van siempre \textbf{a valor de mercado}, nunca contable.
+
+\paso{Por qué es una media ponderada.} Imagina que compras \emph{todas} las acciones y \emph{toda} la deuda de la empresa.
+Serías dueño del negocio entero, y lo que ganas es lo que pagan las acciones más lo que paga la deuda. Tu rentabilidad es
+la media ponderada de ambas.
+
+% ---------------------------------------------------------------------
+\section{Qué pasa cuando cambia el endeudamiento}
+
+\begin{idea}
+Piensa en una pizza (el negocio) que se reparte entre el banco y los socios. Cambiar cuánto se lleva cada uno \textbf{no
+cambia la pizza}. Pero el que cobra el último (el accionista) corre más riesgo cuanta más pizza se lleva antes el banco.
+\end{idea}
+
+Si la empresa \textbf{aumenta su deuda} sin cambiar sus activos:
+\begin{itemize}
+  \item $r_A$ \textbf{no cambia}: es un cambio en la estructura de capital. Los activos son los mismos, su riesgo es el mismo
+        y no hay razón para exigirles otra rentabilidad. Lo mismo $\beta_A$.
+  \item $r_D$ \textbf{aumenta}: con más deuda, los obligacionistas corren más riesgo y exigen más.
+  \item $r_E$ \textbf{aumenta}: con más deuda, los accionistas también soportan más riesgo y exigen más.
+\end{itemize}
+Si la deuda \textbf{disminuye}, todo al revés: $r_A$ igual, $r_D$ y $r_E$ bajan.
+
+\begin{formula}[Despejar $r_E$ y $\beta_E$ (apalancar)]
+$r_E=r_A+\dfrac DE\,(r_A-r_D)\qquad\qquad \beta_E=\beta_A+\dfrac DE\,(\beta_A-\beta_D)$\\[3pt]
+Si la deuda no tiene riesgo ($\beta_D=0$): \ $\beta_E=\beta_A\left(1+\dfrac DE\right)$
+\end{formula}
+
+\begin{ejemplo}{Diapositivas: emitir 10 de capital para devolver deuda}
+\paso{Situación inicial.} Activos 100. Deuda $D=40$ ($r_D=8\,\%$, $\beta_D=0{,}2$); capital $E=60$ ($r_E=15\,\%$,
+$\beta_E=1{,}2$).
+
+\paso{Paso 1. $r_A$ y $\beta_A$ (ponderar).} Si fuéramos dueños de toda la deuda y todas las acciones:\\
+$r_A=\frac{40}{100}\cdot8\,\%+\frac{60}{100}\cdot15\,\%=3{,}2+9=\mathbf{12{,}2\,\%}$. \quad
+$\beta_A=0{,}4\cdot0{,}2+0{,}6\cdot1{,}2=0{,}08+0{,}72=\mathbf{0{,}8}$.
+
+\paso{Paso 2. Cambio.} Se emiten 10 de capital y con ese dinero se devuelve deuda: $D=30$, $E=70$, activos 100 igual. Con
+menos deuda los prestamistas corren menos riesgo: $r_D$ baja a $7{,}3\,\%$ y $\beta_D$ a $0{,}1$.
+
+\paso{Paso 3. Lo que no cambia.} $r_A=12{,}2\,\%$ y $\beta_A=0{,}8$, porque los activos son los mismos.
+
+\paso{Paso 4. Despejar $r_E$.} $12{,}2=0{,}3\cdot7{,}3+0{,}7\cdot r_E$ $\Rightarrow$ $0{,}7\,r_E=12{,}2-2{,}19=10{,}01$
+$\Rightarrow$ $r_E=\mathbf{14{,}3\,\%}$ (bajó desde 15\,\%).\\
+Con la fórmula: $r_E=12{,}2+\frac{30}{70}(12{,}2-7{,}3)=12{,}2+2{,}1=14{,}3\,\%$. Igual.
+
+\paso{Paso 5. Despejar $\beta_E$.} $0{,}8=0{,}3\cdot0{,}1+0{,}7\cdot\beta_E$ $\Rightarrow$ $\beta_E=\frac{0{,}77}{0{,}7}=\mathbf{1{,}1}$
+(bajó desde 1,2).
+\end{ejemplo}
+
+\begin{trampa}
+``Al aumentar la deuda, $r_A$ sube'': \textbf{falso}, no cambia. ``Al aumentar la deuda, $r_D$ no cambia'': \textbf{falso},
+sube. ``$\beta_A$ depende del endeudamiento'': \textbf{falso}, depende solo de los activos.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\section{CMPC frente a CAPM: proyectos que no son de riesgo medio}
+
+\begin{idea}
+El coste de capital de la empresa (su $r_A$, o CMPC) es la rentabilidad que exige un proyecto \emph{típico} de la empresa.
+Si usas esa misma tasa para todo, tratas igual un proyecto muy arriesgado que uno muy seguro, y eso es un error.
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=4cm,y=0.24cm]
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (1.5,0) node[below left]{$\beta$};
+  \draw[-{Stealth[length=2mm]},slate] (0,0) -- (0,22) node[above right]{$r$};
+  \draw[gold,line width=1.1pt] (0,4) -- (1.4,20) node[above left,text=gold!70!black]{SML};
+  \draw[steel,dashed,line width=1pt] (0,11) -- (1.4,11) node[right]{CMPC};
+  \fill[alert!25] (0,4) -- (0.6125,11) -- (0,11) -- cycle;
+  \fill[alert!25] (0.6125,11) -- (1.4,20) -- (1.4,11) -- cycle;
+  \node[align=center,font=\sffamily\tiny] at (0.17,9.5) {rechazados\\por error};
+  \node[align=center,font=\sffamily\tiny] at (1.18,13.6) {aceptados\\por error};
+  \node[below] at (0.6125,0) {$\beta_{\text{empresa}}$};
+  \draw[dotted,slate] (0.6125,0) -- (0.6125,11);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item Según el \textbf{CAPM}: si el proyecto tiene más riesgo, se le exige más rentabilidad (la SML sube con la beta).
+  \item Según el \textbf{CMPC} (coste de capital de la empresa): se exige lo mismo a cualquier proyecto, sea cual sea su riesgo,
+        y se acepta todo proyecto que rinda más que el CMPC.
+  \item Resultado: con el CMPC se \textbf{aceptan proyectos arriesgados malos} (están por encima del CMPC pero por debajo
+        de la SML) y se \textbf{rechazan proyectos seguros buenos} (por debajo del CMPC pero por encima de la SML).
+  \item Por eso es tan importante \textbf{identificar bien el riesgo del proyecto}. Si el proyecto consiste en activos
+        \textbf{ampliamente negociados en el mercado}, se conoce su beta ($\beta_A$) y se le exige su rentabilidad con
+        el CAPM.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Tasas de descuento cuando no se puede usar la beta}
+
+\subsection{Situación A: el proyecto tiene riesgos específicos}
+No siempre los proyectos son iguales a los del negocio habitual. ¿Qué hacer si tiene factores de riesgo específicos que lo
+apartan del proyecto medio?
+
+\textbf{Consejo práctico:}
+\begin{enumerate}
+  \item \textbf{No añadir primas de riesgo subjetivas} a la tasa de descuento para compensar lo que nos preocupa del
+        proyecto. Los riesgos específicos son \textbf{diversificables} y no deben afectar a la tasa.
+  \item Centrarse en \textbf{estimar bien los flujos de caja}, incluyendo correcciones que reflejen esos riesgos
+        específicos.
+\end{enumerate}
+Ejemplos de riesgos específicos: un \textbf{fármaco} que puede no obtener la licencia de las autoridades sanitarias;
+inversiones en países con \textbf{riesgo político} que impida recuperar lo invertido; proyectos \textbf{turísticos}
+afectados por riesgos ecológicos o medioambientales.
+
+\begin{ejemplo}{Diapositivas: la empresa farmacéutica}
+\paso{Datos.} Proyecto de riesgo medio, $r_A=10\,\%$. Flujo del año 1 según la economía: 1.200.000 € (25\,\%),
+1.000.000 € (50\,\%), 800.000 € (25\,\%).
+
+\paso{Paso 1. Flujo esperado.} $E(C_1)=0{,}25\cdot1{,}2\text{M}+0{,}5\cdot1\text{M}+0{,}25\cdot0{,}8\text{M}=1.000.000$ €.
+\ $VA=\frac{1.000.000}{1{,}10}=909.091$ € (la diapositiva redondea a 909.100).
+
+\paso{Paso 2. Aparece un riesgo.} Hay un 5\,\% de probabilidad de que no autoricen el fármaco. El director financiero se
+pregunta: ¿corrijo el VA? ¿Es sistemático o específico? ¿Subo la tasa (10\,\% $+$ prima)?
+
+\paso{Paso 3. Respuestas.}
+\begin{itemize}
+  \item \textbf{Sí} hay que corregir el VA para reflejar la preocupación de los científicos.
+  \item El riesgo es \textbf{específico}: es poca variabilidad, el proyecto sigue siendo de riesgo medio, y la empresa
+        lo puede diversificar dentro de su cartera de proyectos.
+  \item \textbf{No} se toca $r_A$: la tasa solo refleja el riesgo de mercado.
+  \item Se corrigen los \textbf{flujos}: en el 5\,\% de los casos el flujo será 0 €.
+\end{itemize}
+
+\paso{Paso 4. Nuevas probabilidades.} Cada escenario se multiplica por 0,95: 23,75\,\%, 47,50\,\%, 23,75\,\% y un 5\,\% de
+0 €.\\
+$E(C_1)=0{,}2375\cdot1{,}2\text{M}+0{,}475\cdot1\text{M}+0{,}2375\cdot0{,}8\text{M}+0{,}05\cdot0=\mathbf{950.000}$ €.
+
+\paso{Paso 5. VA.} $VA=\frac{950.000}{1{,}10}=\mathbf{863.636{,}36}$ €, \textbf{sin primas de riesgo subjetivas}.
+\end{ejemplo}
+
+\begin{formula}[Resumen en tres pasos]
+\textbf{1.} Ver si el riesgo del proyecto es \textbf{sistemático} (de mercado) o \textbf{específico}.\\
+\textbf{2.} Si es específico: estimar lo mejor posible los flujos con sus probabilidades y \textbf{nunca} ajustar la tasa con
+primas subjetivas.\\
+\textbf{3.} Si es sistemático: usar una $r_A^*$ ajustada a la nueva beta $\beta_A^*$ del proyecto (se ve en el Tema 8).
+\end{formula}
+
+\subsection{Situación B: no hay cotizaciones para calcular la beta}
+No siempre los proyectos se hacen en empresas que cotizan, así que no hay historial para calcular betas. ¿Cómo estimar
+$\beta_A$? Analizando sus \textbf{factores determinantes}:
+
+\begin{enumerate}
+  \item \textbf{Los movimientos cíclicos.} Se mide cómo influyen los ciclos de la economía o de la bolsa en los
+        \textbf{beneficios contables, los ingresos o los flujos de caja}, haciendo la regresión con esas variables en lugar
+        de con las cotizaciones (\textbf{betas contables}, de ingresos o del flujo de caja). Empresas con betas contables
+        altas deberían tener, en teoría, betas de sus acciones altas.
+  \item \textbf{El apalancamiento operativo.} El riesgo del BAIT depende de lo que varían los ingresos y de los
+        \textbf{costes fijos}. Con muchos costes fijos, una pequeña caída de ventas hunde el beneficio. Por eso la beta de
+        los activos es la beta de los ingresos \textbf{amplificada} por los costes fijos.
+\end{enumerate}
+
+\paso{La demostración (diapositivas 22 a 24).}
+\begin{itemize}
+  \item Flujo operativo $=$ ingresos $-$ costes fijos $-$ costes variables. En valor actual:
+        $VA(\text{ingresos})=VA(\text{CF})+VA(\text{CV})+VA(\text{activos})$.
+  \item La beta de los ingresos es la media ponderada de las betas de las tres partes:
+        $\beta_{ingr}=\beta_{CF}\frac{VA(CF)}{VA(ingr)}+\beta_{CV}\frac{VA(CV)}{VA(ingr)}+\beta_{A}\frac{VA(A)}{VA(ingr)}$.
+  \item Los costes fijos no varían con el mercado: $\beta_{CF}=0$. Los variables se mueven como los ingresos:
+        $\beta_{CV}=\beta_{ingr}$.
+  \item Despejando y usando $VA(ingr)-VA(CV)=VA(CF)+VA(A)$:
+\end{itemize}
+\begin{formula}[Apalancamiento operativo]
+$\beta_A=\beta_{\text{ingresos}}\left(1+\dfrac{VA(\text{costes fijos})}{VA(\text{activos})}\right)$\qquad y, con deuda:\quad
+$\beta_E=\beta_A+(\beta_A-\beta_D)\dfrac DE$
+\end{formula}
+
+\begin{ejemplo}{Para practicar}
+$\beta_{\text{ingresos}}=0{,}8$, $VA(\text{costes fijos})=40$, $VA(\text{activos})=100$:
+$\beta_A=0{,}8\,(1+0{,}4)=\mathbf{1{,}12}$. Con más costes fijos, más beta.
+\end{ejemplo}
+
+\subsection{Proyectos con una fase piloto: una sola tasa no sirve}
+\begin{idea}
+Un proyecto con una prueba piloto tiene \textbf{dos riesgos distintos}: el primer año es una apuesta (puede salir bien o
+mal); si sale bien, el resto es un negocio normal. Descontar todo a la tasa alta castiga injustamente los años normales.
+\end{idea}
+
+\begin{ejemplo}{Diapositivas: fase piloto (problema 48)}
+\paso{Datos.} Piloto de 12 meses que cuesta 125.000 €, con un 50\,\% de éxito. Si sale bien, en $t=1$ se construye una
+planta de 1.000.000 € que genera 250.000 € al año a perpetuidad; si sale mal, se abandona. Tasa de proyectos de alto
+riesgo: 25\,\%; riesgo medio: 10\,\%; $r_f=7\,\%$.
+
+\paso{Mal hecho: todo al 25\,\%.} Flujo esperado en $t=1$: $0{,}5\cdot(-1.000.000)=-500.000$; desde $t=2$:
+$0{,}5\cdot250.000=125.000$ al año.\\
+$VAN=-125.000+\dfrac{-500.000}{1{,}25}+\dfrac{125.000}{0{,}25}\cdot\dfrac1{1{,}25}=-125.000-400.000+400.000=\mathbf{-125.000}$ €.
+¡Se rechazaría!
+
+\paso{Bien hecho, paso 1: el negocio en $t=1$.} Si el piloto sale bien, la planta ya es de riesgo medio: se valora al 10\,\%.
+$VAN_1=-1.000.000+\dfrac{250.000}{0{,}10}=\mathbf{1.500.000}$ € en $t=1$.
+
+\paso{Paso 2: la apuesta, al 25\,\%.} En $t=1$ tienes 1.500.000 con un 50\,\% o 0 con un 50\,\%. Se trae a hoy al 25\,\%:\\
+$VAN=-125.000+\dfrac{0{,}5\cdot1.500.000+0{,}5\cdot0}{1{,}25}=-125.000+600.000=\mathbf{475.000}$ €. Se acepta.
+\end{ejemplo}
+
+\begin{formula}[Resumen: qué tasa usar]
+\textbf{1. Proyectos de riesgo medio}: el coste medio de capital de la empresa.\\
+\textbf{2. Proyectos que no son de riesgo medio}:\\
+\quad a) con activos muy negociados en el mercado: su beta y el CAPM;\\
+\quad b) si no se puede estimar la beta: estimar bien los flujos, ver si tiene más o menos riesgo de mercado que el negocio
+actual, analizar los movimientos cíclicos (betas contables) e incorporar el apalancamiento operativo.
+\end{formula}
+
+% ---------------------------------------------------------------------
+\section{Valoración con flujos equivalentes ciertos}
+
+\begin{idea}
+El \textbf{equivalente cierto} de un flujo arriesgado es la cantidad \emph{segura} que te daría igual recibir. Si te ofrecen
+o 100 € que pueden variar o 94,60 € seguros y te da igual, 94,60 es el equivalente cierto de 100. Hay dos caminos para
+valorar algo arriesgado y llegan al mismo sitio.
+\end{idea}
+
+\begin{formula}[Equivalente cierto]
+$\dfrac{C_t}{(1+r)^t}=\dfrac{EC_t}{(1+r_f)^t}\qquad\Rightarrow\qquad EC_t=C_t\left(\dfrac{1+r_f}{1+r}\right)^t$
+\end{formula}
+\begin{letras}
+$C_t$ & flujo de caja arriesgado del periodo $t$.\\
+$r$ & tasa de descuento ajustada al riesgo del proyecto.\\
+$EC_t$ & equivalente cierto del flujo del periodo $t$.\\
+$r_f$ & tasa libre de riesgo.\\
+\end{letras}
+
+Dos formas de valorar un proyecto arriesgado:
+\begin{enumerate}
+  \item \textbf{Ajustar por riesgo y por tiempo a la vez}: descontar los flujos arriesgados a la tasa ajustada al riesgo
+        $r$.
+  \item \textbf{Ajustar primero por riesgo y después por tiempo}: calcular los equivalentes ciertos y descontarlos a la
+        tasa libre de riesgo $r_f$.
+\end{enumerate}
+
+\begin{ejemplo}{Diapositivas: proyecto A, 100 \$ al año durante 3 años}
+\paso{Paso 1. Tasa con el CAPM.} $r_f=6\,\%$, prima del mercado 8\,\%, $\beta=0{,}75$: $r=6+0{,}75\cdot8=\mathbf{12\,\%}$.
+
+\paso{Paso 2. Método de la tasa ajustada.} $\frac{100}{1{,}12}=89{,}3$; \ $\frac{100}{1{,}12^2}=79{,}7$; \
+$\frac{100}{1{,}12^3}=71{,}2$. \ $VA=\mathbf{240{,}2}$.
+
+\paso{Paso 3. Equivalentes ciertos.} $EC_1=100\cdot\frac{1{,}06}{1{,}12}=94{,}6$; \
+$EC_2=100\cdot\left(\frac{1{,}06}{1{,}12}\right)^2=89{,}6$; \ $EC_3=84{,}8$.
+
+\paso{Paso 4. Descontarlos al 6\,\%.} $\frac{94{,}6}{1{,}06}=89{,}3$; \ $\frac{89{,}6}{1{,}06^2}=79{,}7$; \
+$\frac{84{,}8}{1{,}06^3}=71{,}2$. \ $VA=\mathbf{240{,}2}$. El mismo resultado.
+
+\paso{Paso 5. Deducción por riesgo.} $100-94{,}6=5{,}4$ el año 1; $10{,}4$ el año 2; $15{,}2$ el año 3. Cada año se descuenta
+aproximadamente un 5,4\,\% más por riesgo (la diapositiva lo escribe como $100/1{,}054^t$; el factor exacto es
+$1{,}12/1{,}06=1{,}0566$).
+\end{ejemplo}
+
+\begin{center}\small
+\begin{tikzpicture}[font=\sffamily\scriptsize,node distance=3mm and 14mm,
+  b/.style={draw=steel,fill=mist,rounded corners=1.5pt,minimum width=20mm,minimum height=8mm,align=center}]
+  \node[b] (f) {flujo futuro\\100};
+  \node[b,right=of f] (ec) {equivalente cierto\\94,60};
+  \node[b,right=of ec] (va) {valor actual\\89,30};
+  \draw[-{Stealth},steel,line width=0.8pt] (f) -- node[above]{ajuste por riesgo} node[below]{$-5{,}40$} (ec);
+  \draw[-{Stealth},steel,line width=0.8pt] (ec) -- node[above]{por tiempo} node[below]{al 6\,\%} (va);
+  \draw[-{Stealth},gold,line width=0.8pt] (f.south) to[bend right=18] node[below]{riesgo y tiempo a la vez, al 12\,\%} (va.south);
+\end{tikzpicture}
+\end{center}
+
+\paso{La conclusión importante.} La deducción por riesgo \textbf{crece con el tiempo}. Usar una sola tasa constante para todos
+los años supone que el riesgo \textbf{se acumula a ritmo constante} (beta constante): los flujos lejanos son más
+arriesgados que los cercanos. Si el riesgo no se comporta así (como en la fase piloto), una sola tasa no sirve.
+
+\begin{examen}[Cómo cae el Tema 6]
+\begin{itemize}
+  \item \textbf{Test}: qué pasa con $r_A$, $r_D$, $r_E$, $\beta_A$ y $\beta_E$ al cambiar la deuda; no añadir primas
+        subjetivas por riesgos específicos; CMPC frente a CAPM; apalancamiento operativo; equivalentes ciertos.
+  \item \textbf{Práctico}: calcular $r_A$ desde $r_D$ y $r_E$, despejar el nuevo $r_E$ tras cambiar la deuda, desapalancar
+        una beta de una empresa comparable y valorar un proyecto con fase piloto. Problemas 36 a 48.
+\end{itemize}
+\end{examen}

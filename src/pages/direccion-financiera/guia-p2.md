@@ -41,6 +41,7 @@ subject: "ade/direccion-financiera"
 
 ## El material
 
+- **[Explicado desde cero](/ade/direccion-financiera/explicado-desde-cero-p2.pdf)** (35 páginas). Todo lo de las diapositivas, en el mismo orden y paso a paso: la idea en sencillo, qué significa cada letra, los ejemplos de clase cuenta a cuenta y cómo lo preguntan. Empieza por aquí cada tema.
 - **[Apuntes del segundo parcial](/ade/direccion-financiera/apuntes-segundo-parcial.pdf)** (15 páginas). Teoría de los cuatro temas, el método del problema con financiación, un formulario y 30 afirmaciones de verdadero o falso.
 - **[Relación resuelta, problemas 26 a 65](/ade/direccion-financiera/relacion-problemas-p2-resueltos.pdf)** (33 páginas). Los 40 problemas resueltos con la misma forma que las soluciones de clase. Las soluciones que trae el enunciado cuadran al céntimo, y se marcan las erratas.
 - **Test del segundo parcial.** 87 preguntas con justificación, incluidas las de test de la relación y las del banco de la ordinaria. El simulacro saca 5 al azar con −0,25 por fallo, como en el examen.
@@ -53,9 +54,9 @@ subject: "ade/direccion-financiera"
 |---|---|
 | **Sábado 5 · Tema 5** | «Qué cayó en el primer parcial» y apuntes del Tema 5 (1 h). Problemas 26 a 31 (1 h). |
 | **Domingo 6 · Tema 5** | Problemas 32 a 35, con el 34 sin mirar la solución (1 h). Test de los dos bloques del Tema 5 (1 h). |
-| **Lunes 7 · Tema 6** | Apuntes del Tema 6 (45 min). Problemas 42 a 48 (1 h 15 min). |
-| **Martes 8 · Tema 7** | Apuntes del Tema 7 (45 min). Problemas 49 a 55 y test de los Temas 6 y 7 (1 h 15 min). |
-| **Miércoles 9 · Tema 8** | Apuntes del Tema 8 y el método del problema, F.1 (1 h). Problemas 56 a 58 y el 60 sin mirar (1 h). |
+| **Lunes 7 · Tema 6** | Tema 6 en «Explicado desde cero» (45 min). Problemas 42 a 48 (1 h 15 min). |
+| **Martes 8 · Tema 7** | Tema 7 en «Explicado desde cero» (45 min). Problemas 49 a 55 y test de los Temas 6 y 7 (1 h 15 min). |
+| **Miércoles 9 · Tema 8** | Tema 8 y el problema paso a paso (F.1) en «Explicado desde cero» (1 h). Problemas 56 a 58 y el 60 sin mirar (1 h). |
 | **Jueves 10 · VAA** | Problemas 61 y 65 sin mirar; luego compara cada número con la solución (2 h). |
 | **Viernes 11 · VAA** | Problemas 63 y 64, ampliación y elección de equipo por CAE (2 h). |
 | **Sábado 12 · CMPC** | Problemas 59 y 62, con la tasa ajustada (1 h). Verdadero o falso completo y test del Tema 8 (1 h). |
