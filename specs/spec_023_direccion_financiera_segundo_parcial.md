@@ -37,3 +37,6 @@ la ordinaria, que también tiene preguntas de los Temas 5 a 8). Formato de la pr
 ## Plan por días (2026-12-05)
 - Examen el martes 15/12/2026. La guía pasa de cinco tardes de 3 h a un plan de 2 h diarias del 5 al 14 de diciembre.
 - Se suben a git las fuentes reorganizadas de `tipo-test/DFIN/` (primer_parcial/ y segundo_parcial/) y el formulario `formulario_dfin.tex/.pdf`, por petición del usuario.
+
+## Revisión de cobertura (2026-12-07)
+- Se cotejaron los apuntes con las diapositivas de los Temas 5 a 8. Faltaba desarrollar el apartado 8.3 sobre subvenciones de capital y préstamos subvencionados: se añade la subsección 8.3.2 con la fórmula, el ejemplo de las diapositivas (préstamo de 100.000 al 5 % frente al 13 % de mercado, VAN 20.518,16, verificado) y una fila en el formulario.

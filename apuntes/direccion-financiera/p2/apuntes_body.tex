@@ -471,6 +471,28 @@ Equivale a & --- & descontar al CMPC después de impuestos\\
 \end{tabularx}
 \end{center}
 
+\subsection{Subvenciones y préstamos subvencionados}
+\begin{itemize}
+  \item \textbf{Subvención de capital}: es dinero que entra, pero se imputa como ingreso y \textbf{paga impuestos} en
+        cada año en que se aplica. En el VAA, su efecto fiscal resta: $-t_c\times$ subvención imputada en cada año.
+        En el ejemplo de las diapositivas, una subvención de 100 imputada en dos años a 50 paga 17,5 de impuesto cada año.
+  \item \textbf{Préstamo subvencionado}: crea valor frente a quien se financia al tipo de mercado. Se calcula el VAN del
+        préstamo: el importe recibido menos los pagos \textbf{después de impuestos} (intereses $\times(1-t_c)$ y
+        principal), descontados al tipo de \textbf{mercado después de impuestos}, $r_D(1-t_c)$.
+\end{itemize}
+\begin{formula}[Valor de un préstamo subvencionado]
+$VAN_{\text{préstamo}}=D-\displaystyle\sum_{t=1}^{n}\frac{r_{\text{subv}}\,D\,(1-t_c)}{\bigl(1+r_D(1-t_c)\bigr)^t}
+-\frac{D}{\bigl(1+r_D(1-t_c)\bigr)^n}$ \qquad (a tipo de mercado, este VAN da 0)
+\end{formula}
+\begin{ejemplo}{Diapositivas: préstamo de 100.000 a 5 años, amortización al final}
+Tipo subvencionado 5\,\%, tipo de mercado 13\,\%, $t_c=35\,\%$. Tasa: $13\,\%\times0{,}65=8{,}45\,\%$.
+Pago neto anual: $5.000-1.750=3.250$; el año 5, $103.250$.\\
+$VAN=100.000-3.250\,a_{\overline{4}|8{,}45\%}-103.250/1{,}0845^5=\mathbf{20.518{,}16}$.\\
+Con un préstamo al 13\,\% el mismo cálculo da $0$: el préstamo de mercado no crea valor por esta vía. Los 20.518,16 son
+la ventaja de acceder al crédito subvencionado. El ahorro fiscal de los intereses, $1.750$ al año, va ya dentro del flujo
+neto.
+\end{ejemplo}
+
 \begin{trampa}[Lo que más se pregunta del Tema 8]
 \begin{itemize}
   \item El VAN al CMPC coincide con el VAA de \textbf{deuda reequilibrada}, no con el de deuda fija.
@@ -523,6 +545,7 @@ Equivalente cierto & $EC_t=C_t\left(\frac{1+r_f}{1+r}\right)^t$, descontado a $r
 \rowcolor{mist} Impuestos (MM) & $V_L=V_{FP}+T_cD$; \ $V=V_{FP}+VA(AF)-VA(\text{insolvencia})$\\
 CMPC & $r_D(1-t_c)\frac DV+r_E\frac EV$ \ $(+r_P\frac PV)$\\
 \rowcolor{mist} VAA & $VAN_B+\sum\frac{t_c\,\text{Int}_i}{(1+r_D)^i}-g\,D(1-t_c)$ \ (deuda fija)\\
+Préstamo subv. & $D-\sum\frac{\text{Int}_i(1-t_c)}{(1+r_D(1-t_c))^i}-\frac{D}{(1+r_D(1-t_c))^n}$ \ ($r_D$ de mercado)\\
 \end{tabularx}
 \end{center}
 
