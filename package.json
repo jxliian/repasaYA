@@ -19,13 +19,9 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
-    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "@fontsource-variable/jost": "^5.3.1",
     "@fontsource/ibm-plex-sans-condensed": "^5.3.0",
-    "@fontsource/source-sans-3": "^5.3.1",
-    "@fontsource/source-serif-4": "^5.3.1",
-    "@fontsource/unbounded": "^5.2.8",
-    "astro": "^6.4.2",
-    "three": "^0.169.0"
+    "astro": "^6.4.2"
   },
   "devDependencies": {
     "rehype-katex": "^7.0.1",

@@ -17,26 +17,26 @@ interface Props {
 const { years = [], materials = [] } = Astro.props;
 
 const MATERIAL_LABEL: Record<string, string> = {
-  test: 'Tipo test',
-  vf: 'V/F',
-  reveal: 'Quiz rápido',
-  flashcards: 'Flashcards',
-  glosario: 'Glosario',
-  apuntes: 'Apuntes',
-  examen: 'Exámenes',
-  guia: 'Guía',
+  test: 'test',
+  vf: 'verdadero o falso',
+  reveal: 'preguntas abiertas',
+  flashcards: 'flashcards',
+  glosario: 'glosario',
+  apuntes: 'apuntes',
+  examen: 'exámenes',
+  guia: 'guías',
 };
 ---
 
-<div class="filters glass" data-filters>
+<div class="filters" data-filters>
   <div class="row">
-    <span class="mono-label">Ver</span>
+    <span class="mono-label">ver</span>
     <div class="chips" role="group" aria-label="Filtrar por estado">
       <button class="chip active" type="button" data-filter="status" data-value="all">
-        Todas
+        todas
       </button>
       <button class="chip" type="button" data-filter="status" data-value="available">
-        Solo con material
+        solo con material
       </button>
     </div>
   </div>
@@ -44,7 +44,7 @@ const MATERIAL_LABEL: Record<string, string> = {
   {
     materials.length > 0 && (
       <div class="row">
-        <span class="mono-label">Material</span>
+        <span class="mono-label">material</span>
         <div class="chips" role="group" aria-label="Filtrar por tipo de material">
           {materials.map((m) => (
             <button class="chip" type="button" data-filter="material" data-value={m}>
@@ -59,7 +59,7 @@ const MATERIAL_LABEL: Record<string, string> = {
   {
     years.length > 1 && (
       <div class="row">
-        <span class="mono-label">Curso</span>
+        <span class="mono-label">curso</span>
         <div class="chips" role="group" aria-label="Filtrar por curso">
           {years.map((y) => (
             <button class="chip" type="button" data-filter="year" data-value={String(y)}>
@@ -73,77 +73,60 @@ const MATERIAL_LABEL: Record<string, string> = {
 
   <div class="row count-row">
     <output class="count" data-filter-count aria-live="polite"></output>
-    <button class="reset" type="button" data-filter-reset hidden>Quitar filtros</button>
+    <button class="reset" type="button" data-filter-reset hidden>quitar filtros</button>
   </div>
 </div>
 
 <style>
   .filters {
     display: grid;
-    gap: 10px;
-    padding: 14px 18px;
-    margin-bottom: 26px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    gap: 8px;
+    margin: 40px 0 18px;
+    font-size: 15px;
   }
   .row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 14px;
+    align-items: baseline;
+    gap: 6px 22px;
   }
   .row > .mono-label {
-    min-width: 64px;
+    min-width: 70px;
+    font-size: 13px;
   }
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0;
+    gap: 6px 22px;
   }
   .chip {
-    padding: 5px 12px;
-    font: 600 0.84rem var(--font-body);
-    color: var(--ink-2);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    margin-left: -1px;
-  }
-  .chip:first-child {
-    margin-left: 0;
-    border-radius: var(--radius) 0 0 var(--radius);
-  }
-  .chip:last-child {
-    border-radius: 0 var(--radius) var(--radius) 0;
-  }
-  .chip:only-child {
-    border-radius: var(--radius);
+    padding: 0 0 2px;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    font: inherit;
+    color: var(--ink);
   }
   .chip:hover {
-    color: var(--ink);
-    background: var(--canvas);
+    color: var(--brand);
   }
   .chip.active {
-    position: relative;
-    z-index: 1;
-    color: #fff;
-    background: var(--brand);
-    border-color: var(--brand);
+    border-bottom-color: var(--ink);
   }
   .count-row {
     justify-content: space-between;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
+    padding-top: 6px;
   }
   .count {
-    font-size: 0.84rem;
-    color: var(--ink-3);
+    font-size: 13px;
+    color: var(--ink-2);
   }
   .reset {
-    background: none;
     border: 0;
-    font: 600 0.84rem var(--font-body);
-    color: var(--brand);
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -194,7 +177,7 @@ const MATERIAL_LABEL: Record<string, string> = {
       if (countEl) {
         countEl.textContent =
           visible === cards.length
-            ? `${cards.length} asignaturas`
+            ? `${cards.length} ${cards.length === 1 ? 'asignatura' : 'asignaturas'}`
             : `${visible} de ${cards.length}`;
       }
       const dirty = status !== 'all' || material.size > 0 || year.size > 0;

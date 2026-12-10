@@ -6,6 +6,7 @@ semester: 1
 credits: 6
 icon: "💰"
 status: available
+code: DFIN
 description: "Segundo parcial (Temas 5 a 8): carteras y CAPM, coste de capital, Modigliani-Miller, CMPC y VAA, con apuntes, 40 problemas resueltos, 87 preguntas de test, V/F y flashcards. Primer parcial (Temas 1 a 4): Fisher, renta fija, Gordon y VAOC, VAN/TIR, flujos de caja y CAE."
 difficulty: dura
 materials: [guia, test, vf, flashcards, apuntes, examen]

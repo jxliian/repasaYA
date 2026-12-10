@@ -24,7 +24,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <span id="boot-pct">0%</span>
     </div>
   </div>
-  <p class="boot-skip" aria-hidden="true">Pulsa cualquier tecla para saltar</p>
+  <p class="boot-skip" aria-hidden="true">pulsa cualquier tecla para saltar</p>
 </div>
 
 <style is:global>
@@ -40,7 +40,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     align-items: center;
     justify-content: center;
     gap: 28px;
-    background: var(--paper);
+    background: var(--canvas);
     transition: opacity 0.45s var(--ease-out);
   }
   .boot[hidden] {
@@ -72,8 +72,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     width: min(280px, 70vw);
   }
   .boot-track {
-    height: 3px;
-    background: var(--line);
+    height: 4px;
+    background: var(--line-strong);
     overflow: hidden;
   }
   .boot-fill {
@@ -86,7 +86,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     justify-content: space-between;
     margin-top: 10px;
     font-size: 0.8rem;
-    color: var(--ink-3);
+    color: var(--ink-2);
     font-variant-numeric: tabular-nums;
   }
   .boot-skip {

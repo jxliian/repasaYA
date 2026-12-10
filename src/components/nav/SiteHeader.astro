@@ -4,53 +4,86 @@ import GlobalSearch from '../search/GlobalSearch.astro';
 import { degreePath } from '../../lib/routes';
 
 /**
- * Cabecera corporativa: marca, navegación principal, buscador compacto y
- * el enlace para pedir una asignatura. Blanca, con borde inferior fino y
- * el subrayado dorado en la sección activa.
+ * Cabecera: la marca, los dos grados con su pictograma, el buscador
+ * (Ctrl K) y «seguir con», que lleva a lo último que abriste. Todo lo que
+ * enseña se calcula: las cifras salen del catálogo y «seguir con» del
+ * `localStorage` (`ry-recent`), que rellenan las páginas de asignatura y
+ * de material.
  */
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const degrees = (await getCollection('degrees')).sort((a, b) =>
-  a.data.short.localeCompare(b.data.short, 'es')
-);
-
-const path = Astro.url.pathname;
-const isHome = path === base;
-const isActive = (href: string) => path.startsWith(href);
-
-const REPO_URL = 'https://github.com/jxliian/repasaYA';
-const ISSUE_URL = `${REPO_URL}/issues/new?title=Solicitud%3A+%5BAsignatura%5D&body=%23%23+Datos%0A-+**Asignatura**%3A+%0A-+**Grado**%3A+%0A-+**Curso**%3A+%0A-+**Cuatrimestre**%3A+`;
+const subjects = await getCollection('subjects');
+const ready = (deg: string) =>
+  subjects.filter((s) => s.data.degree.id === deg && s.data.status === 'available').length;
+const nAde = ready('ade');
+const nInf = ready('informatica');
+const plural = (n: number) => `${n} ${n === 1 ? 'asignatura' : 'asignaturas'}`;
 ---
 
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#contenido">saltar al contenido</a>
 
-<header class="site-header">
-  <div class="hdr-inner">
-    <a class="brand" href={base} aria-label="repasaYA, inicio">repasaYA<span class="pt">.</span></a>
+<header class="top container">
+  <a class="logo" href={base} aria-label="repasaYA, inicio">
+    repasaYA<i>.</i>
+    <small>ade e informática, ugr</small>
+  </a>
 
-    <nav class="nav" aria-label="Principal">
-      <a class:list={['nav-link', { active: isHome }]} href={`${base}#asignaturas`}>Asignaturas</a>
-      {
-        degrees.map((d) => (
-          <a class:list={['nav-link', { active: isActive(degreePath(d.id)) }]} href={degreePath(d.id)}>
-            {d.data.short}
-          </a>
-        ))
-      }
-      <a class="nav-link" href={`${base}#novedades`}>Novedades</a>
-      <a class="nav-link" href={`${base}#sobre-mi`}>Sobre mí</a>
-    </nav>
+  <a class="pic" href={degreePath('ade')}>
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <rect width="56" height="56" fill="var(--deg-ade)"></rect>
+      <rect x="10" y="32" width="8" height="14" fill="#fff"></rect>
+      <rect x="24" y="22" width="8" height="24" fill="#fff"></rect>
+      <rect x="38" y="10" width="8" height="36" fill="var(--dot)"></rect>
+    </svg>
+    <span><b>ade</b>{plural(nAde)}<br />con material</span>
+  </a>
 
-    {
-      !isHome && (
-        <div class="search-slot">
-          <GlobalSearch variant="compact" id="hdr-search" placeholder="Buscar asignatura…" />
-        </div>
-      )
-    }
+  <a class="pic" href={degreePath('informatica')}>
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <rect width="56" height="56" fill="var(--deg-inf)"></rect>
+      <path d="M10 16l12 12-12 12" fill="none" stroke="#fff" stroke-width="5"></path>
+      <rect x="27" y="37" width="18" height="5" fill="#fff"></rect>
+    </svg>
+    <span><b>informática</b>{plural(nInf)}<br />con material</span>
+  </a>
 
-    <a class="ask" href={ISSUE_URL} target="_blank" rel="noopener">Pedir asignatura</a>
+  <div class="search">
+    <GlobalSearch id="hdr-search" placeholder="busca asignatura, tema o material" />
   </div>
+
+  <a class="resume" href={base} data-resume hidden>
+    <span>seguir con</span>
+    <b data-resume-title></b>
+    <span data-resume-sub></span>
+  </a>
 </header>
+
+<script>
+  type Recent = { t: string; u: string; s?: string };
+
+  function initResume() {
+    const box = document.querySelector<HTMLAnchorElement>('[data-resume]');
+    if (!box) return;
+    try {
+      const list: Recent[] = JSON.parse(localStorage.getItem('ry-recent') || '[]');
+      /* Lo primero de la lista que no sea la página en la que ya estás */
+      const r = Array.isArray(list)
+        ? list.find(
+            (x) => x && typeof x.t === 'string' && typeof x.u === 'string' && x.u.startsWith('/') && x.u !== location.pathname
+          )
+        : undefined;
+      if (!r) return;
+      box.href = r.u;
+      box.querySelector('[data-resume-title]')!.textContent = r.t.toLowerCase();
+      box.querySelector('[data-resume-sub]')!.textContent = (r.s ?? '').toLowerCase();
+      box.hidden = false;
+    } catch {
+      /* sin almacenamiento: no se enseña */
+    }
+  }
+
+  initResume();
+  document.addEventListener('astro:page-load', initResume);
+</script>
 
 <style>
   .skip {
@@ -62,125 +95,134 @@ const ISSUE_URL = `${REPO_URL}/issues/new?title=Solicitud%3A+%5BAsignatura%5D&bo
     left: 12px;
     top: 12px;
     padding: 10px 16px;
-    border-radius: var(--radius);
     background: var(--brand);
     color: #fff;
   }
 
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 200;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-  }
-  .hdr-inner {
-    max-width: var(--w-content);
-    margin-inline: auto;
-    height: var(--header-h);
-    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
-    display: flex;
+  .top {
+    position: relative;
+    z-index: 50; /* el panel del buscador queda por encima de la página */
+    display: grid;
+    grid-template-columns: 1fr 0.9fr 1fr 2.1fr 1.3fr;
+    gap: 24px;
     align-items: center;
-    gap: 28px;
-  }
-  @media (min-width: 720px) {
-    .hdr-inner {
-      padding-inline: 28px;
-    }
+    padding-top: 28px;
   }
 
-  .brand {
+  .logo {
     font-family: var(--font-brand);
     font-weight: 700;
-    font-size: 1.45rem;
-    letter-spacing: -0.01em;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    line-height: 1;
     color: var(--brand);
-    flex: none;
+  }
+  .logo i {
+    color: var(--dot);
+    font-style: normal;
+  }
+  .logo small {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0;
+    color: var(--ink);
   }
 
-  .nav {
-    display: flex;
-    gap: 22px;
-    height: 100%;
-  }
-  .nav-link {
-    display: flex;
+  .pic {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 12px;
     align-items: center;
-    font-size: 0.92rem;
-    font-weight: 600;
+  }
+  .pic svg {
+    width: 56px;
+    height: 56px;
+    display: block;
+  }
+  .pic span {
+    font-size: 13px;
+    line-height: 1.25;
     color: var(--ink-2);
-    border-bottom: 2px solid transparent;
-    padding-top: 2px;
+  }
+  .pic b {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .pic:hover b {
+    color: var(--brand);
+  }
+
+  .search {
+    min-width: 0;
+  }
+
+  .resume {
+    display: grid;
+    justify-self: end;
+    min-width: 180px;
+    max-width: 260px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--ink-2);
+  }
+  .resume[hidden] {
+    display: none;
+  }
+  .resume b {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .nav-link:hover {
-    color: var(--ink);
-  }
-  .nav-link.active {
-    color: var(--ink);
-    border-bottom-color: var(--dot);
-  }
-
-  .search-slot {
-    flex: 1;
-    min-width: 0;
-    max-width: 320px;
-    margin-left: auto;
-  }
-
-  .ask {
-    margin-left: auto;
-    flex: none;
-    height: 34px;
-    display: inline-flex;
-    align-items: center;
-    padding: 0 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    font-size: 0.86rem;
-    font-weight: 600;
+  .resume:hover b {
     color: var(--brand);
   }
-  .search-slot + .ask {
-    margin-left: 0;
-  }
-  .ask:hover {
-    border-color: var(--brand);
-  }
 
-  @media (max-width: 1000px) {
-    .nav-link:nth-last-child(-n + 2) {
-      display: none;
+  @media (max-width: 1100px) {
+    .top {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .search {
+      grid-column: 1 / -1;
+      order: 5;
+    }
+    .resume {
+      order: 6;
+      justify-self: start;
     }
   }
-  /* Móvil: la navegación baja a una segunda fila desplazable */
-  @media (max-width: 760px) {
-    .hdr-inner {
-      flex-wrap: wrap;
-      height: auto;
-      row-gap: 0;
-      column-gap: 14px;
-      padding-top: 10px;
+  @media (max-width: 640px) {
+    .top {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 18px;
+      padding-top: 20px;
     }
-    .nav {
-      order: 3;
-      width: 100%;
-      height: 42px;
-      gap: 18px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .logo {
+      grid-column: 1 / -1;
     }
-    .nav-link,
-    .nav-link:nth-last-child(-n + 2) {
-      display: flex;
+    .pic {
+      grid-template-columns: 40px 1fr;
+      gap: 10px;
     }
-    .search-slot {
-      max-width: none;
+    .pic svg {
+      width: 40px;
+      height: 40px;
     }
-  }
-  @media (max-width: 520px) {
-    .ask {
-      display: none;
+    .pic b {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+    .resume {
+      grid-column: 1 / -1;
     }
   }
 </style>

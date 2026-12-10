@@ -1,59 +1,35 @@
 ---
 /**
- * GlobalSearch — buscador global tipo paleta de comandos.
+ * GlobalSearch — el buscador de la cabecera (Ctrl K / ⌘K).
  *
- * Se usa en dos sitios con el mismo componente:
- *   variant="hero"    → grande, centrado, protagonista de la landing
- *   variant="compact" → en la cabecera sticky del resto de páginas
- *
- * El índice (`/search-index.json`) se pide la primera vez que el usuario
- * escribe o enfoca. Nada de meter 400 asignaturas en el HTML.
+ * Busca en las asignaturas del plan entero y en cada material publicado.
+ * El índice (`/search-index.json`) se pide la primera vez que se enfoca la
+ * caja: la página no carga nada hasta que hace falta.
  */
 interface Props {
-  variant?: 'hero' | 'compact';
   placeholder?: string;
   id?: string;
 }
 
-const {
-  variant = 'hero',
-  placeholder = '¿Qué te toca hoy? Prueba con «RRHH» o «punteros»',
-  id = 'gsearch',
-} = Astro.props;
+const { placeholder = 'busca asignatura, tema o material', id = 'gsearch' } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const ISSUE_URL =
   'https://github.com/jxliian/repasaYA/issues/new?title=Solicitud%3A+%5BNombre+de+la+asignatura%5D&body=%23%23+Datos%0A-+**Asignatura**%3A+%0A-+**Grado**%3A+%0A-+**Curso**%3A+%0A-+**Cuatrimestre**%3A+';
 ---
 
-<div
-  class:list={['gs', `gs--${variant}`]}
-  data-gsearch
-  data-index={`${base}search-index.json`}
-  data-issue={ISSUE_URL}
->
-  <div class="gs-bar glass">
-    <svg
-      class="gs-icon"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="7"></circle>
-      <path d="M21 21l-4.5-4.5"></path>
+<div class="gs" data-gsearch data-index={`${base}search-index.json`} data-issue={ISSUE_URL}>
+  <label class="gs-bar" for={id}>
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <circle cx="22" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="5"></circle>
+      <path d="M33 33l17 17" stroke="currentColor" stroke-width="8"></path>
     </svg>
-
+    <span class="sr-only">buscar</span>
     <input
       class="gs-input"
       id={id}
       type="search"
       placeholder={placeholder}
-      aria-label="Buscar asignatura o material"
       autocomplete="off"
       spellcheck="false"
       role="combobox"
@@ -61,15 +37,12 @@ const ISSUE_URL =
       aria-controls={`${id}-results`}
       aria-autocomplete="list"
     />
+    <kbd class="gs-kbd" aria-hidden="true">ctrl k</kbd>
+  </label>
 
-    <kbd class="gs-kbd" aria-hidden="true">⌘K</kbd>
-  </div>
-
-  <div class="gs-panel glass" id={`${id}-results`} role="listbox" hidden>
+  <div class="gs-panel" id={`${id}-results`} role="listbox" hidden>
     <div class="gs-list"></div>
-    <div class="gs-foot">
-      <span><kbd>↑</kbd><kbd>↓</kbd> moverte · <kbd>↵</kbd> abrir · <kbd>esc</kbd> salir</span>
-    </div>
+    <div class="gs-foot">↑ ↓ para moverte, intro para abrir, esc para salir</div>
   </div>
 </div>
 
@@ -78,265 +51,132 @@ const ISSUE_URL =
     position: relative;
     width: 100%;
   }
-  .gs--hero {
-    max-width: 620px;
-    margin-inline: auto;
-  }
-  .gs--compact {
-    max-width: 420px;
-  }
-
-  /* ── Barra ─────────────────────────────────────────────────── */
   .gs-bar {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 0 16px;
-    transition: border-color var(--dur) var(--ease-out),
-      box-shadow var(--dur) var(--ease-out);
+    padding: 10px 14px;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+    cursor: text;
   }
-  .gs--hero .gs-bar {
-    height: 62px;
-    border-radius: var(--radius-lg);
-    padding-inline: 22px;
-  }
-  .gs--compact .gs-bar {
-    height: 40px;
-    border-radius: var(--radius-sm);
-  }
-
   .gs-bar:focus-within {
-    border-color: var(--glass-border-hi);
-    box-shadow: var(--shadow-md), var(--glow-md), inset 0 1px 0 var(--glass-hi);
+    background: var(--white);
   }
-
-  .gs-icon {
-    color: var(--text-dim);
-    flex-shrink: 0;
-    transition: color var(--dur) var(--ease-out);
+  .gs-bar svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    color: var(--ink);
   }
-  .gs-bar:focus-within .gs-icon {
-    color: var(--accent);
-  }
-
   .gs-input {
     flex: 1;
     min-width: 0;
-    background: none;
-    border: none;
+    border: 0;
+    background: transparent;
     outline: none;
-    color: var(--text);
-    font-family: inherit;
-    letter-spacing: -0.01em;
-  }
-  .gs--hero .gs-input {
-    font-size: 1.02rem;
-  }
-  .gs--compact .gs-input {
-    font-size: 0.86rem;
+    font: 400 15px var(--font-body);
+    color: var(--ink);
   }
   .gs-input::placeholder {
-    color: var(--text-dim);
+    color: var(--ink-2);
   }
   .gs-input::-webkit-search-cancel-button {
-    display: none;
+    -webkit-appearance: none;
   }
-
   .gs-kbd {
-    flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 700;
-    color: var(--text-dim);
-    background: var(--glass-hi);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-xs);
-    padding: 3px 8px;
-    transition: opacity var(--dur) var(--ease-out);
-  }
-  .gs-bar:focus-within .gs-kbd {
-    opacity: 0;
-  }
-
-  /* ── Panel de resultados ───────────────────────────────────── */
-  .gs-panel {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    right: 0;
-    z-index: 90;
-    border-radius: var(--radius);
-    overflow: hidden;
-    backdrop-filter: blur(var(--blur-lg)) saturate(160%);
-    -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(160%);
-    background: var(--glass-strong);
-    box-shadow: var(--shadow-lg), var(--glow-sm);
-    animation: gsIn 0.18s var(--ease-snap);
-  }
-  .gs-panel[hidden] {
-    display: none;
-  }
-  @keyframes gsIn {
-    from {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.98);
-    }
-  }
-
-  .gs-list {
-    max-height: min(58vh, 420px);
-    overflow-y: auto;
-    padding: 8px;
-    scrollbar-width: thin;
-  }
-
-  .gs-group {
-    padding: 12px 12px 6px;
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  .gs-item {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: var(--radius-sm);
-    text-align: left;
-    transition: background var(--dur-fast) var(--ease-out);
-  }
-  .gs-item[aria-selected='true'] {
-    background: var(--accent-soft);
-    box-shadow: inset 0 0 0 1px var(--accent-line);
-  }
-
-  .gs-emoji {
-    font-size: 1.15rem;
-    line-height: 1;
-    flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-xs);
-    background: var(--glass-hi);
-    border: 1px solid var(--glass-border);
-  }
-
-  .gs-body {
-    min-width: 0;
-    flex: 1;
-  }
-  .gs-title {
-    display: block;
-    font-size: 0.92rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--text);
+    font: 400 11px var(--font-body);
+    padding: 1px 6px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-2);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
-  .gs-title mark {
-    background: none;
-    color: var(--accent-bright);
-    font-weight: 700;
-  }
-  .gs-meta {
-    display: block;
-    margin-top: 3px;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    color: var(--text-dim);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .gs-tags {
-    display: flex;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .gs-tag {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    font-weight: 600;
-    padding: 3px 7px;
-    border-radius: var(--radius-xs);
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-line);
-  }
-  .gs-tag--empty {
-    color: var(--text-dim);
-    background: var(--glass-hi);
-    border-color: var(--glass-border);
-  }
-  @media (max-width: 620px) {
-    .gs-tags {
+  @media (hover: none) {
+    .gs-kbd {
       display: none;
     }
   }
 
-  /* Asignatura del plan sin material: se ve, pero apagada */
-  .gs-item.is-planned .gs-emoji,
-  .gs-item.is-planned .gs-title {
-    opacity: 0.55;
+  .gs-panel {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    min-width: min(460px, calc(100vw - 32px));
+    background: var(--white);
+    border-top: 2px solid var(--brand);
+    box-shadow: var(--shadow-lg);
   }
-  .gs-item.is-planned:hover .gs-emoji,
-  .gs-item.is-planned:hover .gs-title,
-  .gs-item.is-planned[aria-selected='true'] .gs-emoji,
-  .gs-item.is-planned[aria-selected='true'] .gs-title {
-    opacity: 0.85;
+  .gs-list {
+    max-height: min(62vh, 480px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
-
-  .gs-empty {
-    padding: 26px 18px;
-    text-align: center;
+  .gs-list :global(.gs-group) {
+    padding: 10px 14px 4px;
+    font-size: 12px;
+    color: var(--ink-2);
   }
-  .gs-empty p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-bottom: 14px;
+  .gs-list :global(.gs-item) {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    padding: 8px 14px;
+    border-top: 1px solid var(--canvas);
   }
-  .gs-empty strong {
-    color: var(--text);
+  .gs-list :global(.gs-item:hover),
+  .gs-list :global(.gs-item[aria-selected='true']) {
+    background: var(--paper);
   }
-  .gs-empty a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 9px 16px;
-    border-radius: var(--radius-pill);
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--on-accent);
-    background: linear-gradient(135deg, var(--accent-bright), var(--accent-deep));
-    box-shadow: var(--glow-sm);
+  .gs-list :global(.gs-code) {
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
-
+  .gs-list :global(.gs-title) {
+    display: block;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .gs-list :global(.gs-title mark) {
+    background: none;
+    color: var(--brand);
+  }
+  .gs-list :global(.gs-meta) {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .gs-list :global(.gs-item.is-planned .gs-title),
+  .gs-list :global(.gs-item.is-planned .gs-code) {
+    color: var(--ink-3);
+  }
+  .gs-list :global(.gs-empty) {
+    padding: 18px 14px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .gs-list :global(.gs-empty a) {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 12px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .gs-list :global(.gs-empty a:hover) {
+    background: var(--ink);
+    color: var(--white);
+  }
   .gs-foot {
-    padding: 9px 14px;
-    border-top: 1px solid var(--glass-border);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    color: var(--text-dim);
+    padding: 8px 14px;
+    border-top: 1px solid var(--canvas);
+    font-size: 11px;
+    color: var(--ink-3);
   }
-  .gs-foot kbd {
-    font-family: inherit;
-    background: var(--glass-hi);
-    border: 1px solid var(--glass-border);
-    border-radius: 4px;
-    padding: 1px 5px;
-    margin-right: 2px;
-  }
-  @media (max-width: 620px) {
+  @media (hover: none) {
     .gs-foot {
       display: none;
     }
@@ -345,9 +185,9 @@ const ISSUE_URL =
 
 <script>
   interface Item {
-    slug: string;
+    kind: 'subject' | 'material';
+    code: string;
     title: string;
-    icon: string;
     degree: string;
     degreeShort: string;
     year: number;
@@ -355,17 +195,14 @@ const ISSUE_URL =
     available: boolean;
     url: string;
     external: boolean;
-    materialLabels: string[];
+    meta: string;
     haystack: string;
   }
 
-  const norm = (s: string) =>
-    s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
   const escapeHtml = (s: string) =>
-    s.replace(/[&<>"']/g, (c) =>
-      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!
-    );
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
   /** Issue de GitHub con los datos de la asignatura ya rellenos. */
   function contributeUrl(it: Item): string {
@@ -409,13 +246,15 @@ const ISSUE_URL =
   function score(item: Item, terms: string[]): number {
     let total = 0;
     const t = norm(item.title);
+    const code = norm(item.code);
     for (const term of terms) {
-      if (t.startsWith(term)) total += 100;
+      if (code === term) total += 120;
+      else if (t.startsWith(term)) total += 100;
       else if (t.includes(term)) total += 60;
       else if (item.haystack.includes(term)) total += 20;
-      else return -1; // falta un término → fuera
+      else return -1;
     }
-    // A igualdad de coincidencia, lo que ya tiene material va primero
+    if (item.kind === 'subject') total += 10;
     return item.available ? total + 15 : total;
   }
 
@@ -428,14 +267,10 @@ const ISSUE_URL =
     const list = root.querySelector('.gs-list') as HTMLElement;
     const kbd = root.querySelector('.gs-kbd') as HTMLElement | null;
 
-    if (kbd) {
-      const mac = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
-      kbd.textContent = mac ? '⌘K' : 'Ctrl K';
-    }
+    if (kbd && /Mac|iPhone|iPad|iPod/.test(navigator.userAgent)) kbd.textContent = '⌘ k';
 
     let items: Item[] | null = null;
     let loading: Promise<void> | null = null;
-    let results: Item[] = [];
     let cursor = -1;
 
     function loadIndex(): Promise<void> {
@@ -457,79 +292,62 @@ const ISSUE_URL =
       input.setAttribute('aria-expanded', 'false');
       cursor = -1;
     }
-
     function open() {
       panel.hidden = false;
       input.setAttribute('aria-expanded', 'true');
     }
 
+    function row(it: Item, idx: number, first: string): string {
+      const href = it.available ? it.url : contributeUrl(it);
+      const blank = it.external || !it.available;
+      const where =
+        it.kind === 'material'
+          ? it.meta
+          : `${it.degreeShort.toLowerCase()}, ${it.year}º, c${it.semester}` +
+            (!it.available ? ', sin material todavía' : it.external ? ', en otro repositorio' : '');
+      return `
+        <a class="gs-item${it.available ? '' : ' is-planned'}" role="option" aria-selected="false"
+           data-i="${idx}" href="${escapeHtml(href)}" ${blank ? 'target="_blank" rel="noopener"' : ''}>
+          <span class="gs-code">${escapeHtml(it.code)}</span>
+          <span>
+            <span class="gs-title">${highlight(it.title, first)}</span>
+            <span class="gs-meta">${escapeHtml(where)}</span>
+          </span>
+        </a>`;
+    }
+
     function render(q: string) {
       const terms = norm(q).split(/\s+/).filter(Boolean);
-
       if (!terms.length) return close();
 
-      results = (items ?? [])
+      const ranked = (items ?? [])
         .map((it) => ({ it, s: score(it, terms) }))
         .filter((r) => r.s >= 0)
         .sort((a, b) => b.s - a.s)
-        .slice(0, 12)
         .map((r) => r.it);
+      const subs = ranked.filter((it) => it.kind === 'subject').slice(0, 6);
+      const mats = ranked.filter((it) => it.kind === 'material').slice(0, 8);
 
-      if (!results.length) {
+      if (!subs.length && !mats.length) {
         list.innerHTML = `
           <div class="gs-empty">
-            <p>Nada por aquí con <strong>«${escapeHtml(q)}»</strong>.<br>Puede que aún no la haya subido.</p>
-            <a href="${root.dataset.issue}" target="_blank" rel="noopener">Pídela en GitHub →</a>
+            no hay nada con «${escapeHtml(q)}». puede que aún no esté subido.<br>
+            <a href="${root.dataset.issue}" target="_blank" rel="noopener">pedirla en github</a>
           </div>`;
         cursor = -1;
         return open();
       }
 
-      // Agrupa por grado para que se vea la jerarquía sin explicarla
-      const byDegree = new Map<string, Item[]>();
-      for (const it of results) {
-        const arr = byDegree.get(it.degreeShort) ?? [];
-        arr.push(it);
-        byDegree.set(it.degreeShort, arr);
-      }
-
+      const first = norm(terms[0]);
       let html = '';
       let idx = 0;
-      const first = norm(terms[0]);
-      for (const [degree, group] of byDegree) {
-        html += `<div class="gs-group">${escapeHtml(degree)}</div>`;
-        for (const it of group) {
-          // Sin material aún → se muestra igual, apagada, y el enlace
-          // lleva a aportarla. Buscar algo y no encontrar nada es peor.
-          const note = !it.available
-            ? ' · sin material todavía'
-            : it.external
-              ? ' · repo aparte'
-              : '';
-          const tags = it.available
-            ? it.materialLabels
-                .slice(0, 2)
-                .map((m) => `<span class="gs-tag">${escapeHtml(m)}</span>`)
-                .join('')
-            : '<span class="gs-tag gs-tag--empty">súbela tú</span>';
-
-          const href = it.available ? it.url : contributeUrl(it);
-          const blank = it.external || !it.available;
-
-          html += `
-            <a class="gs-item${it.available ? '' : ' is-planned'}"
-               role="option" aria-selected="false"
-               data-i="${idx}" href="${href}"
-               ${blank ? 'target="_blank" rel="noopener"' : ''}>
-              
-              <span class="gs-body">
-                <span class="gs-title">${highlight(it.title, first)}</span>
-                <span class="gs-meta">${it.year}º · C${it.semester}${note}</span>
-              </span>
-              <span class="gs-tags">${tags}</span>
-            </a>`;
-          idx++;
-        }
+      if (subs.length) {
+        html += '<div class="gs-group">asignaturas</div>';
+        for (const it of subs) html += row(it, idx++, first);
+      }
+      if (mats.length) {
+        html += '<div class="gs-group">material</div>';
+        for (const it of mats) html += row(it, idx++, first);
       }
       list.innerHTML = html;
       cursor = -1;
@@ -550,7 +368,6 @@ const ISSUE_URL =
       if (!q) return close();
       loadIndex().then(() => render(input.value.trim()));
     });
-
     input.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -558,15 +375,18 @@ const ISSUE_URL =
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         move(-1);
-      } else if (e.key === 'Enter' && cursor >= 0) {
-        e.preventDefault();
-        list.querySelectorAll<HTMLElement>('.gs-item')[cursor]?.click();
+      } else if (e.key === 'Enter') {
+        const nodes = list.querySelectorAll<HTMLElement>('.gs-item');
+        const target = nodes[cursor >= 0 ? cursor : 0];
+        if (target) {
+          e.preventDefault();
+          target.click();
+        }
       } else if (e.key === 'Escape') {
         if (panel.hidden) input.blur();
         else close();
       }
     });
-
     document.addEventListener('click', (e) => {
       if (!root.contains(e.target as Node)) close();
     });

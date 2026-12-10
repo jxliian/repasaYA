@@ -193,7 +193,7 @@ const caen = [
   
   body{display:flex;flex-direction:column;overflow:hidden}
   
-  .logo{font-size:1.1rem;font-weight:800}.logo span{color:var(--accent)}
+  .logo{font-size:1.1rem;font-weight: 500}.logo span{color:var(--accent)}
   .back{font-size:.8rem;color:var(--text-muted);transition:color .2s}.back:hover{color:var(--accent)}
   .hdr-right{display:flex;align-items:center;gap:12px}
   main{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
@@ -201,8 +201,8 @@ const caen = [
 
   /* Hero */
   .gx-hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:40px}
-  .gx-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--radius);padding:5px 14px;font-size:.72rem;color:var(--accent);font-weight:700;letter-spacing:.3px}
-  .gx-title{font-family:var(--font-display);font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;letter-spacing:-1px;line-height:1.1}
+  .gx-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--radius);padding:5px 14px;font-size:.72rem;color:var(--accent);font-weight: 500;letter-spacing: 0}
+  .gx-title{font-family:var(--font-display);font-size:clamp(1.7rem,4vw,2.6rem);font-weight: 500;letter-spacing:-1px;line-height:1.1}
   .gx-title span{color:var(--accent)}
   .gx-sub{font-size:.92rem;color:var(--text-muted);max-width:560px;line-height:1.65}
   .gx-note{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:14px 16px;max-width:620px;margin-top:6px}
@@ -213,8 +213,8 @@ const caen = [
   /* Section heading */
   .gx-sec{margin-top:48px}
   .gx-h2{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-  .gx-num{width:30px;height:30px;flex-shrink:0;border-radius:9px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;font-family:var(--font-mono)}
-  .gx-h2 h2{font-family:var(--font-display);font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:700;letter-spacing:-.4px}
+  .gx-num{width:30px;height:30px;flex-shrink:0;border-radius:9px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight: 500;font-size:.9rem;font-family:var(--font-body)}
+  .gx-h2 h2{font-family:var(--font-display);font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight: 500;letter-spacing:-.4px}
   .gx-lead{font-size:.86rem;color:var(--text-muted);line-height:1.6;margin:0 0 18px 42px}
 
   /* Config cards */
@@ -224,11 +224,11 @@ const caen = [
   .gx-cfg:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,var(--border));box-shadow:0 14px 30px color-mix(in srgb,var(--c) 20%,transparent)}
   .gx-cfg-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
   .gx-cfg-ico{width:44px;height:44px;flex-shrink:0;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:color-mix(in srgb,var(--c) 15%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
-  .gx-cfg-head h3{font-size:1rem;font-weight:800;letter-spacing:-.3px;line-height:1.15}
-  .gx-cfg-alias{font-size:.7rem;color:var(--text-muted);font-weight:600}
+  .gx-cfg-head h3{font-size:1rem;font-weight: 500;letter-spacing:-.3px;line-height:1.15}
+  .gx-cfg-alias{font-size:.7rem;color:var(--text-muted);font-weight: 500}
   .gx-dl>div{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-top:1px solid var(--border)}
   .gx-dl>div:first-child{border-top:none}
-  .gx-dl dt{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:color-mix(in srgb,var(--c) 60%,var(--text-muted))}
+  .gx-dl dt{font-size:.62rem;font-weight: 500;text-transform:none;letter-spacing: 0;color:color-mix(in srgb,var(--c) 60%,var(--text-muted))}
   .gx-dl dd{font-size:.82rem;color:var(--text);line-height:1.45;font-weight:500}
 
   /* Generic content cards */
@@ -236,24 +236,24 @@ const caen = [
   .gx-cards.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
   .gx-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 17px;display:flex;gap:13px;align-items:flex-start;transition:border-color .18s,transform .18s}
   .gx-item:hover{border-color:var(--accent-line);transform:translateY(-2px)}
-  .gx-item .tag{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;font-family:var(--font-mono);margin-top:1px}
+  .gx-item .tag{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight: 500;font-size:.78rem;font-family:var(--font-body);margin-top:1px}
   .gx-item .tag.warn{background:color-mix(in srgb,var(--reveal) 16%,transparent);border-color:color-mix(in srgb,var(--reveal) 40%,transparent);color:var(--reveal)}
-  .gx-item h4{font-size:.9rem;font-weight:800;margin-bottom:4px;letter-spacing:-.2px}
+  .gx-item h4{font-size:.9rem;font-weight: 500;margin-bottom:4px;letter-spacing:-.2px}
   .gx-item p{font-size:.82rem;color:var(--text-muted);line-height:1.55}
-  .gx-item p b,.gx-item h4 b{color:var(--text);font-weight:700}
+  .gx-item p b,.gx-item h4 b{color:var(--text);font-weight: 500}
 
   /* Check list ("casi seguro") */
   .gx-check{list-style:none;display:grid;gap:10px}
   .gx-check li{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;font-size:.84rem;line-height:1.55;color:var(--text-muted)}
-  .gx-check li b{color:var(--text);font-weight:700}
-  .gx-check .ck{flex-shrink:0;color:var(--correct);font-weight:800;margin-top:1px}
+  .gx-check li b{color:var(--text);font-weight: 500}
+  .gx-check .ck{flex-shrink:0;color:var(--correct);font-weight: 500;margin-top:1px}
 
   /* Express concept blocks */
   .gx-express{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
   .gx-xb{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px}
-  .gx-xb h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.7px;color:var(--accent);font-weight:800;margin-bottom:10px}
+  .gx-xb h4{font-size:.72rem;text-transform:none;letter-spacing: 0;color:var(--accent);font-weight: 500;margin-bottom:10px}
   .gx-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .gx-pill{font-size:.74rem;font-weight:600;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px 11px;color:var(--text)}
+  .gx-pill{font-size:.74rem;font-weight: 500;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px 11px;color:var(--text)}
   .gx-arrow{color:var(--text-muted);font-size:.7rem}
   .gx-xb ul{list-style:none;display:grid;gap:7px}
   .gx-xb li{font-size:.8rem;color:var(--text);line-height:1.45;padding-left:15px;position:relative}
@@ -263,7 +263,7 @@ const caen = [
   /* Strategy steps */
   .gx-steps{display:grid;gap:12px;counter-reset:step}
   .gx-step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 17px}
-  .gx-step::before{counter-increment:step;content:counter(step);flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--font-mono);font-size:.85rem}
+  .gx-step::before{counter-increment:step;content:counter(step);flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight: 500;font-family:var(--font-body);font-size:.85rem}
   .gx-step p{font-size:.85rem;line-height:1.55;color:var(--text-muted)}
   .gx-step p b{color:var(--text)}
 
@@ -272,21 +272,21 @@ const caen = [
   .gx-ctac{display:flex;align-items:center;gap:14px;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:18px 20px;transition:all .2s}
   .gx-ctac:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-3px);box-shadow:0 12px 30px rgba(122,31,43,.14)}
   .gx-ctac .em{font-size:1.7rem;width:48px;height:48px;flex-shrink:0;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--accent-line);display:flex;align-items:center;justify-content:center}
-  .gx-ctac h4{font-size:.95rem;font-weight:800}
+  .gx-ctac h4{font-size:.95rem;font-weight: 500}
   .gx-ctac p{font-size:.76rem;color:var(--text-muted);margin-top:2px}
 
   /* Deep config cards (respuestas por configuración) */
   .gx-deep{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
   .gx-dcard{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 8px;overflow:hidden}
   .gx-dcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--c)}
-  .gx-dcard h3{font-size:.98rem;font-weight:800;letter-spacing:-.3px;margin-bottom:10px;color:color-mix(in srgb,var(--c) 65%,var(--text))}
+  .gx-dcard h3{font-size:.98rem;font-weight: 500;letter-spacing:-.3px;margin-bottom:10px;color:color-mix(in srgb,var(--c) 65%,var(--text))}
   .gx-dcard ul{list-style:none;display:grid;gap:8px}
   .gx-dcard li{font-size:.82rem;color:var(--text-muted);line-height:1.5;padding-left:16px;position:relative}
   .gx-dcard li::before{content:'▸';position:absolute;left:0;color:var(--c)}
-  .gx-dcard li b{color:var(--text);font-weight:700}
+  .gx-dcard li b{color:var(--text);font-weight: 500}
   /* Grouped parameters */
   .gx-group{margin-top:16px}
-  .gx-group-t{font-size:.78rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;margin:0 0 10px 2px}
+  .gx-group-t{font-size:.78rem;font-weight: 500;color:var(--accent);text-transform:none;letter-spacing: 0;margin:0 0 10px 2px}
 
   @media(max-width:600px){
     .gx-wrap{padding:26px 15px 64px}

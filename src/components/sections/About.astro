@@ -1,6 +1,6 @@
 ---
 /**
- * Sobre mí + contacto.
+ * Sobre mí + escríbeme, en dos bandas.
  *
  * El formulario no manda nada a ningún servidor: compone un `mailto:`
  * con lo que escribes y abre tu cliente de correo. En un sitio estático
@@ -18,279 +18,79 @@ const EMAIL = 'e.carrionjuliann@go.ugr.es';
 const GITHUB = 'https://github.com/jxliian';
 const REPO = 'https://github.com/jxliian/repasaYA';
 
-const SUBJECTS = [
-  'Aportar material',
-  'He visto un fallo en una pregunta',
-  'Sugerencia',
-  'Otra cosa',
-];
+const SUBJECTS = ['aportar material', 'he visto un fallo en una pregunta', 'sugerencia', 'otra cosa'];
 ---
 
-<section class="about" id="sobre-mi" aria-labelledby="about-title">
-  <div class="container grid">
-    <div class="bio">
-      <div class="me">
-        <Image src={avatar} alt="Julián Carrión" width={152} height={152} loading="lazy" class="avatar" />
-        <div>
-          <h2 id="about-title" class="sec-title">Julián Carrión</h2>
-          <p class="role">Doble Grado en ADE e Ingeniería Informática, Universidad de Granada</p>
-        </div>
-      </div>
-      <p>
-        Monté repasaYA porque estaba harto de llegar a la semana de exámenes con
-        200 diapositivas y ninguna forma decente de saber si me las sabía. Así que
-        en vez de subrayar, me puse a convertir el temario en preguntas.
-      </p>
-      <p>
-        Todo lo que hay aquí lo uso yo para estudiar lo mismo que tú. Por eso es
-        gratis, no pide registro y no tiene un solo anuncio: no hay nada que
-        monetizar, solo apuntes que ya existían.
-      </p>
-      <div class="links">
-        <a class="btn btn-ghost" href={GITHUB} target="_blank" rel="noopener">GitHub @jxliian</a>
-        <a class="btn btn-ghost" href={REPO} target="_blank" rel="noopener">Código del proyecto</a>
-      </div>
-      <div class="qr">
-        <div class="code" set:html={qrSvg} />
-        <div>
-          <strong>Llévatelo al móvil</strong>
-          <span>Escanéalo para abrir repasaYA y repasar desde cualquier sitio.</span>
-          <span class="url">repasaya.juliancarrion.dev</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="contact" id="contacto">
-      <h2 class="sec-title">Escríbeme<span class="pt">.</span></h2>
-      <p class="sec-sub">
-        ¿Una pregunta mal puesta, una asignatura que falta, apuntes que quieres
-        compartir? Cuéntamelo.
-      </p>
-
-      <form class="form" data-contact data-email={EMAIL} novalidate>
-        <div class="hp-slot" aria-hidden="true">
-          <input type="text" name="b_hp" tabindex="-1" autocomplete="off" />
-        </div>
-        <div class="two">
-          <div class="field">
-            <label for="c-name">Cómo te llamas</label>
-            <input id="c-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre o un alias" maxlength="80" required />
-          </div>
-          <div class="field">
-            <label for="c-subject">De qué va</label>
-            <select id="c-subject" name="subject">
-              {SUBJECTS.map((s) => <option value={s}>{s}</option>)}
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <div class="label-row">
-            <label for="c-message">Cuéntame</label>
-            <span class="char-count" data-char-count>0 / 1500</span>
-          </div>
-          <textarea id="c-message" name="message" placeholder="Sin formalismos, al grano." maxlength="1500" required></textarea>
-        </div>
-
-        <p class="disclaimer">
-          Esto abre tu programa de correo con el mensaje ya escrito. No se guarda
-          nada en ningún servidor, porque no hay servidor.
+<section class="container" id="sobre-mi" aria-labelledby="about-title">
+  <div class="band about">
+    <h2 id="about-title">
+      sobre mí
+      <small>julián carrión<br />doble grado en ade e ingeniería informática, universidad de granada</small>
+    </h2>
+    <div class="me">
+      <Image src={avatar} alt="julián carrión" width={520} height={520} loading="lazy" class="photo" />
+      <div class="bio">
+        <p>
+          monté repasaYA porque estaba harto de llegar a la semana de exámenes con 200 diapositivas y ninguna
+          forma decente de saber si me las sabía. así que en vez de subrayar, me puse a convertir el temario en
+          preguntas.
         </p>
-
-        <div class="actions">
-          <button class="btn btn-primary" type="submit">Abrir el correo</button>
-          <button class="btn btn-ghost" type="button" data-copy>Copiar dirección</button>
-        </div>
-
-        <output class="status" data-status aria-live="polite"></output>
-      </form>
-
-      <p class="fallback">O directamente a <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p>
+          todo lo que hay aquí lo uso yo para estudiar lo mismo que tú. por eso es gratis, no pide registro y no
+          tiene un solo anuncio.
+        </p>
+        <p class="links">
+          <a class="btn btn-ghost" href={GITHUB} target="_blank" rel="noopener">github @jxliian</a>
+          <a class="btn btn-ghost" href={REPO} target="_blank" rel="noopener">código del proyecto</a>
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
-<style>
-  .about {
-    background: var(--paper);
-    border-top: 1px solid var(--line);
-    margin-top: 56px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 56px;
-    padding-block: 52px;
-  }
-  @media (max-width: 880px) {
-    .grid {
-      grid-template-columns: 1fr;
-      gap: 44px;
-    }
-  }
+<section class="container" id="contacto" aria-labelledby="write-title">
+  <div class="band write">
+    <h2 id="write-title">
+      escríbeme
+      <small>una pregunta mal puesta, una asignatura que falta, apuntes que quieres compartir</small>
+    </h2>
 
-  .me {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-bottom: 18px;
-  }
-  .me :global(.avatar) {
-    width: 76px;
-    height: 76px;
-    object-fit: cover;
-    border: 1px solid var(--line);
-    flex: none;
-  }
-  .role {
-    margin-top: 2px;
-    color: var(--ink-2);
-    font-size: 0.92rem;
-  }
-  .bio > p {
-    margin-bottom: 12px;
-    max-width: 62ch;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-  }
+    <form class="form" data-contact data-email={EMAIL} novalidate>
+      <div class="hp-slot" aria-hidden="true">
+        <input type="text" name="b_hp" tabindex="-1" autocomplete="off" />
+      </div>
+      <label>
+        cómo te llamas
+        <input id="c-name" name="name" type="text" autocomplete="name" placeholder="tu nombre o un alias" maxlength="80" required />
+      </label>
+      <label>
+        de qué va
+        <select id="c-subject" name="subject">
+          {SUBJECTS.map((s) => <option value={s}>{s}</option>)}
+        </select>
+      </label>
+      <label class="wide">
+        <span class="label-row">cuéntame <span class="char-count" data-char-count>0 / 1500</span></span>
+        <textarea id="c-message" name="message" rows="4" placeholder="sin formalismos, al grano" maxlength="1500" required></textarea>
+      </label>
+      <div class="wide actions">
+        <button class="btn btn-primary" type="submit">abrir el correo</button>
+        <button class="btn btn-ghost" type="button" data-copy>copiar dirección</button>
+        <span>
+          o directamente a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. se abre tu programa de correo, no se guarda
+          nada en ningún servidor.
+        </span>
+      </div>
+      <output class="wide status" data-status aria-live="polite"></output>
+    </form>
 
-  .qr {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-top: 26px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-  }
-  .code {
-    width: 116px;
-    height: 116px;
-    padding: 9px;
-    background: #fff;
-    border: 1px solid var(--line);
-    flex: none;
-  }
-  .code :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .qr strong {
-    display: block;
-    font-size: 0.95rem;
-    margin-bottom: 2px;
-  }
-  .qr span {
-    display: block;
-    font-size: 0.88rem;
-    color: var(--ink-2);
-  }
-  .qr .url {
-    margin-top: 4px;
-    color: var(--brand);
-    font-weight: 600;
-  }
-
-  .form {
-    display: grid;
-    gap: 14px;
-    margin-top: 18px;
-  }
-  .two {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  @media (max-width: 520px) {
-    .two {
-      grid-template-columns: 1fr;
-    }
-  }
-  .hp-slot {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
-  }
-  .label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-  .char-count {
-    font-size: 0.78rem;
-    color: var(--ink-3);
-  }
-  input,
-  select,
-  textarea {
-    width: 100%;
-    font: 400 0.95rem var(--font-body);
-    color: var(--ink);
-    background: var(--canvas);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 10px 12px;
-  }
-  /* Altura fija: antes se podía estirar sin límite y descuadraba la web */
-  textarea {
-    height: 150px;
-    resize: none;
-    overflow-y: auto;
-  }
-  input:focus,
-  select:focus,
-  textarea:focus {
-    outline: none;
-    border-color: var(--brand);
-    box-shadow: 0 0 0 1px var(--brand);
-  }
-  input[aria-invalid='true'],
-  textarea[aria-invalid='true'] {
-    border-color: var(--wrong);
-  }
-  .disclaimer {
-    font-size: 0.82rem;
-    color: var(--ink-3);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .status {
-    font-size: 0.88rem;
-    color: var(--correct);
-    min-height: 1.2em;
-  }
-  .status[data-error] {
-    color: var(--wrong);
-  }
-  .fallback {
-    margin-top: 14px;
-    font-size: 0.88rem;
-    color: var(--ink-2);
-  }
-  .fallback a {
-    color: var(--brand);
-    font-weight: 600;
-  }
-</style>
+    <div class="qr">
+      <div class="code" set:html={qrSvg} />
+      <b>llévatelo al móvil</b>
+      <span>repasaya.juliancarrion.dev</span>
+    </div>
+  </div>
+</section>
 
 <script>
   function initContact() {
@@ -336,12 +136,12 @@ const SUBJECTS = [
 
       // Bloqueo de spambots que rellenan el campo trampa (honeypot)
       if (hp && hp.value.trim() !== '') {
-        say('Envío bloqueado.');
+        say('envío bloqueado.');
         return;
       }
 
-      if (!check(name, 'Ponme al menos un nombre.')) return;
-      if (!check(message, 'El mensaje está vacío.')) return;
+      if (!check(name, 'ponme al menos un nombre.')) return;
+      if (!check(message, 'el mensaje está vacío.')) return;
 
       // Truncar si supera los límites máximos por seguridad de URL mailto:
       const cleanName = name.value.trim().slice(0, 80);
@@ -354,13 +154,13 @@ const SUBJECTS = [
         `&body=${encodeURIComponent(body)}`;
 
       window.location.href = url;
-      say('Abriendo tu correo… si no pasa nada, copia la dirección.');
+      say('abriendo tu correo. si no pasa nada, copia la dirección.');
     });
 
     form.querySelector('[data-copy]')?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(email);
-        say('Dirección copiada.');
+        say('dirección copiada.');
       } catch {
         say(email, true);
       }
@@ -380,3 +180,194 @@ const SUBJECTS = [
   initContact();
   document.addEventListener('astro:page-load', initContact);
 </script>
+
+<style>
+  .band {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    margin-top: 30px;
+    padding: 18px 0 56px;
+    border-top: 1px solid var(--ink);
+  }
+  .band > h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 26px;
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .band > h2 small {
+    display: block;
+    max-width: 60ch;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+
+  .me {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 2px;
+  }
+  .me :global(.photo) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .bio {
+    padding: 22px 26px;
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .bio p {
+    max-width: 68ch;
+  }
+  .bio p + p {
+    margin-top: 12px;
+  }
+  .bio .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .write {
+    grid-template-columns: 120px minmax(0, 1fr) 220px;
+  }
+  .form {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .form label {
+    display: grid;
+    gap: 6px;
+    padding: 12px 16px;
+    background: var(--paper);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .form label:focus-within {
+    background: var(--white);
+  }
+  .form .wide {
+    grid-column: 1 / -1;
+  }
+  .form input,
+  .form select,
+  .form textarea {
+    width: 100%;
+    padding: 4px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    outline: none;
+    font: 400 16px var(--font-body);
+    color: var(--ink);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form textarea {
+    resize: vertical;
+    min-height: 96px;
+  }
+  .form [aria-invalid='true'] {
+    border-bottom-color: var(--wrong);
+  }
+  .label-row {
+    display: flex;
+    justify-content: space-between;
+  }
+  .hp-slot {
+    position: absolute;
+    left: -9999px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 14px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .actions span {
+    max-width: 52ch;
+    margin-left: 10px;
+  }
+  .actions a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .status {
+    font-size: 13px;
+    color: var(--correct);
+  }
+  .status[data-error] {
+    color: var(--wrong);
+  }
+
+  .qr {
+    grid-column: 3;
+    align-self: start;
+    display: grid;
+    gap: 4px;
+    margin-left: 24px;
+    padding: 14px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--ink-2);
+    transform: rotate(2deg);
+    box-shadow: 0 1px 0 var(--line-strong);
+  }
+  .qr .code :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+  }
+  .qr b {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  @media (max-width: 1100px) {
+    .me {
+      grid-template-columns: 1fr 1fr;
+    }
+    .bio {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 640px) {
+    .band,
+    .write {
+      grid-template-columns: 1fr;
+    }
+    .me,
+    .form {
+      grid-column: 1;
+      grid-template-columns: 1fr;
+    }
+    .actions span {
+      margin-left: 0;
+    }
+    .qr {
+      grid-column: 1;
+      width: 200px;
+      margin: 24px 0 0;
+    }
+  }
+</style>

@@ -6,11 +6,14 @@ import QuizEngine from '../../../../../components/QuizEngine.astro';
 import CardDeck from '../../../../../components/study/CardDeck.astro';
 import Breadcrumbs from '../../../../../components/nav/Breadcrumbs.astro';
 import PageHead from '../../../../../components/catalog/PageHead.astro';
+import RememberVisit from '../../../../../components/nav/RememberVisit.astro';
+import { materialMeta } from '../../../../../lib/catalog';
 import {
   degreePath,
   hasHub,
   semesterPath,
   subjectCode,
+  subjectSigla,
   subjectPath,
   subjectSlug,
   yearPath,
@@ -91,11 +94,12 @@ const crumbs = [
   { label: 'Inicio', href: base },
   { label: degree.data.short, href: degreePath(degree.id) },
   { label: `${year}º`, href: yearPath(degree.id, year) },
-  { label: `Cuatri ${semester}`, href: semesterPath(degree.id, year, semester) },
+  { label: semester === 1 ? '1er cuatrimestre' : '2º cuatrimestre', href: semesterPath(degree.id, year, semester) },
   { label: subjectTitle, href: back },
   { label: material.data.title, href: null },
 ];
 
+const recentSub = `${subjectSigla(subject).toLowerCase()}, ${materialMeta(material)}`;
 const pdf = 'pdf' in material.data ? `${base}${material.data.pdf}` : null;
 const allMaterials = isEngine ? await getCollection('materials') : [];
 const subjectMaterials = isEngine ? allMaterials.filter((m) => m.data.subject.id === subject.id) : [];
@@ -154,9 +158,10 @@ const hidden = material.data.hidden;
 {
   isEngine ? (
     <QuizShell title={`${subjectTitle} · ${material.data.title}`} description={description} noindex={hidden}>
+      {!hidden && <RememberVisit title={material.data.title} sub={recentSub} />}
       <QuizEngine
         title={subjectTitle}
-        code={subjectCode(subject)}
+        code={subjectSigla(subject)}
         storageKey={storageKey}
         testData={testItems as any[]}
         vfData={vfItems as any[]}
@@ -171,11 +176,12 @@ const hidden = material.data.hidden;
     </QuizShell>
   ) : (
     <Shell title={`${subjectTitle} · ${material.data.title}`} description={description} noindex={hidden}>
+      {!hidden && <RememberVisit title={material.data.title} sub={recentSub} />}
       <div class="container">
         <Breadcrumbs crumbs={crumbs} />
 
         <PageHead
-          kicker={`${degree.data.short} · ${year}º · Cuatrimestre ${semester}`}
+          kicker={`${subjectSigla(subject)}, ${year}º de ${degree.data.short}, ${semester === 1 ? '1er' : '2º'} cuatrimestre`}
           title={material.data.title}
           lede={subjectTitle}
           stats={
@@ -193,12 +199,12 @@ const hidden = material.data.hidden;
               <div class="pdf-bar glass">
                 <span class="pdf-name">{material.data.title}</span>
                 <a class="btn btn-ghost" href={pdf} download>
-                  Descargar PDF
+                  descargar pdf
                 </a>
               </div>
               <iframe src={pdf} title={`${material.data.title} — ${subjectTitle}`} />
               <p class="pdf-fallback">
-                ¿No se ve? <a href={pdf} target="_blank" rel="noopener">Ábrelo en una pestaña</a>.
+                ¿no se ve? <a href={pdf} target="_blank" rel="noopener">ábrelo en una pestaña</a>.
               </p>
             </div>
           )
@@ -215,6 +221,7 @@ const hidden = material.data.hidden;
     gap: 12px;
   }
   .pdf-bar {
+    background: var(--paper);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -224,15 +231,14 @@ const hidden = material.data.hidden;
     border-radius: var(--radius);
   }
   .pdf-name {
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.015em;
   }
   .pdf iframe {
     width: 100%;
     height: min(78vh, 900px);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius);
-    background: var(--bg-elevated);
+    border: 1px solid var(--chassis-line);
+    background: var(--paper);
   }
   .pdf-fallback {
     text-align: center;

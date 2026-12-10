@@ -1,0 +1,139 @@
+---
+import Burst from './Burst.astro';
+import type { TileData } from '../../lib/catalog';
+
+/**
+ * Ficha de asignatura: la sigla en grande, el nombre, el grado y el
+ * cuatrimestre arriba a la derecha y abajo su ficha técnica con cifras
+ * reales. Si no tiene material, sale apagada y lleva a pedirlo.
+ */
+interface Props {
+  tile: TileData;
+}
+
+const { tile } = Astro.props;
+---
+
+<a
+  class:list={['tile', { planned: tile.planned }]}
+  href={tile.href}
+  data-tile
+  data-deg={tile.deg}
+  data-subject
+  data-year={tile.year}
+  data-status={tile.planned ? 'planned' : 'available'}
+  data-materials={tile.materials.join(' ')}
+  {...(tile.external || tile.planned ? { target: '_blank', rel: 'noopener' } : {})}
+>
+  {tile.sticker && <Burst date={tile.sticker} />}
+  <span class:list={['deg', `deg-${tile.deg}`]}><i></i>{tile.degLabel}, c{tile.sem}</span>
+  <span class:list={['code', { long: tile.code.length >= 5 }]}>{tile.code}</span>
+  <span class="name">{tile.title}</span>
+  {
+    tile.spec.length > 0 && (
+      <dl>
+        {tile.spec.map(([n, l]) => (
+          <>
+            <dt>{n}</dt>
+            <dd>{l}</dd>
+          </>
+        ))}
+      </dl>
+    )
+  }
+</a>
+
+<style>
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    padding: 16px 16px 14px;
+    background: var(--paper);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .tile:hover {
+    background: var(--white);
+  }
+  .code {
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    padding-right: 64px;
+  }
+  .code.long {
+    font-size: 38px;
+  }
+  .name {
+    margin-top: 8px;
+    max-width: 22ch;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .tile:hover .name {
+    color: var(--brand);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  dt {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  dd {
+    color: var(--ink-2);
+  }
+  .deg {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .deg i {
+    width: 10px;
+    height: 10px;
+    background: var(--deg-ade);
+  }
+  .deg-informatica i {
+    background: var(--deg-inf);
+  }
+  .tile:has(.burst) .deg {
+    display: none;
+  }
+  .planned {
+    background: transparent;
+    outline: 1px dashed var(--line-strong);
+    outline-offset: -1px;
+  }
+  .planned .code,
+  .planned .name {
+    color: var(--ink-3);
+  }
+  @media (max-width: 640px) {
+    .tile {
+      min-height: 170px;
+      padding: 12px;
+    }
+    .code {
+      font-size: 36px;
+      padding-right: 0;
+    }
+    .deg {
+      position: static;
+      order: -1;
+      margin-bottom: 8px;
+    }
+  }
+</style>

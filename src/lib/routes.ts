@@ -43,7 +43,26 @@ export function subjectCode(entry: Subject): string {
   );
 }
 
-export const degreePath = (degree: string) => `${BASE}${degree}/`;
+/**
+ * Sigla que se ve en grande en las fichas. Igual que `subjectCode` salvo
+ * cuando la asignatura declara la suya (`code: DFIN`). No sustituye a
+ * `subjectCode`: esa es la clave del progreso guardado y no puede cambiar.
+ */
+export function subjectSigla(entry: Subject): string {
+  if (entry.data.code) return entry.data.code;
+  const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let code = plain(subjectCode(entry));
+  if (subjectSlug(entry).length > 5) {
+    // Una sola inicial (\u00abMicroeconom\u00eda\u00bb) no distingue: tres letras.
+    if (code.length === 1) code = plain(entry.data.title).slice(0, 3).toUpperCase();
+    // \u00abT\u00e9cnicas Cuantitativas I\u00bb y \u00abII\u00bb no pueden salir iguales.
+    const roman = entry.data.title.match(/\s(I{1,3})$/)?.[1];
+    if (roman) code += roman.length;
+  }
+  return code;
+}
+
+export const degreePath =(degree: string) => `${BASE}${degree}/`;
 
 export const yearPath = (degree: string, year: number) =>
   `${BASE}${degree}/${year}/`;

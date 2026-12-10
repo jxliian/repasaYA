@@ -34,9 +34,9 @@ const jsonLd = {
       crumbs.map((c, i) => (
         <li>
           {c.href ? (
-            <a href={c.href}>{c.label}</a>
+            <a href={c.href}>{c.label.toLowerCase()}</a>
           ) : (
-            <span aria-current="page">{c.label}</span>
+            <span aria-current="page">{c.label.toLowerCase()}</span>
           )}
           {i < crumbs.length - 1 && (
             <span class="sep" aria-hidden="true">
@@ -53,33 +53,25 @@ const jsonLd = {
 
 <style>
   .crumbs {
-    padding-block: 22px 0;
+    padding-top: 40px;
   }
   .crumbs ol {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 0;
     list-style: none;
-    font-size: 0.86rem;
-    color: var(--ink-3);
+    font-size: 13px;
+    color: var(--ink-2);
   }
   .crumbs li {
     display: inline-flex;
     align-items: center;
   }
-  .crumbs a {
-    color: var(--brand);
-    font-weight: 600;
-  }
   .crumbs a:hover {
+    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   .sep {
-    margin-inline: 8px;
-    color: var(--line-strong);
-  }
-  [aria-current='page'] {
-    color: var(--ink-2);
+    margin-inline: 6px;
   }
 </style>

@@ -1,5 +1,6 @@
 ---
-import SubjectCard from './SubjectCard.astro';
+import Tile from './Tile.astro';
+import { tileFor, visibleMaterials } from '../../lib/catalog';
 import type { Subject } from '../../lib/routes';
 import { semesterPath, yearPath, degreeSlug } from '../../lib/routes';
 
@@ -44,8 +45,8 @@ function build(): Group[] {
         key,
         label:
           groupBy === 'year'
-            ? `${s.data.year}º curso`
-            : `Cuatrimestre ${s.data.semester}`,
+            ? `${s.data.year}º`
+            : `c${s.data.semester}`,
         href:
           groupBy === 'year'
             ? yearPath(d, s.data.year)
@@ -59,33 +60,32 @@ function build(): Group[] {
 }
 
 const groups = build();
-const showPlace = groupBy !== 'semester';
+const all = await visibleMaterials();
+const now = new Date();
+const plural = (n: number) => `${n} ${n === 1 ? 'asignatura' : 'asignaturas'}`;
 ---
 
 <div data-filter-scope>
   {
     groups.map((g) => (
-      <section class="group" data-group>
+      <section class:list={['group', { flat: !g.label }]} data-group>
         {g.label && (
-          <div class="group-head">
-            <h2>{g.label}</h2>
-            <span class="line" aria-hidden="true" />
-            {g.href && (
-              <a class="group-link" href={g.href}>
-                Ver solo este grupo
-              </a>
-            )}
-          </div>
+          <h2>
+            {g.label}
+            <small>
+              {plural(g.items.length)}
+              {g.href && (
+                <>
+                  <br />
+                  <a href={g.href}>ver solo {groupBy === 'year' ? 'este curso' : 'este cuatrimestre'}</a>
+                </>
+              )}
+            </small>
+          </h2>
         )}
-
-        <div class="grid">
+        <div class="tiles">
           {g.items.map((s) => (
-            <SubjectCard
-              subject={s}
-              degreeName={degreeName}
-              degreeShort={degreeShort}
-              showPlace={showPlace}
-            />
+            <Tile tile={tileFor(s, all, degreeName, now)} />
           ))}
         </div>
       </section>
@@ -93,53 +93,64 @@ const showPlace = groupBy !== 'semester';
   }
 
   <p class="no-results" data-filter-empty hidden>
-    Con esos filtros no queda nada. Quita alguno y vuelve a mirar.
+    con esos filtros no queda nada. quita alguno y vuelve a mirar.
   </p>
 </div>
 
 <style>
-  .group + .group {
-    margin-top: 32px;
+  .group {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    padding: 18px 0 30px;
+    border-top: 1px solid var(--ink);
+  }
+  .group.flat {
+    grid-template-columns: 1fr;
   }
   .group[hidden] {
     display: none;
   }
-  .group-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 10px;
+  .group > h2 {
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
-  .group-head h2 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 1.3rem;
+  .group > h2 small {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-2);
   }
-  .line {
-    display: none;
-  }
-  .group-link {
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--brand);
-  }
-  .group-link:hover {
+  .group small a {
+    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .grid {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
   }
   .no-results {
-    padding: 30px 20px;
-    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid var(--ink);
     color: var(--ink-2);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+  }
+  @media (max-width: 1100px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .group {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .tiles {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

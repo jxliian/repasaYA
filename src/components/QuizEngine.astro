@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   :root[data-quiz] .header-left{display:flex;align-items:center;gap:12px}
   :root[data-quiz] .header-right{display:flex;align-items:center;gap:12px}
   :root[data-quiz] .header-divider{color:var(--border)}
-  :root[data-quiz] .logo{font-size:1.15rem;font-weight:800}:root[data-quiz] .logo span{color:var(--accent)}
+  :root[data-quiz] .logo{font-size:1.15rem;font-weight: 500}:root[data-quiz] .logo span{color:var(--accent)}
   :root[data-quiz] .back{font-size:.8rem;color:var(--text-muted);transition:color .2s}:root[data-quiz] .back:hover{color:var(--accent)}
   :root[data-quiz] .tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border)}
   :root[data-quiz] .tab{padding:12px 20px;cursor:pointer;font-size:.9rem;color:var(--text-muted);border-bottom:2px solid transparent;transition:all .2s;user-select:none}
@@ -49,14 +49,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   /* START */
   .start{display:flex;flex-direction:column;gap:22px;padding:8px 0 100px}
-  :root[data-quiz] .start-title{font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+  :root[data-quiz] .start-title{font-size:.72rem;font-weight: 500;color:var(--text-muted);text-transform:none;letter-spacing: 0;margin-bottom:12px}
   :root[data-quiz] .mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
   :root[data-quiz] .mode-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:18px 16px;cursor:pointer;transition:all .2s;position:relative;user-select:none}
   :root[data-quiz] .mode-card:hover,:root[data-quiz] .mode-card.selected{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
-  :root[data-quiz] .mode-card.selected::after{content:'✓';position:absolute;top:10px;right:12px;font-size:.8rem;font-weight:800;color:var(--accent)}
-  :root[data-quiz] .mc-icon{display:flex;height:28px;margin-bottom:10px;color:var(--brand)}:root[data-quiz] .mc-title{font-size:.95rem;font-weight:800;margin-bottom:4px}
+  :root[data-quiz] .mode-card.selected::after{content:'✓';position:absolute;top:10px;right:12px;font-size:.8rem;font-weight: 500;color:var(--accent)}
+  :root[data-quiz] .mc-icon{display:flex;height:28px;margin-bottom:10px;color:var(--brand)}:root[data-quiz] .mc-title{font-size:.95rem;font-weight: 500;margin-bottom:4px}
   :root[data-quiz] .mc-desc{font-size:.76rem;color:var(--text-muted);line-height:1.35}
-  :root[data-quiz] .mc-chip{display:inline-block;margin-top:8px;font-size:.68rem;font-weight:700;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:2px 8px;color:var(--text-muted)}
+  :root[data-quiz] .mc-chip{display:inline-block;margin-top:8px;font-size:.68rem;font-weight: 500;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:2px 8px;color:var(--text-muted)}
   :root[data-quiz] .mode-card.selected .mc-chip{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent2)}
   
   /* EXAM OPTIONS TOGGLES */
@@ -66,33 +66,33 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   :root[data-quiz] .opt-toggle input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
   :root[data-quiz] .opt-toggle span strong{color:var(--accent)}
 
-  :root[data-quiz] .sel-label{font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:8px}
+  :root[data-quiz] .sel-label{font-size:.72rem;font-weight: 500;color:var(--text-muted);text-transform:none;letter-spacing: 0;display:block;margin-bottom:8px}
   :root[data-quiz] .tema-chips{display:flex;flex-wrap:wrap;gap:8px}
-  :root[data-quiz] .tema-chip{padding:6px 14px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text-muted);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .18s;user-select:none;line-height:1.5}
+  :root[data-quiz] .tema-chip{padding:6px 14px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text-muted);font-size:.78rem;font-weight: 500;cursor:pointer;transition:all .18s;user-select:none;line-height:1.5}
   :root[data-quiz] .tema-chip:hover{border-color:var(--accent);color:var(--accent2)}
   :root[data-quiz] .tema-chip.chip-on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent2)}
   :root[data-quiz] .chip-all.chip-on{background:var(--accent);color:var(--on-accent)}
   :root[data-quiz] .chip-count{font-size:.65rem;opacity:.7;margin-left:4px}
-  :root[data-quiz] .btn-start{position:relative;z-index:10;width:100%;padding:16px;font-size:1rem;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);border:none;font-weight:800;cursor:pointer;transition:all .2s;user-select:none;-webkit-tap-highlight-color:transparent}
+  :root[data-quiz] .btn-start{position:relative;z-index:10;width:100%;padding:16px;font-size:1rem;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);border:none;font-weight: 500;cursor:pointer;transition:all .2s;user-select:none;-webkit-tap-highlight-color:transparent}
   :root[data-quiz] .btn-start:hover{background:var(--accent-hover);box-shadow:0 4px 20px rgba(122,31,43,.35);transform:translateY(-1px)}
 
   /* PROGRESS & HEADER */
   .q-header{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text-muted)}
   :root[data-quiz] .progress-bar{height:4px;background:var(--surface2);border-radius:var(--radius);overflow:hidden;margin-top:6px}
   :root[data-quiz] .progress-fill{height:100%;background:var(--accent);border-radius:var(--radius);transition:width .3s}
-  :root[data-quiz] .score-live{color:var(--accent);font-weight:700}
-  :root[data-quiz] .timer-badge{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:var(--wrong);padding:2px 8px;border-radius:var(--radius);font-weight:700;font-family:var(--font-mono);font-size:.75rem}
+  :root[data-quiz] .score-live{color:var(--accent);font-weight: 500}
+  :root[data-quiz] .timer-badge{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:var(--wrong);padding:2px 8px;border-radius:var(--radius);font-weight: 500;font-family:var(--font-mono);font-size:.75rem}
 
   /* QUESTION CARD */
   .q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 22px;margin-top:14px}
   :root[data-quiz] .q-meta-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  :root[data-quiz] .q-tema-tag{font-size:.7rem;font-weight:700;font-family:var(--font-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.8px}
-  :root[data-quiz] .q-type-badge{font-size:.65rem;font-weight:800;font-family:var(--font-mono);background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 6px;color:var(--text-muted)}
+  :root[data-quiz] .q-tema-tag{font-size:.7rem;font-weight: 500;font-family:var(--font-mono);color:var(--accent);text-transform:none;letter-spacing: 0}
+  :root[data-quiz] .q-type-badge{font-size:.65rem;font-weight: 500;font-family:var(--font-mono);background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 6px;color:var(--text-muted)}
   :root[data-quiz] .q-text{font-size:1.05rem;line-height:1.65}
 
   /* VF CONTROLS */
   .vf-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-  :root[data-quiz] .vf-btn{padding:16px;border:2px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text);font-size:1rem;font-weight:700;cursor:pointer;transition:all .18s;position:relative}
+  :root[data-quiz] .vf-btn{padding:16px;border:2px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text);font-size:1rem;font-weight: 500;cursor:pointer;transition:all .18s;position:relative}
   :root[data-quiz] .vf-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);color:var(--accent2);transform:translateY(-2px)}
   :root[data-quiz] .vf-btn:disabled{cursor:default;transform:none}
   :root[data-quiz] .vf-btn.chosen-correct{border-color:var(--correct);background:rgba(34,197,94,.12);color:var(--correct)}
@@ -103,22 +103,22 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   :root[data-quiz] .justification.show{display:block}
   :root[data-quiz] .justification.correct-just{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2)}
   :root[data-quiz] .justification.wrong-just{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
-  :root[data-quiz] .just-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+  :root[data-quiz] .just-label{font-size:.7rem;font-weight: 500;text-transform:none;letter-spacing: 0;margin-bottom:6px}
   :root[data-quiz] .correct-just .just-label{color:var(--correct)}:root[data-quiz] .wrong-just .just-label{color:var(--wrong)}
 
   /* QUIZZ REVEAL */
-  .reveal-btn{width:100%;padding:14px;margin-top:18px;font-size:.95rem;font-weight:700;border-radius:var(--radius);background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent-line);cursor:pointer;transition:all .2s}
+  .reveal-btn{width:100%;padding:14px;margin-top:18px;font-size:.95rem;font-weight: 500;border-radius:var(--radius);background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent-line);cursor:pointer;transition:all .2s}
   :root[data-quiz] .reveal-btn:hover:not(:disabled){background:var(--accent-line);border-color:var(--accent);transform:translateY(-1px)}
   :root[data-quiz] .quiz-answer-box{margin-top:16px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--radius);padding:16px 18px;font-size:.92rem;line-height:1.65;display:none}
   :root[data-quiz] .quiz-answer-box.show{display:block}
-  :root[data-quiz] .quiz-answer-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);margin-bottom:8px}
+  :root[data-quiz] .quiz-answer-label{font-size:.7rem;font-weight: 500;text-transform:none;letter-spacing: 0;color:var(--accent);margin-bottom:8px}
 
   /* TEST CONTROLS */
   .options{display:flex;flex-direction:column;gap:10px;margin-top:20px}
   :root[data-quiz] .opt-btn{display:flex;align-items:center;gap:14px;padding:14px 18px;border:2px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text);font-size:.9rem;font-weight:500;cursor:pointer;transition:all .18s;text-align:left}
   :root[data-quiz] .opt-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);color:var(--accent2);transform:translateX(3px)}
   :root[data-quiz] .opt-btn:disabled{cursor:default;transform:none}
-  :root[data-quiz] .opt-letter{flex-shrink:0;width:28px;height:28px;border-radius:7px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:var(--text-muted);transition:all .18s}
+  :root[data-quiz] .opt-letter{flex-shrink:0;width:28px;height:28px;border-radius:7px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight: 500;color:var(--text-muted);transition:all .18s}
   :root[data-quiz] .opt-btn:hover:not(:disabled) .opt-letter{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   :root[data-quiz] .opt-btn.chosen-correct{border-color:var(--correct);background:rgba(34,197,94,.1)}
   :root[data-quiz] .opt-btn.chosen-correct .opt-letter{background:var(--correct);border-color:var(--correct);color:#fff}
@@ -129,7 +129,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   :root[data-quiz] .opt-btn.chosen-deferred{border-color:var(--accent);background:var(--accent-soft);color:var(--accent2)}
   :root[data-quiz] .opt-btn.chosen-deferred .opt-letter{background:var(--accent);border-color:var(--accent);color:#fff}
 
-  :root[data-quiz] .feedback{margin-top:14px;border-radius:var(--radius);padding:12px 16px;font-size:.85rem;font-weight:600;display:none}
+  :root[data-quiz] .feedback{margin-top:14px;border-radius:var(--radius);padding:12px 16px;font-size:.85rem;font-weight: 500;display:none}
   :root[data-quiz] .feedback.show{display:block}
   :root[data-quiz] .feedback.correct{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:var(--correct)}
   :root[data-quiz] .feedback.wrong{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:var(--wrong)}
@@ -138,28 +138,28 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
   :root[data-quiz] .kbd-hints{font-size:.7rem;font-family:var(--font-mono);color:var(--text-muted);display:flex;gap:8px;align-items:center}
   :root[data-quiz] .kbd-hints kbd{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 5px;font-size:.65rem;color:var(--text)}
-  :root[data-quiz] .btn{padding:11px 22px;border:none;border-radius:var(--radius);font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s}
+  :root[data-quiz] .btn{padding:11px 22px;border:none;border-radius:var(--radius);font-size:.88rem;font-weight: 500;cursor:pointer;transition:all .2s}
   :root[data-quiz] .btn-primary{background:var(--accent);color:var(--on-accent)}:root[data-quiz] .btn-primary:hover{background:var(--accent-hover)}
   :root[data-quiz] .btn-blank{margin-top:10px;font-size:.82rem;padding:8px 14px}
   :root[data-quiz] .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}:root[data-quiz] .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
   :root[data-quiz] .btn-danger{background:rgba(239,68,68,.15);color:var(--wrong);border:1px solid rgba(239,68,68,.3)}:root[data-quiz] .btn-danger:hover{background:rgba(239,68,68,.25);border-color:var(--wrong)}
-  :root[data-quiz] .btn-back-top{background:none;border:none;color:var(--text-muted);font-size:.8rem;font-weight:600;cursor:pointer;padding:2px 6px;border-radius:6px;transition:color .2s;white-space:nowrap}:root[data-quiz] .btn-back-top:hover{color:var(--accent)}
+  :root[data-quiz] .btn-back-top{background:none;border:none;color:var(--text-muted);font-size:.8rem;font-weight: 500;cursor:pointer;padding:2px 6px;border-radius:6px;transition:color .2s;white-space:nowrap}:root[data-quiz] .btn-back-top:hover{color:var(--accent)}
 
   /* RESULTS */
   .stats-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
   :root[data-quiz] .stats-row{display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap}
-  :root[data-quiz] .stat-item{text-align:center}:root[data-quiz] .stat-num{font-size:2.2rem;font-weight:800;letter-spacing:-1px;font-family:var(--font-mono)}
+  :root[data-quiz] .stat-item{text-align:center}:root[data-quiz] .stat-num{font-size:2.2rem;font-weight: 500;letter-spacing:-1px;font-family:var(--font-mono)}
   :root[data-quiz] .stat-lbl{font-size:.75rem;color:var(--text-muted);margin-top:2px}
   :root[data-quiz] .c-num{color:var(--correct)}:root[data-quiz] .w-num{color:var(--wrong)}:root[data-quiz] .p-num{color:var(--accent2)}
-  :root[data-quiz] .ugr-badge{display:inline-block;margin-top:10px;font-size:.75rem;font-weight:700;background:rgba(122,31,43,.12);border:1px solid rgba(122,31,43,.25);color:var(--accent);padding:4px 12px;border-radius:var(--radius)}
+  :root[data-quiz] .ugr-badge{display:inline-block;margin-top:10px;font-size:.75rem;font-weight: 500;background:rgba(122,31,43,.12);border:1px solid rgba(122,31,43,.25);color:var(--accent);padding:4px 12px;border-radius:var(--radius)}
 
   /* Desglose por categoría */
   .cat-list{display:flex;flex-direction:column;gap:14px}
   :root[data-quiz] .cat-row{display:flex;flex-direction:column;gap:6px}
   :root[data-quiz] .cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  :root[data-quiz] .cat-name{font-size:.86rem;font-weight:700;color:var(--text)}
-  :root[data-quiz] .cat-meta{font-size:.8rem;font-weight:700;font-family:var(--font-mono);white-space:nowrap}
-  :root[data-quiz] .cat-meta .frac{color:var(--text-muted);font-weight:600;margin-left:6px}
+  :root[data-quiz] .cat-name{font-size:.86rem;font-weight: 500;color:var(--text)}
+  :root[data-quiz] .cat-meta{font-size:.8rem;font-weight: 500;font-family:var(--font-mono);white-space:nowrap}
+  :root[data-quiz] .cat-meta .frac{color:var(--text-muted);font-weight: 500;margin-left:6px}
   :root[data-quiz] .cat-bar{height:8px;border-radius:var(--radius);background:var(--surface2);border:1px solid var(--border);overflow:hidden}
   :root[data-quiz] .cat-fill{height:100%;border-radius:var(--radius);transition:width .5s ease}
   :root[data-quiz] .cat-fill.hi{background:var(--correct)}
@@ -173,13 +173,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   :root[data-quiz] .cnt{font-size:.78rem;color:var(--text-muted)}
   :root[data-quiz] .bank-list{display:flex;flex-direction:column;gap:10px}
   :root[data-quiz] .bank-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;display:flex;gap:14px}
-  :root[data-quiz] .bank-badge{flex-shrink:0;width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800}
+  :root[data-quiz] .bank-badge{flex-shrink:0;width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight: 500}
   :root[data-quiz] .b-v{background:rgba(34,197,94,.12);color:var(--correct);border:1px solid rgba(34,197,94,.2)}
   :root[data-quiz] .b-f{background:rgba(239,68,68,.12);color:var(--wrong);border:1px solid rgba(239,68,68,.2)}
   :root[data-quiz] .b-t{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);font-size:.6rem}
-  :root[data-quiz] .bank-meta{font-size:.68rem;font-weight:700;font-family:var(--font-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+  :root[data-quiz] .bank-meta{font-size:.68rem;font-weight: 500;font-family:var(--font-mono);color:var(--accent);text-transform:none;letter-spacing: 0;margin-bottom:3px}
   :root[data-quiz] .bank-q{font-size:.88rem;color:var(--text);margin-bottom:3px}:root[data-quiz] .bank-ans{font-size:.8rem;color:var(--text-muted);font-style:italic}
-  :root[data-quiz] .github-fab{position:fixed;bottom:28px;right:28px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 20px 12px 16px;color:var(--text);font-size:.85rem;font-weight:600;box-shadow:0 10px 26px rgba(70,60,120,.15);transition:all .25s;z-index:100}
+  :root[data-quiz] .github-fab{position:fixed;bottom:28px;right:28px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 20px 12px 16px;color:var(--text);font-size:.85rem;font-weight: 500;box-shadow:0 10px 26px rgba(70,60,120,.15);transition:all .25s;z-index:100}
   :root[data-quiz] .github-fab:hover{border-color:var(--accent);background:var(--surface2);color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 24px rgba(122,31,43,.30);transform:translateY(-2px)}
   :root[data-quiz] .github-fab svg{flex-shrink:0;transition:transform .25s}:root[data-quiz] .github-fab:hover svg{transform:rotate(-8deg) scale(1.1)}
   :root[data-quiz] body{display:flex;flex-direction:column}
@@ -193,7 +193,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     border-radius: 6px;
     padding: 3px 8px;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--text-muted);
     cursor: pointer;
     transition: all 0.2s;
@@ -225,8 +225,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     flex-wrap: wrap;
   }
   .usb-item { display: flex; flex-direction: column; align-items: center; }
-  .usb-val { font-size: 1.15rem; font-weight: 800; font-family: var(--font-mono); color: var(--accent); }
-  .usb-lbl { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .usb-val { font-size: 1.15rem; font-weight: 500; font-family: var(--font-mono); color: var(--accent); }
+  .usb-lbl { font-size: 0.68rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
   .btn-reset-stats { background: transparent; border: none; cursor: pointer; opacity: 0.5; transition: opacity 0.2s; font-size: 0.9rem; }
   .btn-reset-stats:hover { opacity: 1; }
 
@@ -235,7 +235,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     margin-top: 10px;
     padding: 12px;
     font-size: 0.88rem;
-    font-weight: 700;
+    font-weight: 500;
     border-radius: var(--radius);
     background: var(--surface2);
     color: var(--text-muted);
@@ -259,7 +259,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     padding: 10px 20px;
     border-radius: var(--radius);
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 500;
     box-shadow: 0 8px 24px rgba(0,0,0,0.25);
     z-index: 999;
     opacity: 0;
@@ -286,11 +286,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   }
   :root[data-quiz] .q-case-badge {
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 500;
     font-family: var(--font-mono);
     color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
+    text-transform: none;
+    letter-spacing: 0;
   }
   :root[data-quiz] .q-case-toggle {
     background: var(--surface);
@@ -298,7 +298,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     border-radius: 6px;
     padding: 3px 10px;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--text-muted);
     cursor: pointer;
   }
@@ -358,7 +358,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   }
   :root[data-quiz] .case-sel-title {
     font-size: 0.86rem;
-    font-weight: 800;
+    font-weight: 500;
     line-height: 1.3;
     color: var(--text);
   }
@@ -366,7 +366,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     font-size: 0.7rem;
     font-family: var(--font-mono);
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 500;
   }
 
   :root[data-quiz] .case-toolbar {
@@ -423,10 +423,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   }
   :root[data-quiz] .case-hero-kicker {
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 500;
     font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--accent);
     background: var(--accent-soft);
     padding: 4px 10px;
@@ -435,7 +435,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   }
   :root[data-quiz] .case-hero-title {
     font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-    font-weight: 800;
+    font-weight: 500;
     color: var(--text);
     margin: 0 0 12px 0;
     line-height: 1.3;
@@ -477,21 +477,21 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   }
   :root[data-quiz] .case-q-num {
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 500;
     font-family: var(--font-mono);
     color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
+    text-transform: none;
+    letter-spacing: 0;
   }
   :root[data-quiz] .case-q-status {
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 500;
     font-family: var(--font-mono);
     color: var(--text-muted);
   }
   :root[data-quiz] .case-q-prompt {
     font-size: 1.03rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.6;
     color: var(--text);
     margin-bottom: 14px;
@@ -522,7 +522,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     }
     :root[data-quiz] .back {
       font-size: 1.3rem;
-      font-weight: 700;
+      font-weight: 500;
       line-height: 1;
       display: inline-flex;
       align-items: center;
@@ -569,7 +569,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     }
     :root[data-quiz] .btn-back-top {
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 500;
       padding: 6px 12px;
       background: var(--surface2);
       border: 1px solid var(--border);
@@ -817,7 +817,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
     <div id="results-view" style="display:none;flex-direction:column;gap:20px">
       <div class="stats-box">
-        <div style="font-size:1.1rem;font-weight:800;margin-bottom:16px">Resultado</div>
+        <div style="font-size:1.1rem;font-weight: 500;margin-bottom:16px">Resultado</div>
         <div class="stats-row">
           <div class="stat-item"><div class="stat-num p-num" id="r-pct"></div><div class="stat-lbl" id="r-pct-lbl">Nota</div></div>
           <div class="stat-item"><div class="stat-num c-num" id="r-ok"></div><div class="stat-lbl">Correctas</div></div>
@@ -829,13 +829,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         </div>
       </div>
       <div class="stats-box" id="cat-breakdown" style="display:none">
-        <div style="font-size:1rem;font-weight:800;margin-bottom:16px">Acierto por categoría</div>
+        <div style="font-size:1rem;font-weight: 500;margin-bottom:16px">Acierto por categoría</div>
         <div id="cat-list" class="cat-list"></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" class="btn btn-primary" id="btn-repeat" onclick="startQuiz()">Repetir todo</button>
         <button type="button" class="btn btn-danger" id="btn-repeat-wrong" onclick="repeatWrong()" style="display:none">↺ Solo fallos</button>
-        <button type="button" class="btn btn-ghost" id="btn-share-wa" onclick="shareResultWhatsApp()" style="background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.3);color:#25D366;font-weight:700">Compartir WhatsApp</button>
+        <button type="button" class="btn btn-ghost" id="btn-share-wa" onclick="shareResultWhatsApp()" style="background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.3);color:#25D366;font-weight: 500">Compartir WhatsApp</button>
         <button type="button" class="btn btn-ghost" id="btn-copy-result" onclick="copyResultText()">Copiar nota</button>
         <button type="button" class="btn btn-ghost" id="btn-back2" onclick="backToSelector()">← Volver</button>
       </div>
@@ -877,7 +877,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
       <div class="stats-box" id="case-results-banner" style="display:none;border-color:var(--accent)">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-          <div style="font-size:1.05rem;font-weight:800" id="case-results-title">Calificación del Supuesto</div>
+          <div style="font-size:1.05rem;font-weight: 500" id="case-results-title">Calificación del Supuesto</div>
           <span class="ugr-badge" id="case-results-badge" style="margin:0">Nota calculada sobre 10</span>
         </div>
         <div class="stats-row">

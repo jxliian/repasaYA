@@ -4,15 +4,14 @@ import '@fontsource-variable/jetbrains-mono';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import SiteHeader from '../components/nav/SiteHeader.astro';
-import About from '../components/sections/About.astro';
 import RepasaBot from '../components/fx/RepasaBot.astro';
 import CookieNotice from '../components/nav/CookieNotice.astro';
 import { fetchHitsOnce } from '../lib/hits';
 import { degreePath } from '../lib/routes';
 
 /**
- * Shell — layout del catálogo: cabecera, contenido, «Sobre mí» con el
- * contacto, pie corporativo y el asistente Zero. Un único tema, claro.
+ * Shell — layout del catálogo: cabecera, contenido, pie y el asistente
+ * Zero. «Sobre mí» y el contacto van solo en la portada.
  *
  * `QuizShell` es su equivalente para las páginas de material, que van sin
  * cabecera ni pie porque el motor ocupa la pantalla entera.
@@ -41,6 +40,8 @@ const year = new Date().getFullYear();
 const visits = await fetchHitsOnce();
 
 const favicon512 = `${siteUrl}favicon-512.png`;
+const ISSUE_URL =
+  'https://github.com/jxliian/repasaYA/issues/new?title=Solicitud%3A+%5BAsignatura%5D&body=%23%23+Datos%0A-+**Asignatura**%3A+%0A-+**Grado**%3A+%0A-+**Curso**%3A+%0A-+**Cuatrimestre**%3A+';
 ---
 
 <!doctype html>
@@ -60,7 +61,7 @@ const favicon512 = `${siteUrl}favicon-512.png`;
     <link rel="canonical" href={canonical} />
 
     <!-- Favicon e Iconos oficiales para Google Search y Navegadores -->
-    <meta name="theme-color" content="#7a1f2b" />
+    <meta name="theme-color" content="#e4e4e1" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="icon" type="image/png" sizes="512x512" href={`${base}favicon-512.png`} />
     <link rel="icon" type="image/png" sizes="192x192" href={`${base}favicon-192.png`} />
@@ -144,48 +145,35 @@ const favicon512 = `${siteUrl}favicon-512.png`;
       <slot />
     </main>
 
-    <About />
-
-    <footer class="site-footer">
-      <div class="container cols">
-        <div class="brandcol">
-          <a class="f-brand" href={base}>repasaYA<span class="pt">.</span></a>
-          <p>Tests, apuntes y exámenes resueltos para repasar ADE e Informática en la UGR. Gratis, sin registro y sin anuncios.</p>
-          {visits && (
-            <p class="visits"><strong>{visits}</strong> visitas</p>
-          )}
+    <footer class="foot container">
+      <div class="cols">
+        <div>
+          <b>repasaYA<span class="pt">.</span></b>
+          proyecto de estudiante, no oficial de la ugr
+          {visits && <><br />{visits} visitas</>}
         </div>
         <div>
-          <h2>Grados</h2>
-          <ul>
-            <li><a href={degreePath('ade')}>ADE</a></li>
-            <li><a href={degreePath('informatica')}>Ingeniería Informática</a></li>
-            <li><a href={`${base}mapa/`}>Mapa web</a></li>
-          </ul>
+          <b>grados</b>
+          <a href={degreePath('ade')}>ade</a><br />
+          <a href={degreePath('informatica')}>ingeniería informática</a><br />
+          <a href={`${base}mapa/`}>mapa de la web</a>
         </div>
         <div>
-          <h2>Proyecto</h2>
-          <ul>
-            <li><a href={`${base}#novedades`}>Novedades</a></li>
-            <li><a href={`${base}#opiniones`}>Opiniones</a></li>
-            <li><a href="https://github.com/jxliian/repasaYA" target="_blank" rel="noopener">Código en GitHub</a></li>
-          </ul>
+          <b>proyecto</b>
+          <a href="https://github.com/jxliian/repasaYA" target="_blank" rel="noopener">código en github</a><br />
+          <a href={ISSUE_URL} target="_blank" rel="noopener">pedir una asignatura</a><br />
+          <a href={`${base}#sobre-mi`}>sobre mí</a>, <a href={`${base}#contacto`}>escríbeme</a>
         </div>
         <div>
-          <h2>Contacto</h2>
-          <ul>
-            <li><a href={`${base}#sobre-mi`}>Sobre mí</a></li>
-            <li><a href={`${base}#contacto`}>Escríbeme</a></li>
-            <li><a href={`${base}privacidad/`}>Privacidad</a></li>
-          </ul>
+          <b>privacidad</b>
+          sin cookies: tu progreso se guarda solo en tu navegador.
+          <a href={`${base}privacidad/`}>lo que se guarda y lo que no</a>
         </div>
       </div>
-      <div class="legal">
-        <div class="container legal-row">
-          <span>Developed by <a href="https://juliancarrion.dev" target="_blank" rel="noopener">Julián Carrión</a>, <a href="https://juliancarrion.dev" target="_blank" rel="noopener">juliancarrion.dev</a></span>
-          <span>© {year} Universidad de Granada, Doble Grado ADE + Ingeniería Informática</span>
-        </div>
-      </div>
+      <p class="legal">
+        hecho por <a href="https://juliancarrion.dev" target="_blank" rel="noopener">julián carrión</a>, {year}.
+        doble grado ade + ingeniería informática, universidad de granada.
+      </p>
     </footer>
 
     <RepasaBot />
@@ -196,85 +184,41 @@ const favicon512 = `${siteUrl}favicon-512.png`;
         min-height: 50vh;
       }
 
-      .site-footer {
-        background: var(--foot);
-        color: var(--foot-text);
-        font-size: 0.9rem;
+      .foot {
+        margin-top: 30px;
+        padding-bottom: 40px;
+        font-size: 12px;
+        color: var(--ink-2);
       }
-      .site-footer .cols {
+      .foot .cols {
         display: grid;
-        grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
-        gap: 32px;
-        padding-block: 46px 34px;
+        grid-template-columns: 1.2fr 1fr 1fr 1.4fr;
+        gap: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--ink);
       }
-      @media (max-width: 820px) {
-        .site-footer .cols {
+      .foot b {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .foot a:hover {
+        color: var(--brand);
+      }
+      .foot .cols div > a:not(:hover) {
+        text-decoration: underline;
+        text-decoration-color: var(--line-strong);
+        text-underline-offset: 3px;
+      }
+      .foot .legal {
+        margin-top: 28px;
+        color: var(--ink-3);
+      }
+      @media (max-width: 640px) {
+        .foot .cols {
           grid-template-columns: 1fr 1fr;
         }
-        .site-footer .brandcol {
-          grid-column: 1 / -1;
-        }
-      }
-      .site-footer .f-brand {
-        font-family: var(--font-brand);
-        font-weight: 700;
-        font-size: 1.65rem;
-        color: #fff;
-      }
-      .site-footer .brandcol p {
-        margin-top: 10px;
-        max-width: 38ch;
-        color: var(--foot-dim);
-      }
-      .site-footer .visits {
-        display: inline-flex;
-        align-items: baseline;
-        gap: 8px;
-        margin-top: 18px !important;
-        padding: 7px 12px;
-        border: 1px solid var(--foot-line);
-        border-radius: var(--radius);
-      }
-      .site-footer .visits strong {
-        color: #fff;
-        font-size: 1.05rem;
-      }
-      .site-footer h2 {
-        margin-bottom: 12px;
-        color: #fff;
-        font-family: var(--font-body);
-        font-size: 0.88rem;
-        font-weight: 700;
-      }
-      .site-footer ul {
-        list-style: none;
-        display: grid;
-        gap: 8px;
-      }
-      .site-footer ul a {
-        color: var(--foot-text);
-      }
-      .site-footer ul a:hover {
-        color: #fff;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      .site-footer .legal {
-        border-top: 1px solid var(--foot-line);
-      }
-      .site-footer .legal-row {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 8px 24px;
-        padding-block: 16px;
-        font-size: 0.8rem;
-        color: var(--foot-dim);
-      }
-      .site-footer .legal a {
-        color: var(--foot-text);
-        text-decoration: underline;
-        text-underline-offset: 3px;
       }
     </style>
   </body>

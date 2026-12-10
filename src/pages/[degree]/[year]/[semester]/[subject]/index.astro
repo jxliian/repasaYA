@@ -2,18 +2,35 @@
 import { getCollection } from 'astro:content';
 import Shell from '../../../../../layouts/Shell.astro';
 import Breadcrumbs from '../../../../../components/nav/Breadcrumbs.astro';
-import PageHead from '../../../../../components/catalog/PageHead.astro';
-import SubjectCard from '../../../../../components/catalog/SubjectCard.astro';
+import Tile from '../../../../../components/catalog/Tile.astro';
+import RememberVisit from '../../../../../components/nav/RememberVisit.astro';
 import {
   contributeUrl,
   degreePath,
   hasHub,
   materialPath,
   semesterPath,
+  subjectSigla,
   subjectSlug,
   yearPath,
 } from '../../../../../lib/routes';
+import {
+  KIND,
+  fmtDate,
+  materialDate,
+  materialFigure,
+  materialMeta,
+  statsFor,
+  tileFor,
+  visibleMaterials,
+} from '../../../../../lib/catalog';
 
+/**
+ * Página de asignatura: la sigla enorme, un panel como el de un aparato
+ * (la pantalla enseña lo primero que conviene abrir y las teclas el resto,
+ * filtrables por tipo) y debajo todo el material como el índice de un
+ * manual, en el orden de `order`.
+ */
 export async function getStaticPaths() {
   const degrees = await getCollection('degrees');
   const subjects = await getCollection('subjects');
@@ -36,7 +53,12 @@ export async function getStaticPaths() {
         subject,
         materials: materials
           .filter((m) => m.data.subject.id === subject.id)
-          .sort((a, b) => a.data.order - b.data.order),
+          // A igual `order`, lo más reciente primero: así un plan nuevo
+          // adelanta al del parcial anterior sin renumerar nada.
+          .sort(
+            (a, b) =>
+              a.data.order - b.data.order || (materialDate(b) ?? '').localeCompare(materialDate(a) ?? '')
+          ),
         siblings: subjects.filter(
           (s) =>
             s.data.degree.id === degree.id &&
@@ -51,122 +73,166 @@ export async function getStaticPaths() {
 
 const { degree, subject, siblings, materials: entries } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const { title, icon, year, semester, credits, description } = subject.data;
-
-/* Cómo se presenta cada tipo de material en el hub */
-const PRESENTATION: Record<string, { kind: string; blurb: string; cta: string; unit: string }> = {
-  test: { kind: 'Test', blurb: 'Corrección al momento y desglose por tema', cta: 'Empezar test', unit: 'preguntas' },
-  vf: { kind: 'Verdadero/Falso', blurb: 'Cada respuesta viene con su justificación', cta: 'Empezar', unit: 'afirmaciones' },
-  reveal: { kind: 'Preguntas abiertas', blurb: 'Pregunta, piensa, destapa la respuesta', cta: 'Empezar', unit: 'preguntas' },
-  flashcards: { kind: 'Flashcards', blurb: 'Tarjetas para repasar en cinco minutos', cta: 'Repasar', unit: 'tarjetas' },
-  glosario: { kind: 'Glosario', blurb: 'Los términos que caen sí o sí', cta: 'Repasar', unit: 'términos' },
-  apuntes: { kind: 'Apuntes', blurb: 'Resúmenes en PDF, listos para imprimir', cta: 'Abrir PDF', unit: '' },
-  examen: { kind: 'Exámenes', blurb: 'Examen de otros años, resuelto', cta: 'Abrir', unit: 'preguntas' },
-  guia: { kind: 'Guía', blurb: 'Por dónde empezar y qué pesa más', cta: 'Abrir guía', unit: '' },
-};
-
+const { title, year, semester, credits, description } = subject.data;
 const slug = subjectSlug(subject);
+const sigla = subjectSigla(subject);
+const all = await visibleMaterials();
+const stats = statsFor(subject.id, all);
+
+/** Grupo de tipos para la tira del panel: los PDF van juntos. */
+const family = (t: string) => (t === 'apuntes' || t === 'examen' ? 'pdf' : t);
 
 const materials = entries
   // Lo oculto genera página pero no se lista: solo se llega con el enlace
   .filter((m) => !m.data.hidden)
   .map((m) => {
     const key = m.id.split('/').pop()!;
+    const fig = materialFigure(m);
     return {
-      key,
+      title: m.data.title,
+      label: m.data.title.toLowerCase(),
+      description: m.data.description,
       type: m.data.type,
-      label: m.data.title,
-      kind: PRESENTATION[m.data.type]?.kind ?? m.data.type,
-      blurb: m.data.description ?? PRESENTATION[m.data.type]?.blurb ?? '',
-      count: 'items' in m.data ? m.data.items.length : 0,
-      unit: PRESENTATION[m.data.type]?.unit ?? '',
-      cta: 'pdf' in m.data ? 'Abrir PDF' : (PRESENTATION[m.data.type]?.cta ?? 'Abrir'),
+      family: family(m.data.type),
+      fig,
+      meta: materialMeta(m),
+      date: materialDate(m),
       // Las guías viven en su propia página; el resto tiene ruta generada
-      href:
-        'href' in m.data
-          ? m.data.href
-          : materialPath(degree.id, year, semester, slug, key),
+      href: 'href' in m.data ? m.data.href : materialPath(degree.id, year, semester, slug, key),
+      external: 'href' in m.data && /^https?:/.test(m.data.href),
     };
   });
+
+const featured = materials[0];
+const FAMILY_ORDER = ['guia', 'test', 'vf', 'reveal', 'flashcards', 'glosario', 'pdf'];
+const families = FAMILY_ORDER.filter((f) => materials.some((m) => m.family === f));
+const familyLabel = (f: string) => (f === 'pdf' ? 'pdf' : KIND[f] ?? f);
+
+/* Color de cada tecla: la primera granate, la segunda oro, las guías
+   oscuras y el resto grises. */
+const keyTone = (i: number, type: string) => (i === 0 ? 'g' : type === 'guia' ? 'k' : i === 1 ? 'o' : '');
+
+const semLabel = semester === 1 ? '1er cuatrimestre' : '2º cuatrimestre';
+const degLabel = degree.data.short.toLowerCase();
 
 const crumbs = [
   { label: 'Inicio', href: base },
   { label: degree.data.short, href: degreePath(degree.id) },
   { label: `${year}º`, href: yearPath(degree.id, year) },
-  { label: `Cuatri ${semester}`, href: semesterPath(degree.id, year, semester) },
+  { label: semLabel, href: semesterPath(degree.id, year, semester) },
   { label: title, href: null },
 ];
+
+const now = new Date();
+const siblingTiles = [...siblings]
+  .sort((a, b) => Number(b.data.status === 'available') - Number(a.data.status === 'available') || a.data.title.localeCompare(b.data.title, 'es'))
+  .map((s) => tileFor(s, all, degree.data.name, now));
 ---
 
 <Shell title={title} description={description ?? `Material de ${title} en repasaYA.`}>
+  <RememberVisit title={title} sub={`${degLabel}, ${year}º, ${materials.length} materiales`} />
   <div class="container">
     <Breadcrumbs crumbs={crumbs} />
 
-    <PageHead
-      kicker={`${degree.data.short}, ${year}º curso, ${semester === 1 ? '1er' : '2º'} cuatrimestre`}
-      title={title}
-      lede={description}
-      stats={[
-        { value: materials.length, label: materials.length === 1 ? 'recurso' : 'recursos' },
-        { value: credits, label: 'ECTS' },
-      ]}
-    />
-
-    <div class="layout">
-      <section aria-labelledby="mat-title">
-        <div class="sec-head">
-          <h2 id="mat-title" class="sec-title">Materiales<span class="pt">.</span></h2>
-        </div>
-        <div class="materials">
-          {
-            materials.map((m, i) => (
-              <div class="mat">
-                <div class="mat-body">
-                  <span class="kind">{m.kind}</span>
-                  <a class="mat-title" href={m.href}>{m.label}</a>
-                  {m.blurb && <p class="mat-blurb" title={m.blurb}>{m.blurb}</p>}
-                </div>
-                {m.count > 0 && (
-                  <span class="figs">
-                    {m.count} {m.unit}
-                  </span>
-                )}
-                <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} href={m.href} tabindex="-1" aria-hidden="true">
-                  {m.cta}
-                </a>
-              </div>
-            ))
-          }
-        </div>
-      </section>
-
-      <aside class="side">
-        <div class="panel">
-          <h2 class="p-title">Sobre la asignatura</h2>
-          <dl>
-            <div><dt>Grado</dt><dd><a href={degreePath(degree.id)}>{degree.data.name}</a></dd></div>
-            <div><dt>Curso</dt><dd><a href={yearPath(degree.id, year)}>{year}º</a>, <a href={semesterPath(degree.id, year, semester)}>{semester === 1 ? '1er' : '2º'} cuatrimestre</a></dd></div>
-            <div><dt>Créditos</dt><dd>{credits} ECTS</dd></div>
-          </dl>
-        </div>
-        <div class="panel">
-          <h2 class="p-title">¿Falta algo?</h2>
-          <p>Si tienes exámenes, apuntes o preguntas de {title}, mándalos. Se suben con tu nombre si quieres, y sin él si no.</p>
-          <a class="btn btn-ghost" href={contributeUrl(subject, degree.data.name)} target="_blank" rel="noopener">Aportar material</a>
-        </div>
-      </aside>
-    </div>
+    <section class="head">
+      <h1 class="big"><span class="sr-only">{title}: </span><span aria-hidden="true">{sigla}</span></h1>
+      <p aria-hidden="true">{title.toLowerCase()}</p>
+      <p>{year}º de {degree.data.name.toLowerCase()}<br />{semLabel}, {credits} ects</p>
+      {stats.updated && <p class="ver">actualizado<br />{fmtDate(stats.updated)}</p>}
+      {description && <p class="lede">{description}</p>}
+    </section>
 
     {
-      siblings.length > 0 && (
-        <section class="siblings">
-          <div class="sec-head">
-            <h2 class="sec-title">Lo demás de este cuatrimestre<span class="pt">.</span></h2>
-            <a class="more" href={semesterPath(degree.id, year, semester)}>Ver el cuatrimestre entero</a>
+      featured && (
+        <section class="device" aria-label="material de la asignatura">
+          <i class="screw" style="right:26px;top:7px" />
+          <i class="screw" style="right:8px;top:7px" />
+          {families.length > 1 && (
+            <div class="strip" role="group" aria-label="filtrar por tipo">
+              <button type="button" aria-pressed="true" data-kind="all">todo</button>
+              {families.map((f) => (
+                <button type="button" aria-pressed="false" data-kind={f}>
+                  {familyLabel(f)}
+                </button>
+              ))}
+            </div>
+          )}
+          <div class="face">
+            <a class="screen" href={featured.href} {...(featured.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span class="hint">empieza por aquí</span>
+              <span class="t">{featured.label}</span>
+              <span class="sub">{featured.description ? featured.description.toLowerCase() : featured.meta}</span>
+              <span class="cd">
+                {featured.fig.n && featured.fig.n !== 'pdf' ? (
+                  <>
+                    <b>{featured.fig.n}</b>
+                    {featured.fig.label}
+                  </>
+                ) : (
+                  <>
+                    <b>{familyLabel(featured.family)}</b>
+                    abrir
+                  </>
+                )}
+              </span>
+            </a>
+            <div class="keys" data-keys>
+              {materials.map((m, i) => (
+                <a
+                  class:list={['key', keyTone(i, m.type)]}
+                  href={m.href}
+                  data-kind={m.family}
+                  title={m.title}
+                  hidden={i >= 9}
+                  {...(m.external ? { target: '_blank', rel: 'noopener' } : {})}
+                >
+                  <b class:list={{ word: !m.fig.n || m.fig.n === 'pdf' }}>
+                    {m.fig.n && m.fig.n !== 'pdf' ? m.fig.n : familyLabel(m.family)}
+                  </b>
+                  <span>{m.label}</span>
+                </a>
+              ))}
+            </div>
           </div>
-          <div class="sib-list">
-            {siblings.map((s) => (
-              <SubjectCard subject={s} degreeName={degree.data.name} degreeShort={degree.data.short} />
+        </section>
+      )
+    }
+
+    <section class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">
+        todo el material
+        <small>
+          {materials.length} {materials.length === 1 ? 'cosa' : 'cosas'}, en el orden en que conviene abrirlas.
+        </small>
+        <a class="btn btn-ghost" href={contributeUrl(subject, degree.data.name)} target="_blank" rel="noopener">
+          aportar material
+        </a>
+      </h2>
+      <ol>
+        {materials.map((m, i) => (
+          <li>
+            <span class="n">{i + 1}</span>
+            <a href={m.href} {...(m.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              {m.label}
+            </a>
+            <span class="m">{m.meta}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {
+      siblingTiles.length > 0 && (
+        <section class="year" aria-labelledby="sib-title">
+          <h2 id="sib-title">
+            {year}º, c{semester}
+            <small>
+              lo demás de este cuatrimestre en {degLabel}. <a href={semesterPath(degree.id, year, semester)}>verlo entero</a>
+            </small>
+          </h2>
+          <div class="tiles">
+            {siblingTiles.map((t) => (
+              <Tile tile={t} />
             ))}
           </div>
         </section>
@@ -175,154 +241,345 @@ const crumbs = [
   </div>
 </Shell>
 
-<script define:vars={{ recentTitle: title }}>
-  /* Para «Seguir donde lo dejaste» en la portada */
-  try {
-    const key = 'ry-recent';
-    const u = location.pathname;
-    const list = JSON.parse(localStorage.getItem(key) || '[]').filter((r) => r && r.u !== u);
-    list.unshift({ t: recentTitle, u });
-    localStorage.setItem(key, JSON.stringify(list.slice(0, 4)));
-  } catch (e) {
-    /* sin almacenamiento: no pasa nada */
+<script>
+  function initDevice() {
+    const strip = document.querySelector<HTMLElement>('.device .strip');
+    const keys = document.querySelector<HTMLElement>('[data-keys]');
+    if (!strip || !keys || strip.dataset.ready === '1') return;
+    strip.dataset.ready = '1';
+    const buttons = [...strip.querySelectorAll<HTMLButtonElement>('[data-kind]')];
+    const all = [...keys.querySelectorAll<HTMLElement>('.key')];
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const k = b.dataset.kind!;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        let shown = 0;
+        for (const key of all) {
+          const ok = (k === 'all' || key.dataset.kind === k) && shown < 9;
+          key.hidden = !ok;
+          if (ok) shown++;
+        }
+      })
+    );
   }
+  initDevice();
+  document.addEventListener('astro:page-load', initDevice);
 </script>
 
 <style>
-  .layout {
+  /* ── Cabecera con la sigla enorme ──────────────────────────── */
+  .head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 28px;
+    grid-template-columns: 1.2fr 1fr 1fr 0.6fr;
+    gap: 24px;
     align-items: start;
+    margin-top: 36px;
   }
-  @media (max-width: 900px) {
-    .layout {
-      grid-template-columns: 1fr;
-    }
+  .big {
+    font-weight: 300;
+    font-size: 112px;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
   }
-  .sec-head {
+  .head p {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .head .ver {
+    justify-self: end;
+    text-align: right;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .head .lede {
+    grid-column: 2 / -1;
+    max-width: 72ch;
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  /* ── El aparato ────────────────────────────────────────────── */
+  .device {
+    position: relative;
+    width: min(880px, 100%);
+    margin: 64px auto 0;
+    background: var(--canvas-deep);
+    border: 1px solid var(--chassis-line);
+  }
+  .strip {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6px 12px;
-    margin-bottom: 12px;
+    border-bottom: 1px solid var(--chassis-line);
+    font-size: 11px;
   }
-  .materials {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+  .strip button {
+    padding: 6px 12px;
+    border: 0;
+    border-right: 1px solid var(--chassis-line);
+    background: none;
+    font: inherit;
+    color: var(--ink);
   }
-  .mat {
+  .strip button:hover {
+    background: var(--key);
+  }
+  .strip button[aria-pressed='true'] {
+    background: var(--brand);
+    color: #fff;
+  }
+  .face {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .screen {
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: 14px 20px;
-    padding: 18px 20px;
-    border-top: 1px solid var(--line);
+    flex-direction: column;
+    min-height: 210px;
+    margin: 18px;
+    padding: 18px 20px 86px;
+    background: #f4f4f0;
+    border: 1px solid var(--chassis-line);
   }
-  .mat:first-child {
-    border-top: 0;
-  }
-  .mat-body {
-    flex: 1;
-    min-width: 0;
-  }
-  .kind {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 700;
+  .screen:hover .t {
     color: var(--brand);
   }
-  .mat-title {
-    display: block;
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 1.12rem;
-    line-height: 1.3;
+  .hint {
+    font-size: 12px;
+    color: var(--ink-2);
   }
-  .mat-title:hover {
-    color: var(--brand);
+  .t {
+    margin-top: 6px;
+    font-weight: 300;
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
   }
-  .mat-blurb {
-    margin-top: 4px;
-    font-size: 0.88rem;
+  .sub {
+    margin-top: 10px;
+    font-size: 13px;
     color: var(--ink-2);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .figs {
-    flex: none;
-    font-size: 0.9rem;
-    color: var(--ink-2);
-    white-space: nowrap;
+  .cd {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    font-size: 12px;
+  }
+  .cd b {
+    display: block;
+    font-weight: 300;
+    margin-bottom: 4px;
+    font-size: 44px;
+    line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
-  @media (max-width: 620px) {
-    .mat {
-      flex-wrap: wrap;
-    }
-    .mat-body {
-      flex-basis: 100%;
-    }
+  .screw {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #8d8d88;
+    border-radius: 50%;
   }
-
-  .side {
+  .keys {
     display: grid;
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 8px;
+    padding: 18px;
+    background: var(--keybed);
   }
-  .panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-  }
-  .p-title {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 1.08rem;
-    margin-bottom: 10px;
-  }
-  .panel p {
-    font-size: 0.9rem;
-    color: var(--ink-2);
-    margin-bottom: 14px;
-  }
-  dl {
-    display: grid;
-    gap: 10px;
-    font-size: 0.92rem;
-  }
-  dt {
-    font-size: 0.8rem;
-    color: var(--ink-3);
-  }
-  dd a {
-    color: var(--brand);
-    font-weight: 600;
-  }
-  dd a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .siblings {
-    margin-top: 44px;
-  }
-  .more {
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--brand);
-  }
-  .more:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .sib-list {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+  .key {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 100px;
+    padding: 8px 9px 10px;
     overflow: hidden;
+    background: var(--key);
+    color: #111;
+    font-size: 11px;
+    line-height: 1.1;
+    box-shadow: inset 0 -3px 0 var(--key-edge);
+    transition: transform 0.08s;
+  }
+  .key:hover {
+    background: #fff;
+  }
+  .key:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 -1px 0 var(--key-edge);
+  }
+  .key b {
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .key b.word {
+    font-size: 18px;
+  }
+  .key span {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .key.g {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: inset 0 -3px 0 var(--brand-edge);
+  }
+  .key.o {
+    background: var(--dot);
+    box-shadow: inset 0 -3px 0 var(--dot-edge);
+  }
+  .key.k {
+    background: #3a3a3a;
+    color: #ddd;
+    box-shadow: inset 0 -3px 0 #111;
+  }
+
+  /* ── Índice tipo manual ────────────────────────────────────── */
+  .toc {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr;
+    gap: 24px;
+    margin-top: 80px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+  }
+  .toc h2 {
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .toc h2 small {
+    display: block;
+    max-width: 28ch;
+    margin: 8px 0 18px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  .toc ol {
+    list-style: none;
+    columns: 2;
+    column-gap: 40px;
+  }
+  .toc li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 2px 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-strong);
+    break-inside: avoid;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .toc .n {
+    grid-row: span 2;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .toc li a:hover {
+    color: var(--brand);
+  }
+  .toc .m {
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  /* ── Lo demás del cuatrimestre ─────────────────────────────── */
+  .year {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    margin-top: 60px;
+    padding: 18px 0 30px;
+    border-top: 1px solid var(--ink);
+  }
+  .year > h2 {
+    font-weight: 300;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .year > h2 small {
+    display: block;
+    max-width: 16ch;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  .year small a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  @media (max-width: 1100px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .head {
+      grid-template-columns: 1fr 1fr;
+    }
+    .big {
+      grid-column: 1 / -1;
+      font-size: 80px;
+    }
+    .head .ver {
+      justify-self: start;
+      text-align: left;
+    }
+    .head .lede {
+      grid-column: 1 / -1;
+    }
+    .face {
+      grid-template-columns: 1fr;
+    }
+    .toc {
+      grid-template-columns: 1fr;
+    }
+    .toc ol {
+      columns: 1;
+    }
+  }
+  @media (max-width: 640px) {
+    .device {
+      margin-top: 40px;
+    }
+    .keys {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .year {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .year > h2 small {
+      max-width: none;
+    }
+    .tiles {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

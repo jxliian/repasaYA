@@ -1,8 +1,4 @@
-@import '@fontsource/source-sans-3/400.css';
-@import '@fontsource/source-sans-3/600.css';
-@import '@fontsource/source-sans-3/700.css';
-@import '@fontsource/source-serif-4/600.css';
-@import '@fontsource/source-serif-4/700.css';
+@import '@fontsource-variable/jost';
 @import '@fontsource/ibm-plex-sans-condensed/700.css';
 
 /* ═══════════════════════════════════════════════════════════════
@@ -10,11 +6,12 @@
    Fuente única de verdad del sistema visual. Nada de valores
    sueltos en los componentes: si un color no está aquí, no existe.
 
-   Identidad corporativa (rediseño 2026): un solo tema, claro,
-   en granate y oro. Titulares en Source Serif 4 (la misma familia
-   que los PDF de apuntes), texto en Source Sans 3 y la marca en
-   IBM Plex Sans Condensed. El punto dorado de «repasaYA.» es la
-   firma que se repite en los titulares.
+   Estilo de aparato (rediseño de diciembre de 2026, inspirado en las
+   guías de producto de Teenage Engineering): fondo gris claro,
+   superficies apenas más claras pegadas con 2 px de separación,
+   esquinas rectas, Jost fina en minúsculas y el granate y el oro de
+   la marca solo como acentos. La marca «repasaYA.» sigue en IBM Plex
+   Sans Condensed con el punto dorado.
 
    El tema es único a propósito: aunque un navegador antiguo traiga
    `data-theme="dark"` guardado, los valores son los mismos.
@@ -24,30 +21,37 @@
 :root[data-theme='dark'],
 :root[data-theme='light'] {
   /* ── Paleta base ───────────────────────────────────────────── */
-  --paper: #ffffff;
-  --canvas: #f5f4f3;
-  --canvas-deep: #edeae8;
-  --ink: #1d1a1c;
-  --ink-2: #57504f;
-  --ink-3: #8a8280;
-  --line: #e4dfdc;
-  --line-strong: #cfc7c3;
+  --paper: #efefec; /* ficha: un punto más clara que el fondo */
+  --white: #ffffff; /* ficha bajo el cursor, campos activos, QR */
+  --canvas: #e4e4e1; /* fondo de la página */
+  --canvas-deep: #d9d9d5; /* chasis del aparato */
+  --ink: #000000;
+  --ink-2: #4a4a48;
+  --ink-3: #6f6f6b;
+  --line: #c9c9c4;
+  --line-strong: #b9b9b5;
+  --chassis-line: #a9a9a4;
+  --keybed: #2a2a2a; /* fondo de las teclas */
+  --key: #e9e9e5;
+  --key-edge: #b8b8b2;
 
   --brand: #7a1f2b; /* granate */
   --brand-hover: #8f2735;
   --brand-deep: #5e1520;
-  --brand-soft: #f6eced;
+  --brand-soft: #eadcdd;
+  --brand-edge: #4f121b; /* canto de las teclas granates */
   --band: #6e1b27; /* banda de cabecera de portada */
   --on-band: #ffffff;
   --on-band-2: #e2c3c6;
   --dot: #d9a13a; /* oro: el punto de la marca */
+  --dot-edge: #a8771f;
   --foot: #3f1018;
   --foot-line: #5f2630;
   --foot-text: #e6cfd2;
   --foot-dim: #c09ca1;
 
   --deg-ade: #7a1f2b;
-  --deg-inf: #2e6a87;
+  --deg-inf: #2f5d8a;
 
   /* ── Alias del sistema anterior ──────────────────────────────
      El motor de tests, las guías y las páginas legales usan estos
@@ -76,7 +80,7 @@
   --accent-bright: var(--brand-hover);
   --accent-deep: var(--brand-deep);
   --accent-soft: var(--brand-soft);
-  --accent-line: #e6c9cc;
+  --accent-line: #d7b9bd;
   --on-accent: #ffffff;
 
   --neon-cyan: var(--deg-inf);
@@ -95,13 +99,13 @@
   --text-dim: var(--ink-3);
 
   /* Sin neones: los antiguos "glows" pasan a ser sombras discretas */
-  --glow-sm: 0 1px 2px rgba(29, 26, 28, 0.06);
-  --glow-md: 0 2px 8px rgba(29, 26, 28, 0.08);
+  --glow-sm: none;
+  --glow-md: none;
   --glow-ring: 0 0 0 2px var(--accent-line);
 
-  --shadow-sm: 0 1px 2px rgba(29, 26, 28, 0.05);
-  --shadow-md: 0 1px 3px rgba(29, 26, 28, 0.06);
-  --shadow-lg: 0 10px 30px rgba(29, 26, 28, 0.12);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.14);
 
   --particle: 122, 31, 43;
   --star: 122, 31, 43;
@@ -111,15 +115,18 @@
 
 /* ── Invariantes ─────────────────────────────────────────────── */
 :root {
-  --radius-xs: 3px;
-  --radius-sm: 4px;
-  --radius: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
-  --radius-pill: 4px;
+  /* Esquinas rectas: en un aparato nada es una píldora */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-pill: 0;
 
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Jost Variable', 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Ya no hay serif: los titulares son Jost fina. El nombre se conserva
+     porque lo usan el motor de tests y las guías. */
+  --font-serif: var(--font-sans);
   --font-brand: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
 
   /* Nombres antiguos, ahora apuntando a la tipografía nueva */
@@ -136,8 +143,9 @@
   --dur-slow: 0.4s;
 
   --w-prose: 62ch;
-  --w-content: 1120px;
-  --w-wide: 1280px;
+  --w-content: 1320px;
+  --w-wide: 1320px;
+  --gutter: 40px;
 
   --header-h: 60px;
 }

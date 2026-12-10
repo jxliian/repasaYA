@@ -41,7 +41,7 @@ if (frontmatter?.subject && frontmatter.subject.includes('/')) {
         { label: 'Inicio', href: base },
         { label: deg?.data.short ?? d, href: `${base}${d}/` },
         { label: `${s.data.year}º`, href: `${base}${d}/${s.data.year}/` },
-        { label: `Cuatri ${s.data.semester}`, href: `${base}${d}/${s.data.year}/c${s.data.semester}/` },
+        { label: s.data.semester === 1 ? '1er cuatrimestre' : '2º cuatrimestre', href: `${base}${d}/${s.data.year}/c${s.data.semester}/` },
         { label: s.data.title, href },
         { label: 'Guía', href: null },
       ],
@@ -90,9 +90,9 @@ const crumbs = subjectInfo
       <div class="guide-cta-footer">
         <div class="cta-card">
           <div class="cta-body">
-            <h3>Todo el material de {subjectInfo.title}</h3>
-            <p>Apuntes, tests, verdadero o falso, flashcards y problemas resueltos de la asignatura.</p>
-            <a class="btn btn-primary" href={subjectInfo.href}>Ir a la asignatura</a>
+            <h3>todo el material de {subjectInfo.title.toLowerCase()}</h3>
+            <p>apuntes, tests, verdadero o falso, flashcards y problemas resueltos de la asignatura.</p>
+            <a class="btn btn-primary" href={subjectInfo.href}>ir a la asignatura</a>
           </div>
         </div>
       </div>
@@ -153,14 +153,9 @@ const crumbs = subjectInfo
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-line);
-    border-radius: var(--radius);
-    padding: 6px 14px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.3px;
+    padding: 0;
+    font-size: 13px;
+    color: var(--ink-2);
   }
 
   .guide-article {
@@ -171,34 +166,31 @@ const crumbs = subjectInfo
 
   .guide-article h1 {
     font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    font-weight: 800;
-    line-height: 1.15;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1;
     letter-spacing: -0.03em;
-    margin-bottom: 24px;
-    color: var(--text);
-    border-bottom: 2px solid var(--border);
-    padding-bottom: 16px;
+    margin-bottom: 28px;
+    color: var(--ink);
+    text-wrap: balance;
   }
 
   .guide-article h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
-    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.05;
     letter-spacing: -0.02em;
-    margin-top: 48px;
+    margin-top: 56px;
     margin-bottom: 18px;
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
+    color: var(--ink);
+    border-top: 1px solid var(--ink);
+    padding-top: 14px;
   }
 
   .guide-article h3 {
     font-size: 1.2rem;
-    font-weight: 700;
+    font-weight: 500;
     margin-top: 32px;
     margin-bottom: 12px;
     color: var(--text);
@@ -212,7 +204,7 @@ const crumbs = subjectInfo
   .guide-article p strong,
   .guide-article li strong {
     color: var(--text);
-    font-weight: 700;
+    font-weight: 500;
   }
 
   .guide-article ul,
@@ -229,13 +221,11 @@ const crumbs = subjectInfo
   }
 
   .guide-article blockquote {
-    background: var(--surface);
-    border-left: 4px solid var(--accent);
-    border-radius: 0 12px 12px 0;
+    background: var(--paper);
+    border-left: 3px solid var(--brand);
     padding: 16px 20px;
     margin: 24px 0;
     color: var(--text);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   }
 
   .guide-article blockquote p:last-child {
@@ -247,25 +237,21 @@ const crumbs = subjectInfo
     border-collapse: collapse;
     margin: 28px 0;
     font-size: 0.9rem;
-    background: var(--surface);
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
   }
 
   .guide-article th {
-    background: var(--surface2);
     color: var(--text);
-    font-weight: 700;
+    font-weight: 500;
     text-align: left;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line-strong);
   }
 
   .guide-article td {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
     color: var(--text-muted);
   }
 
@@ -274,18 +260,16 @@ const crumbs = subjectInfo
   }
 
   .guide-article tr:hover td {
-    background: var(--surface2);
+    background: var(--white);
     color: var(--text);
   }
 
   .guide-article code {
     font-family: var(--font-mono);
     font-size: 0.88em;
-    background: var(--surface2);
-    color: var(--accent);
-    padding: 2px 7px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--brand);
+    padding: 1px 6px;
   }
 
   .guide-article pre {
@@ -311,14 +295,11 @@ const crumbs = subjectInfo
   }
 
   .guide-article .katex-display {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    background: var(--paper);
     padding: 16px 20px;
     margin: 20px 0;
     overflow-x: auto;
     overflow-y: hidden;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
   }
 
   .guide-article .katex-display > .katex {
@@ -335,26 +316,18 @@ const crumbs = subjectInfo
   .guide-cta-footer {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 18px;
+    gap: 2px;
     margin-top: 56px;
-    padding-top: 36px;
-    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
   }
 
   .cta-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    background: var(--paper);
     padding: 22px;
     display: flex;
     gap: 16px;
     align-items: flex-start;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-
-  .cta-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
   }
 
   .cta-icon {
@@ -363,8 +336,9 @@ const crumbs = subjectInfo
   }
 
   .cta-body h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.1;
     margin-bottom: 6px;
   }
 

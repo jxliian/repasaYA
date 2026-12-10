@@ -47,6 +47,12 @@ const subjects = defineCollection({
     semester: z.union([z.literal(1), z.literal(2)]),
     credits: z.number().int().positive().default(6),
     icon: z.string().default('📘'),
+    /**
+     * Sigla que se pinta en grande en la ficha (SCD, DFIN…). Si falta se
+     * saca del slug o de las iniciales. Solo es para mostrar: la clave del
+     * progreso guardado en el navegador sigue siendo `subjectCode()`.
+     */
+    code: z.string().max(5).optional(),
 
     /**
      * available → tiene material publicado y es navegable

@@ -2,399 +2,163 @@
 /**
  * Portada de repasaYA.
  *
- * Orden: pantalla de carga → banda granate con el buscador (asignatura,
- * grado y curso) → «Seguir donde lo dejaste» → plan de estudios con las
- * asignaturas que tienen material (curso × cuatrimestre, los dos grados
- * juntos) → novedades → opiniones. «Sobre mí», contacto y pie los pone
- * el layout.
+ * Orden: cabecera (la pone el layout) → línea de cifras → filtro de grado
+ * → una fila por curso, de 5º a 1º, con la ficha de cada asignatura que
+ * tiene material → opiniones → sobre mí → escríbeme.
  *
- * El filtrado es en cliente sobre lo ya pintado: no hay que pedir nada
- * al escribir.
+ * Todas las cifras salen del catálogo en build (`lib/catalog.ts`): no hay
+ * nada que mantener a mano. El filtro de grado es en cliente sobre lo ya
+ * pintado.
  */
 import { getCollection } from 'astro:content';
 import Shell from '../layouts/Shell.astro';
 import BootSequence from '../components/boot/BootSequence.astro';
-import Changelog from '../components/sections/Changelog.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
+import About from '../components/sections/About.astro';
 import VisitCounter from '../components/nav/VisitCounter.astro';
-import PixelMe from '../components/hero/PixelMe.astro';
-import { degreePath, subjectSlug, subjectUrl } from '../lib/routes';
+import Tile from '../components/catalog/Tile.astro';
+import { fetchHitsOnce } from '../lib/hits';
+import { subjectSigla } from '../lib/routes';
+import {
+  CARD_KINDS,
+  QUESTION_KINDS,
+  es,
+  fmtDate,
+  itemsOf,
+  materialDate,
+  tileFor,
+  visibleMaterials,
+} from '../lib/catalog';
 
 const allSubjects = await getCollection('subjects');
 const allDegrees = await getCollection('degrees');
-const allMaterials = (await getCollection('materials')).filter((m) => !m.data.hidden);
+const materials = await visibleMaterials();
+const degreeName = new Map(allDegrees.map((d) => [d.id, d.data.name]));
+const subjectById = new Map(allSubjects.map((s) => [s.id, s]));
 
-/* Separador de miles a mano: `toLocaleString` depende del ICU del Node
-   que ejecute el build y en CI puede devolver "1935" en vez de "1.935". */
-const es = (n: number) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+const ready = allSubjects.filter((s) => s.data.status === 'available');
+const count = (deg?: string) => ready.filter((s) => !deg || s.data.degree.id === deg).length;
 
-const QUESTION_TYPES = ['test', 'vf', 'reveal', 'examen'];
-const CARD_TYPES = ['flashcards', 'glosario'];
-const itemsOf = (m: (typeof allMaterials)[number]) => ('items' in m.data ? m.data.items.length : 0);
+const totalQuestions = materials
+  .filter((m) => QUESTION_KINDS.includes(m.data.type))
+  .reduce((n, m) => n + itemsOf(m), 0);
+const totalCards = materials.filter((m) => CARD_KINDS.includes(m.data.type)).reduce((n, m) => n + itemsOf(m), 0);
+const visits = await fetchHitsOnce();
 
-const totalQuestions = allMaterials.filter((m) => QUESTION_TYPES.includes(m.data.type)).reduce((n, m) => n + itemsOf(m), 0);
-const totalCards = allMaterials.filter((m) => CARD_TYPES.includes(m.data.type)).reduce((n, m) => n + itemsOf(m), 0);
-/* Redondeo hacia abajo a la centena: «más de 3.100» sigue siendo cierto
-   mientras se añade material y no hay que tocar la portada. */
-const roundDown = (n: number) => (n >= 1000 ? Math.floor(n / 100) * 100 : n);
+/* Lo último que se subió, de toda la web */
+const latest = materials
+  .map((m) => ({ m, d: materialDate(m) }))
+  .filter((x): x is { m: (typeof materials)[number]; d: string } => Boolean(x.d))
+  .sort((a, b) => b.d.localeCompare(a.d) || a.m.data.order - b.m.data.order)[0];
+const latestSubject = latest ? subjectById.get(latest.m.data.subject.id) : undefined;
 
-const KIND: Record<string, string> = {
-  test: 'Test',
-  vf: 'Verdadero/Falso',
-  reveal: 'Preguntas abiertas',
-  flashcards: 'Flashcards',
-  glosario: 'Glosario',
-  apuntes: 'Apuntes',
-  examen: 'Exámenes',
-  guia: 'Guía',
-};
-
-/** Cifras de una asignatura: «126 preguntas, 3 PDF». Si no hay nada que
-    contar, los tipos de material que declara. */
-function figures(subjectId: string, declared: string[]): string {
-  const mine = allMaterials.filter((m) => m.data.subject.id === subjectId);
-  const q = mine.filter((m) => QUESTION_TYPES.includes(m.data.type)).reduce((n, m) => n + itemsOf(m), 0);
-  const c = mine.filter((m) => CARD_TYPES.includes(m.data.type)).reduce((n, m) => n + itemsOf(m), 0);
-  const pdf = mine.filter((m) => 'pdf' in m.data).length;
-  const guides = mine.filter((m) => m.data.type === 'guia').length;
-  const out = [
-    q && `${es(q)} preguntas`,
-    c && `${es(c)} fichas`,
-    pdf && `${pdf} PDF`,
-    guides && `${guides} ${guides > 1 ? 'guías' : 'guía'}`,
-  ].filter(Boolean);
-  return out.length ? out.join(', ') : declared.map((k) => KIND[k] ?? k).join(', ');
-}
-
-const degreeShort = new Map(allDegrees.map((d) => [d.id, d.data.short]));
-
-const ready = allSubjects
-  .filter((s) => s.data.status === 'available')
-  .map((s) => {
-    const url = subjectUrl(s)!;
-    const deg = s.data.degree.id;
-    return {
-      id: s.id,
-      slug: subjectSlug(s),
-      title: s.data.title,
-      url,
-      external: Boolean(s.data.external),
-      deg,
-      degShort: degreeShort.get(deg) ?? deg,
-      year: s.data.year,
-      sem: s.data.semester,
-      figs: figures(s.id, s.data.materials),
-      search: norm([s.data.title, subjectSlug(s), s.data.description ?? '', ...s.data.materials.map((k) => KIND[k] ?? k)].join(' ')),
-    };
-  })
-  .sort((a, b) => a.title.localeCompare(b.title, 'es'));
-
-const count = (deg?: string) => ready.filter((s) => !deg || s.deg === deg).length;
-const years = [5, 4, 3, 2, 1];
-const cell = (y: number, sem: number) => ready.filter((s) => s.year === y && s.sem === sem);
-
-const degrees = [...allDegrees].sort((a, b) => a.data.short.localeCompare(b.data.short, 'es'));
-const planTotals = degrees.map((d) => ({
-  id: d.id,
-  name: d.data.name,
-  ready: count(d.id),
-  total: allSubjects.filter((s) => s.data.degree.id === d.id).length,
+const now = new Date();
+const years = [5, 4, 3, 2, 1].map((y) => ({
+  y,
+  tiles: ready
+    .filter((s) => s.data.year === y)
+    .sort((a, b) => a.data.semester - b.data.semester || a.data.title.localeCompare(b.data.title, 'es'))
+    .map((s) => tileFor(s, materials, degreeName.get(s.data.degree.id) ?? '', now)),
 }));
+
+const ISSUE_URL =
+  'https://github.com/jxliian/repasaYA/issues/new?title=Solicitud%3A+%5BAsignatura%5D&body=%23%23+Datos%0A-+**Asignatura**%3A+%0A-+**Grado**%3A+%0A-+**Curso**%3A+%0A-+**Cuatrimestre**%3A+';
+const plural = (n: number) => `${n} ${n === 1 ? 'asignatura' : 'asignaturas'}`;
 ---
 
 <Shell title="repasaYA">
   <BootSequence />
 
-  <section class="band">
-    <div class="container band-inner">
-      <div class="band-main">
-      <h1>Encuentra tu asignatura<span class="pt">.</span></h1>
-      <p class="lede">
-        Más de <strong>{es(roundDown(totalQuestions))} preguntas</strong> y <strong>{es(roundDown(totalCards))} fichas</strong>
-        de ADE e Informática en la UGR, hechas por un estudiante para estudiantes. Sin registro y con
-        <strong>0 anuncios</strong>.
-      </p>
+  <div class="container">
+    <h1 class="sr-only">repasaYA: tests, flashcards y apuntes de ADE e Informática en la UGR</h1>
 
-      <form class="finder" role="search" data-finder onsubmit="return false">
-        <div class="f">
-          <label for="f-q">Asignatura o material</label>
-          <input id="f-q" type="search" autocomplete="off" placeholder="Dirección Financiera, Econometría, flashcards…" />
-        </div>
-        <div class="f dd" data-dd="deg">
-          <span class="f-label" id="f-deg-label">Grado</span>
-          <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-deg-label f-deg-value">
-            <span id="f-deg-value" data-dd-value>Todos los grados</span>
-          </button>
-          <ul class="dd-list" role="listbox" aria-labelledby="f-deg-label" tabindex="-1" hidden>
-            <li role="option" data-value="all" aria-selected="true">Todos los grados</li>
-            {degrees.map((d) => <li role="option" data-value={d.id} aria-selected="false">{d.data.name}</li>)}
-          </ul>
-        </div>
-        <div class="f dd" data-dd="y">
-          <span class="f-label" id="f-y-label">Curso</span>
-          <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-y-label f-y-value">
-            <span id="f-y-value" data-dd-value>Todos</span>
-          </button>
-          <ul class="dd-list" role="listbox" aria-labelledby="f-y-label" tabindex="-1" hidden>
-            <li role="option" data-value="all" aria-selected="true">Todos los cursos</li>
-            {[1, 2, 3, 4, 5].map((y) => <li role="option" data-value={String(y)} aria-selected="false">{y}º curso</li>)}
-          </ul>
-        </div>
-      </form>
-      <div class="finder-meta">
-        <span data-count-band>{ready.length} asignaturas con material</span>
-        <button type="button" data-clear hidden>Quitar filtros</button>
-      </div>
-      </div>
-      <div class="band-art">
-        <PixelMe />
-      </div>
-    </div>
-  </section>
-
-  <div class="resume" data-resume hidden>
-    <div class="container resume-row">
-      <strong>Seguir donde lo dejaste</strong>
-      <span data-resume-links></span>
-    </div>
-  </div>
-
-  <section class="container plan-sec" id="asignaturas" aria-labelledby="plan-title">
-    <div class="sec-head">
-      <h2 id="plan-title" class="sec-title">Lo que ya puedes repasar hoy<span class="pt">.</span></h2>
-      <span class="count" data-count>{ready.length} de {ready.length} asignaturas con material</span>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Grado">
-      <button class="tab" role="tab" data-tab="all" aria-selected="true">Ambos grados<small>{count()}</small></button>
+    <section class="spec" aria-label="cifras de la web">
+      <div>en la web<b>{count()}</b>asignaturas con material</div>
+      <div><b>{es(totalQuestions)}</b>preguntas</div>
+      <div><b>{es(totalCards)}</b>fichas</div>
+      {visits ? <div><b>{visits}</b>visitas</div> : <div><b>0</b>anuncios</div>}
       {
-        degrees.map((d) => (
-          <button class="tab" role="tab" data-tab={d.id} aria-selected="false">
-            {d.data.short}
-            <small>{count(d.id)}</small>
-          </button>
+        latest && latestSubject ? (
+          <div class="r">
+            última subida
+            <br />
+            {fmtDate(latest.d)}
+            <br />
+            <span class="latest">{latest.m.data.title.toLowerCase()}</span> de {subjectSigla(latestSubject)}
+          </div>
+        ) : (
+          <div class="r">gratis, sin registro<br />y sin anuncios</div>
+        )
+      }
+    </section>
+
+    <div class="filter" id="asignaturas" role="group" aria-label="grado">
+      <span>grado</span>
+      <button type="button" aria-pressed="true" data-f="all">los dos</button>
+      <button type="button" aria-pressed="false" data-f="ade">ade</button>
+      <button type="button" aria-pressed="false" data-f="informatica">informática</button>
+    </div>
+
+    <div class="plan" data-plan>
+      {
+        years.map(({ y, tiles }) => (
+          <section class="year" data-year={y} aria-label={`${y}º curso`}>
+            <h2>
+              {y}º
+              <small data-year-count data-all={plural(tiles.length)}>{plural(tiles.length)}</small>
+            </h2>
+            <div class="tiles">
+              {tiles.map((t) => <Tile tile={t} />)}
+              <a class="tile-empty" href={ISSUE_URL} target="_blank" rel="noopener" data-empty hidden={tiles.length > 0}>
+                sin material todavía. si tienes apuntes de {y}º, pásamelos.
+              </a>
+            </div>
+          </section>
         ))
       }
     </div>
-
-    <div class="plan">
-      <div class="pgrid" data-plan>
-        <div class="ph"></div>
-        <div class="ph">1er cuatrimestre</div>
-        <div class="ph">2º cuatrimestre</div>
-        {
-          years.map((y) => (
-            <div class="prow" data-year={y}>
-              <div class="cn">{y}º</div>
-              {[1, 2].map((sem) => (
-                <div class="cell">
-                  <span class="mh">{sem === 1 ? '1er cuatrimestre' : '2º cuatrimestre'}</span>
-                  {cell(y, sem).map((s) => (
-                    <a
-                      class="item"
-                      href={s.url}
-                      data-item
-                      data-deg={s.deg}
-                      data-search={s.search}
-                      data-title={s.title}
-                      {...(s.external ? { target: '_blank', rel: 'noopener' } : {})}
-                    >
-                      <b>{s.title}</b>
-                      <span>
-                        <span class:list={['deg', `deg-${s.deg}`]}>
-                          <i />
-                          {s.degShort}
-                        </span>
-                        {s.figs}
-                      </span>
-                    </a>
-                  ))}
-                  <div class="none" data-none>Sin material todavía</div>
-                </div>
-              ))}
-            </div>
-          ))
-        }
-      </div>
-      <div class="empty" data-empty hidden>
-        Ninguna asignatura coincide con la búsqueda. Prueba con otra palabra o quita los filtros.
-      </div>
-    </div>
-  </section>
-
-  <section class="container below" id="novedades">
-    <Changelog />
-    <section class="panel" aria-labelledby="plans-title">
-      <h2 id="plans-title" class="p-title">Planes de estudio completos</h2>
-      <div class="degs">
-        {
-          planTotals.map((p) => (
-            <a href={degreePath(p.id)}>
-              <span class:list={['deg', `deg-${p.id}`]}>
-                <i />
-                {p.name}
-              </span>
-              <small>
-                {p.ready} de {p.total} con material
-              </small>
-            </a>
-          ))
-        }
-      </div>
-      <p class="note">Las asignaturas sin material siguen en el plan de cada grado; puedes pedirlas desde allí.</p>
-    </section>
-  </section>
+  </div>
 
   <Testimonials />
+  <About />
   <VisitCounter />
 </Shell>
 
 <script>
-  type Recent = { t: string; u: string };
-
   function initHome() {
     const plan = document.querySelector<HTMLElement>('[data-plan]');
     if (!plan || plan.dataset.ready === '1') return;
     plan.dataset.ready = '1';
 
-    const q = document.getElementById('f-q') as HTMLInputElement;
-    /* Desplegables propios (los <select> nativos rompían el estilo) */
-    const dds = new Map<string, { set: (v: string) => void }>();
-    for (const dd of document.querySelectorAll<HTMLElement>('[data-dd]')) {
-      const name = dd.dataset.dd as 'deg' | 'y';
-      const btn = dd.querySelector<HTMLButtonElement>('.dd-btn')!;
-      const list = dd.querySelector<HTMLUListElement>('.dd-list')!;
-      const label = dd.querySelector<HTMLElement>('[data-dd-value]')!;
-      const opts = [...list.querySelectorAll<HTMLLIElement>('[role="option"]')];
-      let active = 0;
-      const mark = (i: number) => {
-        active = (i + opts.length) % opts.length;
-        opts.forEach((o, j) => o.classList.toggle('is-active', j === active));
-      };
-      const open = (on: boolean) => {
-        list.hidden = !on;
-        btn.setAttribute('aria-expanded', String(on));
-        dd.classList.toggle('is-open', on);
-        if (on) {
-          mark(Math.max(0, opts.findIndex((o) => o.getAttribute('aria-selected') === 'true')));
-          list.focus();
-        }
-      };
-      const set = (v: string) => {
-        opts.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.value === v)));
-        const sel = opts.find((o) => o.dataset.value === v) ?? opts[0];
-        label.textContent = v === 'all' ? (name === 'deg' ? 'Todos los grados' : 'Todos') : sel.textContent!;
-      };
-      const choose = (i: number) => {
-        const v = opts[i].dataset.value!;
-        state[name] = v;
-        open(false);
-        btn.focus();
-        apply();
-      };
-      btn.addEventListener('click', () => open(list.hidden));
-      opts.forEach((o, i) => {
-        o.addEventListener('click', () => choose(i));
-        o.addEventListener('mousemove', () => mark(i));
-      });
-      list.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown') { e.preventDefault(); mark(active + 1); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); mark(active - 1); }
-        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(active); }
-        else if (e.key === 'Escape' || e.key === 'Tab') { open(false); if (e.key === 'Escape') btn.focus(); }
-      });
-      btn.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); }
-      });
-      document.addEventListener('click', (e) => {
-        if (!dd.contains(e.target as Node)) open(false);
-      });
-      dds.set(name, { set });
-    }
-    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
-    const clear = document.querySelector<HTMLButtonElement>('[data-clear]')!;
-    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
-    const countEls = [document.querySelector('[data-count]'), document.querySelector('[data-count-band]')];
-    const items = [...plan.querySelectorAll<HTMLElement>('[data-item]')];
-    const rows = [...plan.querySelectorAll<HTMLElement>('.prow')];
-    const total = items.length;
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter [data-f]')];
+    const plural = (n: number) => `${n} ${n === 1 ? 'asignatura' : 'asignaturas'}`;
 
-    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-    const state: { q: string; deg: string; y: string } = { q: '', deg: 'all', y: 'all' };
-
-    function apply() {
-      const words = norm(state.q).split(/\s+/).filter(Boolean);
-      let shown = 0;
-      for (const it of items) {
-        const ok =
-          (state.deg === 'all' || it.dataset.deg === state.deg) &&
-          words.every((w) => it.dataset.search!.includes(w));
-        it.hidden = !ok;
-        if (ok && (state.y === 'all' || it.closest<HTMLElement>('.prow')!.dataset.year === state.y)) shown++;
-      }
-      for (const row of rows) {
-        let rowHas = false;
-        for (const c of row.querySelectorAll<HTMLElement>('.cell')) {
-          const has = [...c.querySelectorAll<HTMLElement>('[data-item]')].some((i) => !i.hidden);
-          c.querySelector<HTMLElement>('[data-none]')!.hidden = has;
-          c.classList.toggle('is-empty', !has);
-          rowHas ||= has;
+    function apply(f: string) {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+      for (const year of plan!.querySelectorAll<HTMLElement>('.year')) {
+        let shown = 0;
+        for (const t of year.querySelectorAll<HTMLElement>('[data-tile]')) {
+          const ok = f === 'all' || t.dataset.deg === f;
+          t.hidden = !ok;
+          if (ok) shown++;
         }
-        row.hidden = (state.y !== 'all' && row.dataset.year !== state.y) || (words.length > 0 && !rowHas);
+        year.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
+        year.querySelector<HTMLElement>('[data-year-count]')!.textContent = plural(shown);
       }
-      empty.hidden = shown > 0;
-      plan.hidden = shown === 0;
-      const txt = `${shown} de ${total} asignaturas con material`;
-      countEls.forEach((el) => el && (el.textContent = txt));
-      clear.hidden = !(state.q || state.deg !== 'all' || state.y !== 'all');
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === state.deg)));
-      dds.get('deg')?.set(state.deg);
-      dds.get('y')?.set(state.y);
+      try {
+        sessionStorage.setItem('ry-grado', f);
+      } catch {
+        /* sin almacenamiento */
+      }
     }
 
-    q.addEventListener('input', () => {
-      state.q = q.value;
-      apply();
-    });
-    tabs.forEach((t) =>
-      t.addEventListener('click', () => {
-        state.deg = t.dataset.tab!;
-        apply();
-      })
-    );
-    clear.addEventListener('click', () => {
-      state.q = '';
-      state.deg = 'all';
-      state.y = 'all';
-      q.value = '';
-      apply();
-    });
-
-    /* Seguir donde lo dejaste: lo guarda la página de cada asignatura */
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f!)));
     try {
-      const recent: Recent[] = JSON.parse(localStorage.getItem('ry-recent') || '[]');
-      if (Array.isArray(recent) && recent.length) {
-        const box = document.querySelector<HTMLElement>('[data-resume]')!;
-        const links = box.querySelector<HTMLElement>('[data-resume-links]')!;
-        for (const r of recent.slice(0, 4)) {
-          if (!r || typeof r.t !== 'string' || typeof r.u !== 'string' || !r.u.startsWith('/')) continue;
-          const a = document.createElement('a');
-          a.href = r.u;
-          a.textContent = r.t;
-          links.appendChild(a);
-        }
-        box.hidden = !links.children.length;
-      }
+      const saved = sessionStorage.getItem('ry-grado');
+      if (saved && buttons.some((b) => b.dataset.f === saved)) apply(saved);
     } catch {
-      /* sin almacenamiento: la franja no aparece */
+      /* sin almacenamiento */
     }
-
-    apply();
   }
 
   initHome();
@@ -402,480 +166,132 @@ const planTotals = degrees.map((d) => ({
 </script>
 
 <style>
-  /* ── Banda con el buscador ─────────────────────────────────── */
-  .band {
-    position: relative;
-    z-index: 5; /* la lista de los desplegables queda por encima del plan */
-    background: var(--band);
-    color: var(--on-band);
-  }
-  /* Alicatado nazarí: estrellas de ocho puntas en oro que se difuminan */
-  .band::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: min(58%, 680px);
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d9a13a' stroke-width='1.1'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 0L9.4 9.4M64 0L54.6 9.4M0 64L9.4 54.6M64 64L54.6 54.6M32 0V9.4M32 64V54.6M0 32H9.4M64 32H54.6'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 64px 64px;
-    opacity: 0.32;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
-    mask-image: linear-gradient(90deg, transparent, #000 70%);
-  }
-  .band-inner {
-    position: relative;
-    z-index: 1;
-    padding-block: 44px 38px;
+  /* ── Línea de cifras ───────────────────────────────────────── */
+  .spec {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
-    gap: 28px;
-    align-items: center;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr 1.4fr;
+    gap: 24px;
+    margin-top: 64px;
+    padding: 14px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 13px;
   }
-  .band-main {
-    min-width: 0;
-  }
-  .band-art {
-    align-self: end;
-    margin-bottom: -38px;
-    margin-top: -20px;
-  }
-  @media (max-width: 960px) {
-    .band-inner {
-      grid-template-columns: 1fr;
-    }
-    .band-art {
-      display: none;
-    }
-  }
-  .band h1 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: clamp(2.1rem, 5.6vw, 3.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
-  .lede {
-    margin: 12px 0 26px;
-    max-width: 62ch;
-    color: var(--on-band-2);
-  }
-  .lede strong {
-    color: #fff;
-    font-weight: 600;
-  }
-
-  .finder {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 190px 150px;
-    background: #fff;
-    border-radius: var(--radius);
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
-  }
-  .f {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 16px 8px;
-    border-left: 1px solid var(--line);
-    min-width: 0;
-  }
-  .f:first-child {
-    border-left: 0;
-  }
-  .f:focus-within {
-    box-shadow: inset 0 -3px 0 var(--dot);
-  }
-  .f label,
-  .f-label {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--ink-3);
-  }
-  .f input,
-  .f select {
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    font: 600 1rem var(--font-body);
-    padding: 2px 0 4px;
-    width: 100%;
-    min-width: 0;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-  .f input {
-    font-weight: 400;
-  }
-  .f input::placeholder {
-    color: var(--ink-3);
-  }
-  .f:first-child {
-    border-radius: var(--radius) 0 0 var(--radius);
-  }
-  /* Desplegable propio */
-  .dd {
-    position: relative;
-  }
-  .dd-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    padding: 2px 0 4px;
-    border: 0;
-    background: none;
-    font: 600 1rem var(--font-body);
-    color: var(--ink);
-    text-align: left;
-  }
-  .dd-btn::after {
-    content: '';
-    width: 7px;
-    height: 7px;
-    margin-top: -4px;
-    border-right: 2px solid var(--brand);
-    border-bottom: 2px solid var(--brand);
-    transform: rotate(45deg);
-    transition: transform var(--dur) var(--ease-out);
-  }
-  .dd.is-open .dd-btn::after {
-    transform: rotate(-135deg);
-    margin-top: 4px;
-  }
-  .dd-btn:focus-visible {
-    outline: none;
-  }
-  .dd:focus-within {
-    box-shadow: inset 0 -3px 0 var(--dot);
-  }
-  .dd-list {
-    position: absolute;
-    z-index: 20;
-    top: calc(100% + 6px);
-    left: -1px;
-    right: -1px;
-    min-width: 200px;
-    list-style: none;
-    padding: 6px 0;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--brand);
-    border-radius: 0 0 var(--radius) var(--radius);
-    box-shadow: var(--shadow-lg);
-    outline: none;
-  }
-  .dd:last-child .dd-list {
-    left: auto;
-  }
-  .dd-list li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 16px;
-    font-size: 0.95rem;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .dd-list li.is-active {
-    background: var(--brand-soft);
-    color: var(--brand);
-  }
-  .dd-list li[aria-selected='true'] {
-    font-weight: 600;
-  }
-  .dd-list li[aria-selected='true']::after {
-    content: '';
-    width: 5px;
-    height: 10px;
-    border-right: 2px solid var(--brand);
-    border-bottom: 2px solid var(--brand);
-    transform: rotate(45deg);
-  }
-  @media (max-width: 680px) {
-    .finder {
-      grid-template-columns: 1fr 1fr;
-    }
-    .f:first-child {
-      grid-column: 1 / -1;
-    }
-    .f:first-child {
-      border-radius: var(--radius) var(--radius) 0 0;
-    }
-    .f:nth-child(2) {
-      border-left: 0;
-      border-top: 1px solid var(--line);
-    }
-    .f:nth-child(3) {
-      border-top: 1px solid var(--line);
-    }
-  }
-  .finder-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 12px;
-    font-size: 0.84rem;
-    color: var(--on-band-2);
-  }
-  .finder-meta button {
-    background: none;
-    border: 0;
-    color: #fff;
-    font: 600 0.84rem var(--font-body);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  /* ── Seguir donde lo dejaste ───────────────────────────────── */
-  .resume {
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-  }
-  .resume-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
-    padding-block: 12px;
-    font-size: 0.9rem;
-  }
-  .resume strong {
-    font-size: 0.84rem;
-    color: var(--ink-2);
-  }
-  .resume :global([data-resume-links]) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 0;
-  }
-  .resume :global([data-resume-links] a) {
-    color: var(--brand);
-    font-weight: 600;
-    padding-inline: 16px;
-    border-left: 1px solid var(--line);
-  }
-  .resume :global([data-resume-links] a:first-child) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .resume :global([data-resume-links] a:hover) {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  /* ── Plan de estudios ──────────────────────────────────────── */
-  .plan-sec {
-    padding-top: 36px;
-  }
-  .sec-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6px 12px;
-    margin-bottom: 14px;
-  }
-  .count {
-    font-size: 0.84rem;
-    color: var(--ink-3);
-  }
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    border-bottom: 1px solid var(--line);
-  }
-  .tab {
-    background: none;
-    border: 0;
-    border-bottom: 3px solid transparent;
-    margin-bottom: -1px;
-    padding: 10px 16px;
-    font: 600 0.95rem var(--font-body);
-    color: var(--ink-2);
-    white-space: nowrap;
-  }
-  .tab:hover {
-    color: var(--ink);
-  }
-  .tab[aria-selected='true'] {
-    color: var(--brand);
-    border-bottom-color: var(--brand);
-  }
-  .tab small {
-    margin-left: 6px;
-    font-weight: 500;
-    color: var(--ink-3);
-  }
-
-  .plan {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-top: 0;
-    border-radius: 0 0 var(--radius) var(--radius);
-  }
-  .pgrid {
-    display: grid;
-    grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .prow {
-    display: contents;
-  }
-  .prow[hidden] {
-    display: none !important;
-  }
-  .ph {
-    padding: 10px 20px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--ink-3);
-    background: var(--canvas);
-  }
-  .cn,
-  .cell {
-    border-top: 1px solid var(--line);
-    min-width: 0;
-  }
-  .cn {
-    padding: 16px 0 16px 20px;
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 1.9rem;
+  .spec b {
+    display: block;
+    font-weight: 300;
+    font-size: 40px;
     line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec .r {
+    justify-self: end;
+    max-width: 30ch;
+    text-align: right;
+    color: var(--ink-2);
+  }
+
+  /* ── Filtro en texto, sin píldoras ─────────────────────────── */
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 22px;
+    margin: 40px 0 18px;
+    font-size: 15px;
+  }
+  .filter span {
+    margin-right: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .filter button {
+    padding: 0 0 2px;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    font: inherit;
+    color: var(--ink);
+  }
+  .filter button:hover {
     color: var(--brand);
   }
-  .cell {
-    border-left: 1px solid var(--line);
-    padding: 6px 0;
+  .filter button[aria-pressed='true'] {
+    border-bottom-color: var(--ink);
   }
-  .mh {
+
+  /* ── Filas por curso ───────────────────────────────────────── */
+  .year {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    padding: 18px 0 30px;
+    border-top: 1px solid var(--ink);
+  }
+  .year > h2 {
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .year > h2 small {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .tiles :global([data-tile][hidden]) {
     display: none;
   }
-  .item {
-    display: block;
-    padding: 9px 20px;
-  }
-  .item:hover {
-    background: var(--brand-soft);
-  }
-  .item b {
-    display: block;
-    font-weight: 600;
-    font-size: 1rem;
-    line-height: 1.35;
-  }
-  .item:hover b {
-    color: var(--brand);
-  }
-  .item > span {
-    display: block;
-    margin-top: 1px;
-    font-size: 0.86rem;
-    color: var(--ink-3);
-  }
-  .deg {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-right: 8px;
+  .tile-empty {
+    display: flex;
+    align-items: flex-end;
+    min-height: 210px;
+    padding: 16px;
+    border: 1px dashed var(--line-strong);
+    font-size: 13px;
     color: var(--ink-2);
   }
-  .deg i {
-    width: 9px;
-    height: 9px;
-    background: var(--deg-ade);
+  .tile-empty[hidden] {
+    display: none;
   }
-  .deg-informatica i {
-    background: var(--deg-inf);
-  }
-  .none {
-    padding: 12px 20px;
-    font-size: 0.86rem;
-    color: var(--ink-3);
-  }
-  .empty {
-    padding: 36px 20px;
-    text-align: center;
-    color: var(--ink-2);
-  }
-  @media (max-width: 700px) {
-    .pgrid {
-      grid-template-columns: 1fr;
-    }
-    .ph {
-      display: none;
-    }
-    .cn {
-      padding: 14px 20px 4px;
-      font-size: 1.5rem;
-    }
-    .cell {
-      border-left: 0;
-      border-top: 0;
-      padding: 0 0 6px;
-    }
-    .cell.is-empty {
-      display: none;
-    }
-    .mh {
-      display: block;
-      padding: 6px 20px 0;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink-3);
-    }
+  .tile-empty:hover {
+    color: var(--ink);
+    border-color: var(--ink);
   }
 
-  /* ── Novedades y planes ────────────────────────────────────── */
-  .below {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 24px;
-    margin-top: 40px;
-    align-items: start;
-  }
-  @media (max-width: 860px) {
-    .below {
-      grid-template-columns: 1fr;
+  @media (max-width: 1100px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  .panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px 22px;
-  }
-  .p-title {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 1.15rem;
-    margin-bottom: 10px;
-  }
-  .degs a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-  }
-  .degs a:first-child {
-    border-top: 0;
-  }
-  .degs a:hover .deg {
-    color: var(--brand);
-  }
-  .degs small {
-    color: var(--ink-3);
-    white-space: nowrap;
-  }
-  .note {
-    margin-top: 12px;
-    font-size: 0.82rem;
-    color: var(--ink-3);
+  @media (max-width: 640px) {
+    .spec {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 36px;
+    }
+    .spec .r {
+      grid-column: 1 / -1;
+      justify-self: start;
+      text-align: left;
+    }
+    .year {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .tiles {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tile-empty {
+      min-height: 120px;
+      grid-column: 1 / -1;
+    }
   }
 </style>

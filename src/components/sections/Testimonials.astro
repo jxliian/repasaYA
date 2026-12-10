@@ -27,137 +27,128 @@ const fmt = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
   return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : iso;
 };
+/* Las opiniones llegan escritas como cada uno quiere; se pintan en
+   minúsculas para que encajen con el resto de la web. */
+const lower = (s: string) => s.toLowerCase();
 ---
 
-<section class="voices container" id="opiniones" aria-labelledby="voices-title">
-  <div class="head">
-    <div>
-      <h2 id="voices-title" class="sec-title">Lo que dicen los estudiantes<span class="pt">.</span></h2>
-      <p class="sec-sub">Opiniones de compañeros que repasan sus asignaturas en repasaYA.</p>
+<section class="container" id="opiniones" aria-labelledby="voices-title">
+  <div class="band">
+    <h2 id="voices-title">
+      <span>
+        lo que dicen
+        <small>opiniones que deja la gente en github</small>
+      </span>
+      <a class="btn btn-ghost" href={ISSUE_URL} target="_blank" rel="noopener">deja la tuya</a>
+    </h2>
+    <div class="quotes">
+      {
+        testimonials.map((t) => (
+          <figure>
+            <blockquote>{lower(t.comment)}</blockquote>
+            <figcaption>
+              <img src={t.avatar} alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <span>
+                <a href={`https://github.com/${t.username}`} target="_blank" rel="noopener">
+                  {t.name}
+                </a>
+                {lower(t.degree)}
+                <br />
+                {fmt(t.date)}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
     </div>
-    <a class="btn btn-ghost" href={ISSUE_URL} target="_blank" rel="noopener">Dejar mi opinión en GitHub</a>
-  </div>
-
-  <div class="quotes">
-    {
-      testimonials.map((t) => (
-        <figure class="quote">
-          <span class="stars" aria-label={`${t.stars} de 5 estrellas`}>
-            {'★'.repeat(t.stars)}
-          </span>
-          <blockquote>{t.comment}</blockquote>
-          <figcaption>
-            <img src={t.avatar} alt="" width="38" height="38" loading="lazy" decoding="async" />
-            <span>
-              <a href={`https://github.com/${t.username}`} target="_blank" rel="noopener">
-                {t.name}
-              </a>
-              <small>
-                {t.degree}, {fmt(t.date)}
-              </small>
-            </span>
-          </figcaption>
-        </figure>
-      ))
-    }
   </div>
 </section>
 
 <style>
-  .voices {
-    padding-top: 56px;
+  .band {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    margin-top: 30px;
+    padding: 18px 0 56px;
+    border-top: 1px solid var(--ink);
   }
-  .head {
+  .band > h2 {
+    grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 26px;
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .band > h2 small {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--ink-2);
   }
   .quotes {
+    grid-column: 2;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
   }
-  .quote {
+  figure {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 22px;
-    border-left: 1px solid var(--line);
-    min-width: 0;
-  }
-  .quote:nth-child(4n + 1) {
-    border-left: 0;
-  }
-  .quote:nth-child(n + 5) {
-    border-top: 1px solid var(--line);
-  }
-  .stars {
-    color: var(--dot);
-    letter-spacing: 2px;
-    font-size: 0.9rem;
+    min-height: 240px;
+    padding: 22px 22px 18px;
+    background: var(--paper);
   }
   blockquote {
-    flex: 1;
-    font-size: 0.97rem;
-    line-height: 1.55;
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 1.25;
   }
   figcaption {
     display: flex;
-    gap: 10px;
     align-items: center;
-    font-size: 0.85rem;
-  }
-  figcaption img {
-    width: 38px;
-    height: 38px;
-    flex: none;
-    object-fit: cover;
-    border: 1px solid var(--line);
-    background: var(--canvas);
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 22px;
+    font-size: 12px;
+    color: var(--ink-2);
   }
   figcaption a {
     display: block;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink);
   }
   figcaption a:hover {
     color: var(--brand);
   }
-  figcaption small {
-    display: block;
-    color: var(--ink-3);
-    font-size: 0.8rem;
+  figcaption img {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    filter: grayscale(1);
   }
-
-  @media (max-width: 960px) {
-    .quotes {
-      grid-template-columns: 1fr 1fr;
-    }
-    .quote {
-      border-left: 1px solid var(--line);
-      border-top: 0;
-    }
-    .quote:nth-child(odd) {
-      border-left: 0;
-    }
-    .quote:nth-child(n + 3) {
-      border-top: 1px solid var(--line);
-    }
-  }
-  @media (max-width: 560px) {
-    .quotes {
+  @media (max-width: 640px) {
+    .band {
       grid-template-columns: 1fr;
     }
-    .quote {
-      border-left: 0 !important;
+    .band > h2 {
+      flex-direction: column;
     }
-    .quote + .quote {
-      border-top: 1px solid var(--line);
+    .quotes {
+      grid-column: 1;
+      grid-template-columns: 1fr;
+    }
+    figure {
+      min-height: 0;
+    }
+    blockquote {
+      font-size: 19px;
     }
   }
 </style>

@@ -1,5 +1,8 @@
 ---
-/** Cabecera de las páginas de catálogo: título, frase y cifras. */
+/**
+ * Cabecera de las páginas de catálogo: rótulo pequeño, título en Jost fina
+ * y grande, una frase y la línea de cifras.
+ */
 interface Props {
   kicker?: string;
   icon?: string;
@@ -8,23 +11,22 @@ interface Props {
   stats?: { value: string | number; label: string }[];
 }
 
-const { kicker, icon, title, lede, stats = [] } = Astro.props;
+const { kicker, title, lede, stats = [] } = Astro.props;
 ---
 
 <header class="page-head">
-  {kicker && <p class="mono-label">{kicker}</p>}
-
-  <h1>{title}<span class="pt">.</span></h1>
-
+  <div class="title">
+    {kicker && <p class="mono-label">{kicker.toLowerCase()}</p>}
+    <h1>{title.toLowerCase()}</h1>
+  </div>
   {lede && <p class="lede">{lede}</p>}
-
   {
     stats.length > 0 && (
       <dl class="stats">
         {stats.map((s) => (
           <div>
             <dt>{s.value}</dt>
-            <dd>{s.label}</dd>
+            <dd>{s.label.toLowerCase()}</dd>
           </div>
         ))}
       </dl>
@@ -34,43 +36,51 @@ const { kicker, icon, title, lede, stats = [] } = Astro.props;
 
 <style>
   .page-head {
-    padding-block: 14px 26px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px 24px;
+    align-items: end;
+    margin-top: 36px;
   }
   .page-head .mono-label {
-    margin-bottom: 6px;
+    margin-bottom: 10px;
   }
   h1 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: clamp(1.9rem, 4.4vw, 2.6rem);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-weight: 300;
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   .lede {
-    margin-top: 10px;
-    max-width: 68ch;
+    max-width: 60ch;
+    font-size: 15px;
     color: var(--ink-2);
-    font-size: 1.02rem;
   }
   .stats {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 28px;
-    margin-top: 16px;
-    font-size: 0.92rem;
-  }
-  .stats div {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
+    gap: 12px 56px;
+    margin-top: 28px;
+    padding: 14px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 13px;
   }
   .stats dt {
-    font-weight: 700;
-    color: var(--brand);
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
-  .stats dd {
-    color: var(--ink-2);
+  @media (max-width: 760px) {
+    .page-head {
+      grid-template-columns: 1fr;
+    }
+    .stats {
+      gap: 12px 32px;
+    }
   }
 </style>

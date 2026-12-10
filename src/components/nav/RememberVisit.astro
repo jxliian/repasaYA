@@ -1,0 +1,25 @@
+---
+/**
+ * Apunta la página en `ry-recent` (localStorage) para el «seguir con» de
+ * la cabecera. Guarda las cuatro últimas, la más reciente primero.
+ */
+interface Props {
+  /** Lo que se lee en grande: el material o la asignatura. */
+  title: string;
+  /** La línea pequeña de debajo: `scd, test de 130 preguntas`. */
+  sub?: string;
+}
+const { title, sub = '' } = Astro.props;
+---
+
+<script is:inline define:vars={{ title, sub }}>
+  try {
+    const key = 'ry-recent';
+    const u = location.pathname;
+    const list = JSON.parse(localStorage.getItem(key) || '[]').filter((r) => r && r.u !== u);
+    list.unshift({ t: title, u, s: sub });
+    localStorage.setItem(key, JSON.stringify(list.slice(0, 4)));
+  } catch (e) {
+    /* sin almacenamiento: no pasa nada */
+  }
+</script>
