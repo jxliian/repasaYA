@@ -48,3 +48,10 @@ web el 10/12/2026. Sustituye la apariencia del spec 019; la marca, el granate y 
 - Capturas revisadas en escritorio (1440) y móvil (390): portada, ADE, SCD, Dirección Financiera, test,
   flashcards, PDF, guía, mapa, privacidad y guía de Organización de Empresas.
 - `npm run stats`: sin cambios de contenido (31 PDF, 64 asignaturas, 78 bloques).
+
+## Icono (10/12/2026)
+- Nuevo `public/favicon.svg`: cuadrado granate sin redondear con el canto inferior oscuro de las teclas, la «r» de
+  Jost (peso 500, contorno sacado de la fuente) en blanco y el punto de la marca como un cuadrado dorado.
+- Regenerados con Inkscape `favicon-512/192/48/32.png`, `apple-touch-icon.png` y `favicon.ico` (16, 32 y 48).
+  Es la misma imagen de Google (resultados), Open Graph y los datos estructurados.
+- Los enlaces llevan `?v=3` para que los navegadores no sigan enseñando el icono guardado.

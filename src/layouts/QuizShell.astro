@@ -37,22 +37,22 @@ const canonical = `${siteUrl}${Astro.url.pathname.replace(/^\/|\/$/g, '')}${Astr
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <!-- Favicon e Iconos oficiales para Google Search y Navegadores -->
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="icon" type="image/png" sizes="512x512" href={`${base}favicon-512.png`} />
-    <link rel="icon" type="image/png" sizes="192x192" href={`${base}favicon-192.png`} />
-    <link rel="icon" type="image/png" sizes="48x48" href={`${base}favicon-48.png`} />
-    <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32.png`} />
-    <link rel="apple-touch-icon" sizes="180x180" href={`${base}apple-touch-icon.png`} />
-    <link rel="shortcut icon" href={`${base}favicon.ico`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg?v=3`} />
+    <link rel="icon" type="image/png" sizes="512x512" href={`${base}favicon-512.png?v=3`} />
+    <link rel="icon" type="image/png" sizes="192x192" href={`${base}favicon-192.png?v=3`} />
+    <link rel="icon" type="image/png" sizes="48x48" href={`${base}favicon-48.png?v=3`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32.png?v=3`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}apple-touch-icon.png?v=3`} />
+    <link rel="shortcut icon" href={`${base}favicon.ico?v=3`} />
 
     <meta property="og:title" content={`${title} — repasaYA UGR`} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:image" content={`${siteUrl}favicon-512.png`} />
+    <meta property="og:image" content={`${siteUrl}favicon-512.png?v=3`} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={`${title} — repasaYA UGR`} />
     {description && <meta name="twitter:description" content={description} />}
-    <meta name="twitter:image" content={`${siteUrl}favicon-512.png`} />
+    <meta name="twitter:image" content={`${siteUrl}favicon-512.png?v=3`} />
 
     <script
       type="application/ld+json"
