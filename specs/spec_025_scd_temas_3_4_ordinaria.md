@@ -11,7 +11,7 @@ la opción más larga», marcados como **generadosIA**.
   presentaciones en orden, con la diapositiva de cada apartado, caja «la idea en sencillo», claves de examen y
   trampas de test, y un resumen de una página por tema.
 - **Relaciones resueltas** (`relaciones_t34.tex`, `rel_t3.tex`, `rel_t4.tex` →
-  `public/scd/relaciones-temas-3-4-resueltas-scd.pdf`, 51 págs.): enunciados oficiales tal cual y solución de los 43
+  `public/scd/relaciones-temas-3-4-resueltas-scd.pdf`, 52 págs.): enunciados oficiales tal cual y solución de los 43
   problemas y las tres cuestiones de síntesis.
 - **Simulador** (`relaciones/SCD/temas34/str_sim.py`) y **figuras** (`gen_figuras.py` → `fig/*.tex`): prioridades fijas,
   EDF, LLF, búsqueda exhaustiva de planes de ejecutivo cíclico, análisis del tiempo de respuesta, protocolos de recursos
@@ -65,3 +65,5 @@ criterio de la demanda; y búsqueda de planes cíclicos con dos criterios. 69, 7
 - Tests: dos distractores que eran defendibles (periodos armónicos; PIP sin secciones anidadas) y la pregunta de TS = 40.
 
 Añadido: tabla de diferencias con esos apuntes al final de los dos PDF.
+- Enunciados comparados palabra por palabra con los PDF oficiales: faltaban los códigos de 71, 72 y 73, los dibujos de 66 y
+  68 y parte de la introducción de la sección VI. Añadidos; los códigos de 65, 67 y 69 van en el orden original.

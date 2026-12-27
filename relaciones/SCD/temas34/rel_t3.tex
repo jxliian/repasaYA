@@ -47,7 +47,7 @@ Casi todos estos problemas son el mismo esquema, el del productor-consumidor de 
 \section{Problema 64. Barrera reutilizable para grupos de tres procesos}
 
 \begin{ejercicio}[64]
-Seis clientes \texttt{Cliente[0..5]} solicitan permiso a un \texttt{Controlador} para ejecutar una tarea en grupos de
+\textbf{Barrera reutilizable para grupos de tres procesos.} Seis clientes \texttt{Cliente[0..5]} solicitan permiso a un \texttt{Controlador} para ejecutar una tarea en grupos de
 exactamente tres. El controlador espera tres peticiones distintas y, una vez reunidas, responde a esos tres clientes.
 Después comienza otra ronda. Un cliente no puede solicitar un nuevo permiso hasta finalizar su tarea.
 \begin{lstlisting}
@@ -137,7 +137,7 @@ esperan a que su guarda vuelva a ser cierta.
 \section{Problema 65. Búfer de cuatro posiciones y productores alternos}
 
 \begin{ejercicio}[65]
-Tres productores generan enteros que envían mediante \texttt{s\_send} a un proceso \texttt{Buffer}, con capacidad
+\textbf{Búfer de cuatro posiciones y productores alternos.} Tres productores generan enteros que envían mediante \texttt{s\_send} a un proceso \texttt{Buffer}, con capacidad
 cuatro; un consumidor recibe enteros desde él mediante operación síncrona. El búfer debe:
 \begin{enumerate}[label=\alph*),itemsep=0pt]
   \item Entregar un elemento al consumidor solo cuando haya al menos dos elementos almacenados (justo antes de la
@@ -147,10 +147,15 @@ cuatro; un consumidor recibe enteros desde él mediante operación síncrona. El
   \item Preservar el orden FIFO de los datos almacenados y no superar nunca la capacidad cuatro.
 \end{enumerate}
 \begin{lstlisting}
-process Productor[i: 0..2]:          process Consumidor:
-  while true:                          while true:
-    dato = Producir()                    receive(dato, Buffer)
-    s_send(dato, Buffer)                 Consumir(dato)
+process Productor[i: 0..2]:
+  while true:
+    dato = Producir()
+    s_send(dato, Buffer)
+
+process Consumidor:
+  while true:
+    receive(dato, Buffer)
+    Consumir(dato)
 \end{lstlisting}
 Construir el proceso \texttt{Buffer} con \texttt{select} y guardas. Explicar si las condiciones anteriores
 garantizan por sí solas ausencia de inanición y cuándo podría quedar detenido el sistema (por ejemplo, si solo un
@@ -221,9 +226,17 @@ el consumidor está en \texttt{Consumir}, el búfer espera en la cita y no atien
 \section{Problema 66. Búfer de difusión para tres consumidores}
 
 \begin{ejercicio}[66]
-Un productor introduce elementos en un búfer circular de capacidad $B\ge1$. Cada elemento debe entregarse una vez a
+\textbf{Búfer de difusión para tres consumidores.} Un productor introduce elementos en un búfer circular de capacidad $B\ge1$. Cada elemento debe entregarse una vez a
 cada uno de tres consumidores, respetando para cada consumidor el orden de producción. Un elemento solo puede
 reutilizarse cuando los tres consumidores lo hayan recibido. Los consumidores pueden avanzar a ritmos distintos.
+\begin{center}\small
+\begin{tikzpicture}[>=Stealth,caja/.style={draw,rounded corners=2pt,inner sep=4pt}]
+  \node[caja] (p) at (0,0) {Productor};
+  \node[caja,fill=scdGray] (b) at (3.4,0) {Búfer circular $B$};
+  \foreach \c/\y in {0/0.8,1/0,2/-0.8} {\node[caja] (c\c) at (7.2,\y) {Consumidor \c}; \draw[->] (b.east) -- (c\c.west);}
+  \draw[->] (p) -- (b);
+\end{tikzpicture}
+\end{center}
 Proponer el estado del búfer (por ejemplo, un contador de secuencia de producción, un contador de siguiente lectura
 por consumidor y un vector circular de datos), y diseñar el productor, los consumidores y el proceso búfer usando
 espera selectiva. Especificar formalmente la condición de admisión de una nueva escritura y la de disponibilidad de
@@ -289,16 +302,21 @@ escribió, y por $I$ ($np-sig[c]\le B$) todavía no se ha sobrescrito.
 \section{Problema 67. Olla compartida y cocinero}
 
 \begin{ejercicio}[67]
-Tres comensales obtienen raciones de una olla con capacidad $M>0$. Un proceso \texttt{Olla} arbitra todas las
+\textbf{Olla compartida y cocinero.} Tres comensales obtienen raciones de una olla con capacidad $M>0$. Un proceso \texttt{Olla} arbitra todas las
 peticiones; un proceso \texttt{Cocinero} repone $M$ raciones cuando recibe una orden explícita. Cuando la olla se
 vacía, exactamente una orden de reposición debe ponerse en curso; los comensales esperan hasta que el cocinero
 confirme la reposición. No debe emitirse una nueva orden si hay una reposición pendiente.
 \begin{lstlisting}
-process Comensal[i: 0..2]:          process Cocinero:
-  while true:                          while true:
-    s_send(PEDIR_RACION, Olla)           receive(REPONER, Olla)
-    Comer()                              Preparar(M)
-                                         send(OLLA_LLENA, Olla)
+process Comensal[i: 0..2]:
+  while true:
+    s_send(PEDIR_RACION, Olla)
+    Comer()
+
+process Cocinero:
+  while true:
+    receive(REPONER, Olla)
+    Preparar(M)
+    send(OLLA_LLENA, Olla)
 \end{lstlisting}
 Escribir los tres procesos y el \texttt{select} de \texttt{Olla}, distinguiendo una petición aceptada de la entrega
 efectiva de la ración. El cocinero permanece bloqueado mientras no se le necesite. Demostrar la ausencia de
@@ -367,9 +385,16 @@ Así se reintenta sin duplicar reposiciones.
 \section{Problema 68. Suma de valores en un anillo}
 
 \begin{ejercicio}[68]
-Hay $N\ge2$ procesos \texttt{P[0..N-1]}, enlazados en un anillo dirigido. \texttt{P[i]} envía a
+\textbf{Suma de valores en un anillo.} Hay $N\ge2$ procesos \texttt{P[0..N-1]}, enlazados en un anillo dirigido. \texttt{P[i]} envía a
 \texttt{P[(i+1) mod N]} y recibe de \texttt{P[(i-1+N) mod N]}. Cada proceso posee \texttt{mi\_valor}. En cada una de
 $N-1$ rondas recibe un valor originado en otro proceso, lo suma y lo reenvía en la ronda siguiente.
+\begin{center}\small
+\begin{tikzpicture}[>=Stealth]
+  \foreach \i in {0,...,4} \node[draw,circle,inner sep=2pt] (n\i) at (90-72*\i:1.3) {$P_\i$};
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0} \draw[->] (n\i) -- (n\j);
+\end{tikzpicture}\\
+Ejemplo: $N=5$
+\end{center}
 Escribir un programa SPMD que calcule la suma global en todos los procesos. Importante: con \texttt{s\_send}
 bloqueante, una ronda en la que todos ejecuten primero el envío puede interbloquearse. Proponer y justificar un
 protocolo sin interbloqueo: por ejemplo, alternancia de operaciones según el identificador para un anillo de tamaño
@@ -425,16 +450,21 @@ está sumado desde el principio, y lo contaría dos veces.
 \section{Problema 69. Problema de los fumadores}
 
 \begin{ejercicio}[69]
-Un estanquero dispone de papel, tabaco y cerillas; cada uno de tres fumadores dispone indefinidamente de uno de esos
+\textbf{Problema de los fumadores.} Un estanquero dispone de papel, tabaco y cerillas; cada uno de tres fumadores dispone indefinidamente de uno de esos
 ingredientes. El estanquero elige \texttt{i} y coloca los otros dos ingredientes sobre el mostrador. Solo el fumador
 \texttt{i} puede recogerlos. Una vez recogidos, el estanquero puede comenzar la siguiente ronda sin esperar a que
 termine de fumar.
 \begin{lstlisting}
-process Estanquero:                 process Fumador[i: 0..2]:
-  while true:                         while true:
-    i = ElegirFumador()  // 0..2        ...
-    ...                                 LiarCigarrillo()
-                                        Fumar()
+process Estanquero:
+  while true:
+    i = ElegirFumador()   // valor en 0..2
+    ...
+
+process Fumador[i: 0..2]:
+  while true:
+    ...
+    LiarCigarrillo()
+    Fumar()
 \end{lstlisting}
 Diseñar una solución con \texttt{send} asíncrono seguro y \texttt{receive} síncrono, indicando qué mensaje representa
 la disponibilidad de ingredientes y cuál confirma su retirada. Argumentar la exclusión mutua sobre el mostrador.
@@ -475,7 +505,7 @@ los otros dos fumadores sufrirían inanición aunque el protocolo de mensajes fu
 \section{Problema 70. Controlador que prohíbe exactamente 13 usuarios}
 
 \begin{ejercicio}[70]
-Un conjunto de $n$ clientes utiliza un recurso simultáneamente. El único estado prohibido es que haya exactamente 13
+\textbf{Controlador que prohíbe exactamente 13 usuarios.} Un conjunto de $n$ clientes utiliza un recurso simultáneamente. El único estado prohibido es que haya exactamente 13
 clientes utilizándolo. Cada cliente solicita una entrada, espera permiso, utiliza el recurso y comunica su salida,
 esperando confirmación.
 \begin{lstlisting}
@@ -529,7 +559,7 @@ unitarios y nunca conceder la entrada de 12 a 13) la solución es la de arriba.
 \section{Problema 71. Impresión condicionada de tres productores}
 
 \begin{ejercicio}[71]
-Tres productores \texttt{Productor[i]}, $i\in\{0,1,2\}$, envían repetidamente su dígito mediante
+\textbf{Impresión condicionada de tres productores.} Tres productores \texttt{Productor[i]}, $i\in\{0,1,2\}$, envían repetidamente su dígito mediante
 \texttt{s\_send(i,Impresor)}. El impresor acepta dígitos e imprime la secuencia, sometido a dos reglas:
 \begin{enumerate}[label=\alph*),itemsep=0pt]
   \item Al proyectar la secuencia sobre los dígitos 0 y 1, estos deben alternar; el primero puede ser cualquiera de
@@ -537,6 +567,11 @@ Tres productores \texttt{Productor[i]}, $i\in\{0,1,2\}$, envían repetidamente s
   \item Para todo prefijo de la secuencia, $n_0+n_1\le 2n_2$, donde $n_i$ es el número de apariciones aceptadas de
         $i$.
 \end{enumerate}
+\begin{lstlisting}
+process Productor[i: 0..2]:
+  while true:
+    s_send(i, Impresor)
+\end{lstlisting}
 Diseñar \texttt{Impresor} usando un \texttt{select} con guardas. Especificar el estado mínimo necesario y razonar por
 qué, inicialmente, solo es posible aceptar un 2. Determinar si la política de selección debe añadir justicia para
 impedir que un productor que cumple las guardas quede indefinidamente pospuesto.
@@ -587,10 +622,16 @@ hipótesis}.
 \section{Problema 72. Recepción y espera de inactividad}
 
 \begin{ejercicio}[72]
-$n$ emisores producen ráfagas de mensajes \texttt{send(dato,Receptor)}. El receptor atiende los mensajes
+\textbf{Recepción y espera de inactividad.} $n$ emisores producen ráfagas de mensajes \texttt{send(dato,Receptor)}. El receptor atiende los mensajes
 disponibles; si en el instante de tomar la decisión no hay mensajes aceptables pendientes, escribe «no hay mensajes,
 duermo», ejecuta \texttt{sleep\_for(10)} y vuelve a intentarlo. Se presupone un \texttt{select} que dispone de una
 rama \texttt{else} no bloqueante, ejecutada únicamente cuando ninguna comunicación está lista.
+\begin{lstlisting}
+process Emisor[i: 1..n]:
+  while true:
+    dato = Producir()
+    send(dato, Receptor)
+\end{lstlisting}
 Proponer un receptor con \texttt{select} y rama \texttt{else}. Compararlo con una recepción bloqueante y con una
 llamada \texttt{i\_receive}: explicar en qué condiciones una operación no bloqueante con \texttt{test(req)} también
 podría resolver el problema. Analizar la latencia adicional que puede introducir \texttt{sleep\_for(10)} y distinguir
@@ -642,8 +683,12 @@ tiempo límite, si la hubiera) el receptor despertaría en cuanto llegara el men
 \section{Problema 73. ¿Quién inició primero el envío?}
 
 \begin{ejercicio}[73]
-$N$ emisores ejecutan una única operación \texttt{s\_send(i,Receptor)}. El receptor debe anunciar qué emisor inició
+\textbf{¿Quién inició primero el envío?.} $N$ emisores ejecutan una única operación \texttt{s\_send(i,Receptor)}. El receptor debe anunciar qué emisor inició
 cronológicamente primero el envío, hacer que ese emisor termine y mantener pendientes a los restantes.
+\begin{lstlisting}
+process Emisor[i: 1..N]:
+  s_send(i, Receptor)
+\end{lstlisting}
 Razonar, para cada alternativa, si se puede cumplir exactamente la especificación con: (a) \texttt{receive};
 (b) \texttt{i\_receive} y \texttt{test}; (c) \texttt{select}. No confundir «primer envío iniciado» con «primera
 operación de recepción completada» ni con el primer mensaje que el receptor observa. Si la especificación original es
@@ -685,7 +730,7 @@ nadie ejecuta la recepción que concuerda con su envío síncrono.
 \section{Problema 74. Intercambio completo entre $N$ procesos}
 
 \begin{ejercicio}[74]
-Cada proceso \texttt{P[i]}, $i\in\{0,\dots,N-1\}$, produce $N-1$ caracteres y envía uno a cada uno de los otros
+\textbf{Intercambio completo entre $N$ procesos.} Cada proceso \texttt{P[i]}, $i\in\{0,\dots,N-1\}$, produce $N-1$ caracteres y envía uno a cada uno de los otros
 $N-1$ procesos. Debe imprimir exactamente una vez cada carácter recibido. No se exige un orden de impresión.
 \begin{enumerate}[label=\alph*),itemsep=0pt]
   \item Estudiar si una solución que hace todos los \texttt{s\_send} antes de iniciar cualquier recepción puede
@@ -741,7 +786,7 @@ $N-1$ y recibe $N-1$). Cada carácter se imprime exactamente una vez, porque se 
 \section{Problema 75. Orden de recepción frente a orden temporal de envío}
 
 \begin{ejercicio}[75]
-Modificar el intercambio completo del problema 74 para imponer un orden determinista de impresión, por ejemplo, según
+\textbf{Orden de recepción frente a orden temporal de envío.} Modificar el intercambio completo del problema 74 para imponer un orden determinista de impresión, por ejemplo, según
 el identificador del emisor, usando \texttt{select} con guardas o recepciones específicas. Explicar por qué esta
 solución no garantiza necesariamente el orden cronológico global en que distintos emisores comenzaron a ejecutar sus
 envíos. Indicar qué mecanismos adicionales harían falta para definir un orden total consistente con una política de
@@ -781,7 +826,7 @@ antes (es lo mismo que en el 73).
 \section{Problema 76. Intercambio de bloques de gran tamaño}
 
 \begin{ejercicio}[76]
-Sustituir los caracteres de los problemas 74–75 por bloques \texttt{TipoBloque} (por ejemplo, imágenes de varios
+\textbf{Intercambio de bloques de gran tamaño.} Sustituir los caracteres de los problemas 74–75 por bloques \texttt{TipoBloque} (por ejemplo, imágenes de varios
 megabytes). Cada proceso dispone de memoria para al menos $2N$ bloques. El sistema de mensajería tiene capacidad
 limitada, de modo que los \texttt{send} seguros podrían bloquearse bajo presión de memoria.
 \begin{enumerate}[label=\alph*),itemsep=0pt]

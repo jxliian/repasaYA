@@ -823,11 +823,10 @@ falsas cuando proceda.
 \addcontentsline{toc}{section}{V. Planificación de peticiones aperiódicas}
 
 \begin{tcolorbox}[colback=scdGray,colframe=scdBorderGray,arc=2pt]
-\small\textbf{Convenio de la sección (relación).} Los servidores atienden exclusivamente peticiones aperiódicas en
-FIFO, son expulsables, y se considera capacidad disponible inicial $C_s$. El servidor sondeante pierde el presupuesto
-restante cuando no tiene peticiones pendientes al ser despachado; el diferido lo conserva hasta su siguiente recarga
-periódica, sin acumulación entre periodos. Las recargas se efectúan en $0, T_s, 2T_s,\dots$ En los cronogramas,
-representar también el presupuesto disponible.
+\small En esta sección, los servidores atienden exclusivamente peticiones aperiódicas en FIFO, son expulsables, y se
+considera capacidad disponible inicial $C_s$. El servidor sondeante pierde el presupuesto restante cuando no tiene peticiones
+pendientes al ser despachado; el diferido lo conserva hasta su siguiente recarga periódica, sin acumulación entre periodos.
+Las recargas se efectúan en $0,T_s,2T_s,\dots$ En los cronogramas, representar también el presupuesto disponible.
 \end{tcolorbox}
 {\footnotesize En las figuras, la fila $c_s$ es el presupuesto que queda al final de cada unidad de tiempo.}
 
@@ -999,9 +998,10 @@ ilustra una secuencia.
 \addcontentsline{toc}{section}{VI. Ampliación: servidor esporádico}
 
 \begin{tcolorbox}[colback=scdGray,colframe=scdBorderGray,arc=2pt]
-\small\textbf{Convenio de la sección (relación).} Usar un servidor esporádico con presupuesto inicial $C_s$ y periodo
-$T_s$: cada unidad consumida en $[t,t+1)$ repone una unidad en $t+T_s$; no se acumula más de $C_s$. El servidor es
-expulsable, atiende FIFO y tiene prioridad fija asignada por RM.
+\small Estos ejercicios recuperan contenidos de la relación anterior que no se desarrollan en las transparencias actuales.
+Para resolverlos, usar un servidor esporádico con presupuesto inicial $C_s$ y periodo $T_s$: cada unidad consumida en
+$[t,t+1)$ repone una unidad en $t+T_s$; no se acumula más de $C_s$. Esta es una convención discreta de reposición para los
+ejercicios. El servidor es expulsable, atiende FIFO y tiene prioridad fija asignada por RM.
 \end{tcolorbox}
 
 \section{Problema 105}
