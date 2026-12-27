@@ -7,11 +7,11 @@ con todo lo de las presentaciones, los ejercicios bien resueltos y tests nuevos 
 la opción más larga», marcados como **generadosIA**.
 
 ## Cambios
-- **Teoría** (`relaciones/SCD/temas34/teoria_t34.tex` → `public/scd/teoria-temas-3-4-scd.pdf`, 26 págs.): las dos
+- **Teoría** (`relaciones/SCD/temas34/teoria_t34.tex` → `public/scd/teoria-temas-3-4-scd.pdf`, 27 págs.): las dos
   presentaciones en orden, con la diapositiva de cada apartado, caja «la idea en sencillo», claves de examen y
-  trampas de test, y un resumen de una página por tema. Contrastado con los apuntes de Ismael y el temario de Infomates.
+  trampas de test, y un resumen de una página por tema.
 - **Relaciones resueltas** (`relaciones_t34.tex`, `rel_t3.tex`, `rel_t4.tex` →
-  `public/scd/relaciones-temas-3-4-resueltas-scd.pdf`, 50 págs.): enunciados oficiales tal cual y solución de los 43
+  `public/scd/relaciones-temas-3-4-resueltas-scd.pdf`, 51 págs.): enunciados oficiales tal cual y solución de los 43
   problemas y las tres cuestiones de síntesis.
 - **Simulador** (`relaciones/SCD/temas34/str_sim.py`) y **figuras** (`gen_figuras.py` → `fig/*.tex`): prioridades fijas,
   EDF, LLF, búsqueda exhaustiva de planes de ejecutivo cíclico, análisis del tiempo de respuesta, protocolos de recursos
@@ -43,3 +43,25 @@ la opción más larga», marcados como **generadosIA**.
   fallos hasta 600), 4.44 (RMS falla en 7, EDF no) y 4.72 (J2 acaba en 9).
 - `npm run build`: 132 páginas, sin errores. Capturas del hub de SCD y del test generadosIA revisadas.
 - `npm run stats`: 33 PDF, 64 asignaturas, 82 bloques.
+
+## Iteración 2 (27/12/2026): contraste con Ismael y losdeldgiim y verificación propia
+La primera versión decía estar contrastada con esos apuntes y no lo estaba (solo se había mirado un índice). Hecho ahora:
+leídos enteros los Temas 3 y 4 de `Apuntes_isma.pdf` y, de `Temario_infomates.pdf`, los capítulos 3 y 4 y las relaciones
+5.3 y 5.4. **Criterio: si hay conflicto, mandan las diapositivas del profesor** (indicación del usuario).
+
+**Verificación** (`relaciones/SCD/temas34/verificar.py`): exploración de todos los entrelazamientos de los protocolos 64
+(con y sin FIN), 65, 66 (B = 1–3), 67 (M = 1–3), 68 (N = 2–6), 70 (a escala), 71 (secuencias legales hasta longitud 9) y 74
+(N = 2–4); revisión de las trazas de prioridades fijas y servidores con reglas independientes del simulador; EDF por el
+criterio de la demanda; y búsqueda de planes cíclicos con dos criterios. 69, 72, 73, 75, 76 y 77–80 y 93–98 se revisaron a mano.
+
+**Errores propios corregidos:**
+- 77: responsividad estaba definida como lo que es determinismo.
+- 81–83: se descartaban TS = 40, 25, 6 y 8 con un criterio (marco que empieza ya activada la tarea) que las diapositivas
+  no exigen. Se explican las dos lecturas y se mantiene el plan válido en ambas.
+- 96: las iteraciones no empezaban en w = C + B, como pide el enunciado (los resultados no cambian).
+- 98c: pasa a verdadera, con matiz.
+- 101 (y tablas de 103 y 105): J3 acaba en 32, no en 31 (τ1 se reactiva en 30); R3 = 15, media 14,67.
+- Teoría: el `else` del select entra con todas las guardas no ejecutables, no «cuando ninguna puede ejecutarse».
+- Tests: dos distractores que eran defendibles (periodos armónicos; PIP sin secciones anidadas) y la pregunta de TS = 40.
+
+Añadido: tabla de diferencias con esos apuntes al final de los dos PDF.

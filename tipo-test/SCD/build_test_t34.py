@@ -334,7 +334,7 @@ g(D, "En el servidor que suma números con un select y rama else, ¿cuándo term
    "cuando la primera suma llega a 100",
    "cuando no hay mensajes pendientes en ese instante",
    "nunca: la rama else solo se ejecuta si hay un error"],
-  "Diapositiva 3.46: los emisores envían continuamente, así que las guardas son ejecutables hasta que suma[i] ≥ 100 para todo i. Entonces todas las condiciones son falsas, se ejecuta else y continuar pasa a false.")
+  "Diapositiva 3.46: los emisores envían continuamente, así que las guardas son ejecutables hasta que suma[i] ≥ 100 para todo i. Entonces todas las condiciones son falsas, se ejecuta else y continuar pasa a false. Que no haya mensajes en un instante no basta: con guardas potencialmente ejecutables, el select espera.")
 
 g(D, "¿Qué sentencia permite a un servidor reaccionar a varios estímulos sin depender del orden temporal de envío?",
   "la espera selectiva (select)",
@@ -548,15 +548,15 @@ g(I, "En el diseño del ejecutivo cíclico, el ciclo secundario TS debe cumplir�
 g(I, "Tareas (C,T=D): (2,6), (2,8) y (3,12). ¿Qué candidatos a TS cumplen divisibilidad y cotas?",
   "3, 4 y 6",
   ["2, 3, 4 y 6", "solo 6", "3, 4, 6 y 8", "4, 6 y 12"],
-  "TM = 24. max C = 3 ≤ TS ≤ min D = 6 y TS divide a 24: 3, 4 y 6. Después hay que comprobar el plan: con estos datos solo TS = 4 tiene una asignación válida (problema 82).")
+  "TM = 24. max C = 3 ≤ TS ≤ min D = 6 y TS divide a 24: 3, 4 y 6. Después hay que comprobar el plan: TS = 4 funciona con marcos que empiezan ya activada la tarea; TS = 6 solo si la activación puede caer dentro del marco; TS = 3 no funciona (problema 82).")
 
-g(I, "Con TS = 40, un trabajo que se activa en 50 y vence en 100 no se puede planificar sin fragmentar porque…",
+g(I, "Con TS = 40, se exige que cada trabajo vaya en un marco que empiece con la tarea ya activada y acabe antes de su plazo. ¿Por qué no se puede colocar así uno que se activa en 50 y vence en 100?",
   "ningún marco de 40 cabe entero entre 50 y 100",
   ["su tiempo de cómputo es mayor que 40",
    "40 no es divisor del hiperperiodo",
    "el marco [40,80) empieza antes de su activación y no puede contenerlo",
    "40 supera el menor plazo del conjunto"],
-  "Los marcos son [0,40), [40,80), [80,120)… El primero que empieza en 50 o después es [80,120), que acaba en 120 > 100. Es el caso del problema 81 con τ2.")
+  "Los marcos son [0,40), [40,80), [80,120)… El primero que empieza en 50 o después es [80,120), que acaba en 120 > 100 (problema 81, τ2). Si solo se pidiera empezar después de activarse, cabría en [40,80) ejecutando desde 50.")
 
 g(I, "¿Cuál es una ventaja del ejecutivo cíclico según las diapositivas?",
   "no hacen falta semáforos ni monitores para los datos compartidos",
@@ -586,7 +586,7 @@ g(J, "RMS es óptimo entre los algoritmos de prioridades estáticas cuando…",
 
 g(J, "Un conjunto de 3 tareas tiene U = 0,80 bajo RMS. Con el test de Liu y Layland, se concluye que…",
   "el test no permite decidir",
-  ["no es planificable", "es planificable", "es planificable solo con EDF", "es planificable si los periodos son armónicos"],
+  ["no es planificable", "es planificable", "es planificable solo con EDF", "es planificable, pero con respuestas tardías"],
   "U0(3) = 0,7798 < 0,80: el test es suficiente pero no necesario, así que no concluye. Hay que aplicar el instante crítico o el cronograma. Solo U > 1 demuestra que no es planificable.")
 
 g(J, "La cota de Liu y Layland U0(N) cuando N tiende a infinito vale…",
@@ -694,7 +694,7 @@ g(K, "Con sección crítica no expulsable, el factor de bloqueo Bi de una tarea 
    "la sección más larga de las tareas que usan sus mismos recursos",
    "la suma de una sección por semáforo",
    "cero, porque nadie puede expulsarla"],
-  "Diapositiva 4.50: Bi = max_{j>i} (max_k Dur(s_jk)). Como mucho la bloquea una sección crítica, sea cual sea su recurso.")
+  "Diapositiva 4.50: Bi = max_{j>i} (max_k Dur(s_jk)). Como mucho la bloquea una sección crítica, sea cual sea su recurso, aunque las dos tareas no lo compartan.")
 
 g(K, "En el protocolo de herencia de prioridad, la prioridad efectiva de una tarea es…",
   "el mínimo entre la suya y la de las tareas que tiene bloqueadas",
@@ -738,7 +738,7 @@ g(K, "¿Qué afirmación sobre PIP y los protocolos de techo es correcta?",
   ["los dos previenen los interbloqueos",
    "PIP previene interbloqueos y los de techo no",
    "ninguno previene interbloqueos",
-   "PIP los previene si las secciones críticas no están anidadas"],
+   "PIP los previene, pero solo si hay más de dos tareas en el conjunto"],
   "Diapositiva 4.55: los protocolos de techo previenen los interbloqueos. Con PIP, dos tareas que cogen dos semáforos en orden inverso pueden interbloquearse (problema 97).")
 
 g(K, "Bajo PPP, ¿puede una tarea retrasarse por otra menos prioritaria con la que no comparte ningún recurso?",
@@ -954,7 +954,7 @@ o("La fluctuación (jitter) de una tarea se refiere a…",
 o("¿Qué propiedad define el determinismo en los STR?",
   "Poder predecir los tiempos de respuesta.",
   ["Interrupciones rápidas y eficientes.", "Asignación dinámica de prioridades.", "Acceso a recursos compartidos.", "Ejecutar tareas concurrentes."],
-  "Es una de las cuatro propiedades definitorias (diap. 4.2).")
+  "Es una de las cuatro propiedades definitorias (diap. 4.2). En concreto, poder determinar cuánto tarda una tarea en iniciarse; cuánto tarda en ejecutarse una vez atendida es la responsividad.")
 o("El modelo simple de tareas asume…",
   "Tareas periódicas con plazo igual a su periodo.",
   ["Dependencia entre todas las tareas.", "Exclusión mutua en tiempo real.", "Acceso concurrente a recursos compartidos.", "Activaciones dinámicas no predecibles."],
@@ -1054,7 +1054,7 @@ o("¿Qué es el hiperperiodo de un conjunto de tareas periódicas?",
 o("En una espera selectiva, si varias ramas con receive están habilitadas, según las diapositivas…",
   "Se ejecuta la que corresponde al send iniciado antes.",
   ["Se ejecuta una de ellas de forma no determinista.", "Se bloquea el proceso.", "Se ejecuta la última.", "Se ejecutan todas."],
-  "Revisada: es la regla 1 de la diapositiva 3.41. Ojo, la relación de problemas dice que su select no presupone ese orden. Si un enunciado no lo fija, la respuesta segura es la no determinista.")
+  "Regla 1 de la diapositiva 3.41, y en el test mandan las diapositivas. La relación de problemas avisa de que su select no presupone ese orden, pero eso es un convenio de esos ejercicios.")
 o("¿Qué algoritmo de planificación es óptimo en un monoprocesador con tareas expulsables?",
   "EDF",
   ["Round Robin", "FIFO", "DM", "RMS"],

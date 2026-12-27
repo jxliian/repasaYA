@@ -519,6 +519,10 @@ inicial, a \texttt{ocupacion < 12}.)
 restricción solo prohíbe el 13, y parecería que 14, 15\ldots\ están permitidos. Pero con incrementos unitarios desde
 0, el estado 13 funciona como una barrera, y el máximo que se puede alcanzar de verdad es \textbf{12}. Si se quisiera
 llegar a más de 13, harían falta entradas de dos en dos (pasar de 12 a 14 de golpe), lo que cambia el modelo.
+
+\emph{Otra versión.} En la relación antigua, que pedía «el máximo número de procesos», losdeldgiim retiene la petición
+que llevaría a 13 y la concede junto con la siguiente, así que salta de 12 a 14. Con el enunciado de 2026 (cambios
+unitarios y nunca conceder la entrada de 12 a 13) la solución es la de arriba.
 \end{solucion}
 
 % ------------------------------------------------------------------------------
@@ -606,6 +610,11 @@ process Receptor:
         sleep_for(10)
     end
 \end{lstlisting}
+\textbf{Ojo con el \texttt{else}.} En las diapositivas (3.46) entra cuando todas las guardas son \emph{no ejecutables}
+(condiciones falsas). Aquí las condiciones son siempre ciertas, y con ese \texttt{else} el receptor esperaría sin
+imprimir nada. El problema funciona porque el enunciado \emph{presupone} otro \texttt{else}: el que se ejecuta cuando
+ninguna comunicación está lista. Conviene decirlo en la respuesta.
+
 \textbf{Comparación.}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item \textbf{\texttt{receive} bloqueante} (\texttt{receive(dato, ANY)}): el receptor se queda suspendido hasta que
@@ -655,7 +664,8 @@ conocer ese orden. Solo ve comunicaciones que se completan.
   \item \textbf{(c) \texttt{select}.} La regla de las diapositivas («si hay guardas ejecutables con sentencia de
         entrada, se selecciona aquella cuyo \texttt{send} se inició antes») sí la cumpliría. Pero exige que el sistema
         conozca el instante de inicio de cada envío, y la relación dice expresamente que su \texttt{select} no
-        presupone ningún orden. \textbf{Solo con esa hipótesis adicional} se cumple la especificación.
+        presupone ningún orden. \textbf{Solo con esa hipótesis adicional} se cumple la especificación. (Si en el
+        examen se pregunta por el \texttt{select} \emph{de las diapositivas}, la respuesta es que \textbf{sí} es posible.)
 \end{itemize}
 \textbf{Versión implementable:} anunciar el emisor de la \emph{primera comunicación aceptada}.
 \begin{lstlisting}

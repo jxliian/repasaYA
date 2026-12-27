@@ -1,0 +1,30 @@
+% ==============================================================================
+\chapter*{Contraste con las soluciones de losdeldgiim}
+\addcontentsline{toc}{chapter}{Contraste con las soluciones de losdeldgiim}
+\markboth{Contraste}{Contraste}
+
+El temario de losdeldgiim resuelve una versión anterior de estas relaciones (sus ejercicios 5.3.1–5.3.14 y 5.4.1–5.4.18).
+Los apuntes de Ismael no traen problemas resueltos. \textbf{Coinciden con las de este documento} los problemas 64, 65, 66,
+67, 69, 76, 84–91 y el fallo de DM en el 92. En el resto hay diferencias:
+\begin{center}\small
+\begin{tabular}{p{1.1cm}p{6.2cm}p{7.2cm}}
+\toprule
+\textbf{Prob.} & \textbf{losdeldgiim} & \textbf{Aquí y por qué} \\ \midrule
+68 & El bucle va de 0 a $N-1$: da $N$ vueltas & $N-1$ rondas. Con $N$, cada proceso vuelve a sumar su propio valor (comprobado para $N=2,\dots,6$) \\
+70 & Junta dos peticiones y salta de 12 a 14 & Máximo 12: el enunciado de 2026 pide cambios unitarios \\
+71 & Guardas \texttt{cant0 < 2*cant2-1} y \texttt{cant1 < 2*cant2-1}, cada una por su lado; el primero solo puede ser un 1 & La regla limita la \emph{suma} $n_0+n_1$ y el primero puede ser cualquiera. Las guardas de aquí aceptan exactamente las secuencias legales (comprobadas todas hasta longitud 9) \\
+72 & Con \texttt{i\_receive} no se puede & Se puede con \texttt{test(req)}, que es lo que pregunta el enunciado nuevo \\
+73c & Con \texttt{select} sí se puede & Sí con la regla de las diapositivas; no con el convenio de la relación, que no presupone orden \\
+74a & Con \texttt{s\_send} es imposible & Es imposible si todos envían primero. Ordenando las parejas sí se puede (comprobado para $N=2,3,4$) \\
+75 & El \texttt{select} da el orden de inicio de los envíos & El enunciado nuevo pide explicar por qué no está garantizado \\
+81 & $T_S=40$ & $T_S=20$. El suyo también vale si la tarea puede activarse dentro del marco \\
+82 & $T_S=6$ & $T_S=4$. El suyo también vale, con la misma condición \\
+98 & Dan por verdadera la afirmación de que con PPP una tarea no empieza si no están libres todos sus recursos & Igual (apartado c), con el porqué \\
+99, 101 & Eligen $C_s=2$, $T_s=6$ & $U_s=0{,}333$ se pasa de la cota 0,3298. El mayor entero certificado es $C_s=1$ (aunque $C_s=2$ cumple por tiempo de respuesta) \\
+102 & Redondean $U_s$ a 0,25 & $0{,}2495$. Con $T_s=4$, redondear certificaría $C_s=1$, que no pasa \\
+\bottomrule
+\end{tabular}
+\end{center}
+Los problemas 77–80, 93–97, 100 y 103–106, y las cuestiones S1–S3, no están resueltos en esos apuntes (o solo planteados).
+Para ellos la comprobación es la de los programas \texttt{str\_sim.py} y \texttt{verificar.py} y las cuentas del
+desarrollo.

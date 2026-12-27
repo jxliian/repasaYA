@@ -487,7 +487,7 @@
         "cuando no hay mensajes pendientes en ese instante"
       ],
       "correct": 2,
-      "justification": "Diapositiva 3.46: los emisores envían continuamente, así que las guardas son ejecutables hasta que suma[i] ≥ 100 para todo i. Entonces todas las condiciones son falsas, se ejecuta else y continuar pasa a false."
+      "justification": "Diapositiva 3.46: los emisores envían continuamente, así que las guardas son ejecutables hasta que suma[i] ≥ 100 para todo i. Entonces todas las condiciones son falsas, se ejecuta else y continuar pasa a false. Que no haya mensajes en un instante no basta: con guardas potencialmente ejecutables, el select espera."
     },
     {
       "tema": "generadosIA · T3 · Servidores, guardas y select",
@@ -916,11 +916,11 @@
         "3, 4, 6 y 8"
       ],
       "correct": 3,
-      "justification": "TM = 24. max C = 3 ≤ TS ≤ min D = 6 y TS divide a 24: 3, 4 y 6. Después hay que comprobar el plan: con estos datos solo TS = 4 tiene una asignación válida (problema 82)."
+      "justification": "TM = 24. max C = 3 ≤ TS ≤ min D = 6 y TS divide a 24: 3, 4 y 6. Después hay que comprobar el plan: TS = 4 funciona con marcos que empiezan ya activada la tarea; TS = 6 solo si la activación puede caer dentro del marco; TS = 3 no funciona (problema 82)."
     },
     {
       "tema": "generadosIA · T4 · Ejecutivo cíclico",
-      "q": "Con TS = 40, un trabajo que se activa en 50 y vence en 100 no se puede planificar sin fragmentar porque…",
+      "q": "Con TS = 40, se exige que cada trabajo vaya en un marco que empiece con la tarea ya activada y acabe antes de su plazo. ¿Por qué no se puede colocar así uno que se activa en 50 y vence en 100?",
       "opts": [
         "ningún marco de 40 cabe entero entre 50 y 100",
         "40 no es divisor del hiperperiodo",
@@ -929,7 +929,7 @@
         "el marco [40,80) empieza antes de su activación y no puede contenerlo"
       ],
       "correct": 0,
-      "justification": "Los marcos son [0,40), [40,80), [80,120)… El primero que empieza en 50 o después es [80,120), que acaba en 120 > 100. Es el caso del problema 81 con τ2."
+      "justification": "Los marcos son [0,40), [40,80), [80,120)… El primero que empieza en 50 o después es [80,120), que acaba en 120 > 100 (problema 81, τ2). Si solo se pidiera empezar después de activarse, cabría en [40,80) ejecutando desde 50."
     },
     {
       "tema": "generadosIA · T4 · Ejecutivo cíclico",
@@ -991,7 +991,7 @@
         "no es planificable",
         "es planificable",
         "el test no permite decidir",
-        "es planificable si los periodos son armónicos"
+        "es planificable, pero con respuestas tardías"
       ],
       "correct": 3,
       "justification": "U0(3) = 0,7798 < 0,80: el test es suficiente pero no necesario, así que no concluye. Hay que aplicar el instante crítico o el cronograma. Solo U > 1 demuestra que no es planificable."
@@ -1202,7 +1202,7 @@
         "la sección crítica más larga de las tareas menos prioritarias"
       ],
       "correct": 4,
-      "justification": "Diapositiva 4.50: Bi = max_{j>i} (max_k Dur(s_jk)). Como mucho la bloquea una sección crítica, sea cual sea su recurso."
+      "justification": "Diapositiva 4.50: Bi = max_{j>i} (max_k Dur(s_jk)). Como mucho la bloquea una sección crítica, sea cual sea su recurso, aunque las dos tareas no lo compartan."
     },
     {
       "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
@@ -1277,7 +1277,7 @@
         "ninguno previene interbloqueos",
         "los protocolos de techo previenen interbloqueos; PIP no",
         "PIP previene interbloqueos y los de techo no",
-        "PIP los previene si las secciones críticas no están anidadas"
+        "PIP los previene, pero solo si hay más de dos tareas en el conjunto"
       ],
       "correct": 2,
       "justification": "Diapositiva 4.55: los protocolos de techo previenen los interbloqueos. Con PIP, dos tareas que cogen dos semáforos en orden inverso pueden interbloquearse (problema 97)."

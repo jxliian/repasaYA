@@ -357,7 +357,7 @@
         "Acceso a recursos compartidos."
       ],
       "correct": 2,
-      "justification": "Es una de las cuatro propiedades definitorias (diap. 4.2)."
+      "justification": "Es una de las cuatro propiedades definitorias (diap. 4.2). En concreto, poder determinar cuánto tarda una tarea en iniciarse; cuánto tarda en ejecutarse una vez atendida es la responsividad."
     },
     {
       "tema": "T3/T4 · Otros años (revisadas)",
@@ -682,7 +682,7 @@
         "Se ejecuta una de ellas de forma no determinista."
       ],
       "correct": 3,
-      "justification": "Revisada: es la regla 1 de la diapositiva 3.41. Ojo, la relación de problemas dice que su select no presupone ese orden. Si un enunciado no lo fija, la respuesta segura es la no determinista."
+      "justification": "Regla 1 de la diapositiva 3.41, y en el test mandan las diapositivas. La relación de problemas avisa de que su select no presupone ese orden, pero eso es un convenio de esos ejercicios."
     },
     {
       "tema": "T3/T4 · Otros años (revisadas)",

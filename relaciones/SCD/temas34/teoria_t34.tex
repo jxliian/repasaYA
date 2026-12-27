@@ -239,6 +239,9 @@ o receptor pueden \textbf{esperar ociosos} hasta que llegue el otro:
   \item si el emisor llega antes, espera en \texttt{send} hasta que el receptor ejecuta \texttt{receive};
   \item si llega antes el receptor, espera en \texttt{receive}.
 \end{itemize}
+\textbf{Riesgo de interbloqueo}: si P0 hace \texttt{send(P1); receive(P1)} y P1 hace \texttt{send(P0); receive(P0)}, los
+dos se quedan en su \texttt{send} esperando un \texttt{receive} que nadie ejecuta. Se arregla cambiando el orden en uno
+de ellos (problemas 68 y 74).
 \begin{idea}
 Como entregar un paquete en mano: el mensajero no se va hasta que tú lo coges, y si tú bajas antes, esperas en el
 portal.
@@ -544,8 +547,9 @@ Cuando el control llega al \texttt{select}, se clasifican las guardas y se aplic
         \texttt{select} espera. El error es cuando \textbf{todas las condiciones son falsas}.
   \item La selección no determinista pura es cuando hay ejecutables \textbf{sin} \texttt{receive}. Con
         \texttt{receive}, gana el \texttt{send} más antiguo.
-  \item La relación de problemas usa un \texttt{select} que \textbf{no presupone} ese orden ni justicia: si un
-        ejercicio necesita equidad, hay que suponerla expresamente.
+  \item \textbf{En el test vale la regla de las diapositivas}: gana el \texttt{send} iniciado antes. La relación de
+        problemas, en cambio, avisa de que su \texttt{select} \textbf{no presupone} ese orden ni justicia: en esos
+        ejercicios, si hace falta equidad, hay que suponerla expresamente.
 \end{itemize}
 \end{trampa}
 
@@ -557,6 +561,10 @@ Cuando el control llega al \texttt{select}, se clasifican las guardas y se aplic
         las alternativas fija su prioridad.
   \item Un \textbf{servidor} pone el \texttt{select} dentro de un \textbf{bucle}: en cada vuelta se reevalúan las
         guardas y se elige una.
+  \item En las guardas hay \texttt{receive}, pero \textbf{no \texttt{send}}: evaluar una guarda no debe cambiar el
+        estado del proceso ni bloquearlo. Por eso el consumidor \emph{pide} antes de recibir (3.43).
+  \item Para no caer en la regla 4, las condiciones deben cubrir \textbf{todos los casos} posibles (que siempre haya
+        alguna cierta) o hay que añadir un \texttt{else}.
 \end{itemize}
 
 \subsection{Ejemplo: productor-consumidor con búfer FIFO \diap{3.43}}
@@ -598,7 +606,9 @@ while continuar do begin
   end
 end
 \end{lstlisting}
-La rama \texttt{else} se ejecuta \textbf{cuando ninguna guarda puede ejecutarse}. Aquí, como los emisores envían
+La rama \texttt{else} se ejecuta \textbf{cuando todas las guardas son no ejecutables} (condiciones falsas): sustituye al
+error de la regla 4. Si hay potencialmente ejecutables, el \texttt{select} espera, no entra en el \texttt{else}. (El
+problema 72 presupone otro \texttt{else}, que entra cuando no hay ninguna comunicación lista.) Aquí, como los emisores envían
 continuamente, las guardas son siempre ejecutables hasta que todas las sumas llegan a 100. Entonces todas las
 condiciones son falsas, entra el \texttt{else} y el bucle termina (sin el \texttt{else} habría error, regla 4).
 
@@ -638,8 +648,13 @@ esas tres cosas define un STR.
 Un \textbf{STR} es aquel en el que la respuesta correcta a un cálculo no solo depende de que el programa haga lo que
 tiene que hacer, sino también de \textbf{cuándo} esté disponible el resultado.
 \end{tcolorbox}
-\textbf{Propiedades definitorias}: (1) \textbf{reactividad}, (2) \textbf{determinismo}, (3) \textbf{responsividad},
-(4) \textbf{confiabilidad}.
+\textbf{Propiedades definitorias} (las diapositivas solo las nombran; la explicación es de losdeldgiim):
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{Reactividad}: funciona interactuando continuamente con su entorno.
+  \item \textbf{Determinismo}: se puede determinar cuánto tarda una tarea en \emph{iniciarse}.
+  \item \textbf{Responsividad}: cuánto tarda la tarea en \emph{ejecutarse} una vez atendida la interrupción.
+  \item \textbf{Confiabilidad}: sigue funcionando sin que el servicio se degrade más allá de un límite, incluso con fallos.
+\end{enumerate}
 
 \textbf{Sistema operativo de tiempo real}: el que puede suministrar un nivel de servicio requerido \textbf{en un tiempo
 limitado y especificado a priori}.
@@ -832,8 +847,9 @@ Cada vuelta del \texttt{for} es un ciclo secundario (25 ms) y cada vuelta del \t
   \item \textbf{Plazo}: se recomienda $T_S\le\min_i D_i$.
 \end{enumerate}
 \[ \boxed{\;\max_i C_i\;\le\;T_S\;\le\;\min_i D_i\;} \]
-Con los candidatos, hay que \textbf{comprobar que existe un plan}: que cada activación quepa en un marco que empiece
-después de activarse y acabe antes de su plazo (problemas 81–83).
+Con los candidatos, hay que \textbf{comprobar que existe un plan}: que cada activación se ejecute entera en un marco, sin
+empezar antes de activarse ni acabar después de su plazo. Lo más seguro es que el marco entero caiga entre la activación y
+el plazo; los problemas 81–83 explican también la otra lectura.
 
 \subsection{Propiedades y problemas \diap{4.23--4.24}}
 \begin{center}\small
@@ -888,6 +904,8 @@ LLF (Least Laxity First) & prioridad al trabajo con \textbf{menos holgura}: el q
 \bottomrule
 \end{tabular}
 \end{center}
+
+Con el modelo simple ($D=T$), \textbf{RMS y DMS dan las mismas prioridades}. Con $D<T$ pueden ser distintas.
 
 \section{Cadencia monótona (RMS)}
 
@@ -1122,6 +1140,30 @@ $(C_s,T_s)$, así que vale el test RMS con $N+1$ tareas:
 El diferido \textbf{no} equivale a una tarea periódica (puede gastar dos presupuestos seguidos) y necesita su cota
 propia. El sondeante y el esporádico sí se analizan como una periódica más.
 \end{trampa}
+
+\section{Si estudias también con otros apuntes}
+Estos dos temas se han contrastado con los apuntes de Ismael Sallami y el temario de losdeldgiim. Coinciden en casi todo.
+Estas son las diferencias que he encontrado; \textbf{mandan las diapositivas de 2026}:
+\begin{center}\small
+\begin{tabular}{p{3.1cm}p{5.4cm}p{5.8cm}}
+\toprule
+\textbf{Punto} & \textbf{Lo que dicen esos apuntes} & \textbf{Lo correcto según las diapositivas} \\ \midrule
+Citas & Ismael: «operación NO bloqueante y sin búfer» & \textbf{Bloqueante} y sin búfer (3.14) \\
+Escalabilidad & Ismael: el SMP tiene «alta escalabilidad» & El inconveniente del multiprocesador es la \textbf{falta de escalabilidad} (3.6) \\
+Cuello de botella & losdeldgiim: el paralelismo no lo soluciona, solo acelera & Las diapositivas dicen que lo \textbf{resuelve} (3.4) \\
+Guarda ejecutable & losdeldgiim: el emisor «ya terminó de enviar» & Basta con que \textbf{haya iniciado} el \texttt{send} (3.40) \\
+Prioridad en RMS & Ismael: $T_i<T_j\Rightarrow P_i>P_j$, y máximos en PIP y PPP & Convenio $P=1$ máxima: $P_i<P_j$, con \textbf{mínimos} (4.35, 4.51, 4.56) \\
+Holgura & Ismael: $H=D-e$ & $H=D-C$, con el WCET (4.33) \\
+Bloqueo indirecto & Ismael: la de menor prioridad espera un recurso de una tercera & Una menos prioritaria retrasa a otra al ejecutar con \textbf{prioridad heredada} (4.53) \\
+$B_i$ no expulsable & losdeldgiim: solo secciones que comparten las dos tareas & \textbf{Cualquier} sección de una menos prioritaria (4.50) \\
+Cota de $T_S$ & losdeldgiim: $T_S\le\min T_i$ & $T_S\le\min D_i$ (4.22); con $D=T$ es lo mismo \\
+Servidor diferido & Ismael: escribe la forma asintótica como «equivalente» a la finita & La asintótica es \textbf{más conservadora} (4.65, 4.69) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Los apuntes de losdeldgiim definen además dos atributos que ya no salen en las diapositivas de 2026: la \emph{fluctuación
+absoluta} (máxima desviación del comienzo entre todas las activaciones) y el \emph{retraso} o \emph{lateness},
+$L=\max\{0,t_f-d\}$. Y no incluyen el análisis del servidor esporádico, que este año sí entra.
 
 \section{Tema 4 en una página}
 \begin{center}\small
