@@ -1,0 +1,9 @@
+{
+  "subject": "informatica/sistemas-concurrentes-y-distribuidos",
+  "type": "apuntes",
+  "group": "t34",
+  "title": "Teoría de los Temas 3 y 4 explicada desde cero (26 págs.)",
+  "description": "Paso de mensajes y tiempo real diapositiva a diapositiva: SPMD, semántica de send/receive, MPI, select y sus guardas, relojes y deriva, modelo de tareas, ejecutivo cíclico, RMS, EDF, inversión de prioridad (no expulsable, herencia y techo) y servidores de aperiódicas. Con la idea en sencillo, lo que cae en el examen y las trampas del test.",
+  "order": -20,
+  "pdf": "scd/teoria-temas-3-4-scd.pdf"
+}

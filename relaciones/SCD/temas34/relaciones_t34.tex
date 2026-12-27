@@ -1,0 +1,70 @@
+% ==============================================================================
+%  SCD · Relaciones de problemas de los Temas 3 y 4 resueltas (problemas 64–106)
+%  Fuentes: «GII-ADE-M. Relación de problemas. Tema 3. 18/11/2026» y
+%  «Relación de problemas. Tema 4. 1/12/2026», Prof. M. I. Capel (UGR).
+%  Los cronogramas de fig/ salen de gen_figuras.py (simulación, no a mano).
+%  Compilar: pdflatex relaciones_t34.tex (dos pasadas)
+% ==============================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+\input{../config/estilo}
+\usetikzlibrary{patterns}
+\usepackage{adjustbox}
+
+\renewcommand{\thesection}{\arabic{section}}
+\setcounter{secnumdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\textsf{\thepage}}
+\fancyhead[L]{\footnotesize\textsf{SCD · Relaciones 3 y 4 resueltas · problemas 64–106}}
+
+\lstset{language={},numbers=none,basicstyle=\ttfamily\small\color{black},
+  morekeywords={process,while,true,false,select,when,do,for,in,end,if,then,else,var,receive,send,s_send,i_send,i_receive,wait,waitall,test,integer,boolean,array,of,begin},
+  keywordstyle=\bfseries\color{scdPrimary}}
+
+\hypersetup{
+  pdftitle={SCD - Relaciones de los Temas 3 y 4 resueltas (problemas 64 a 106)},
+  pdfauthor={repasaYA - UGR},
+  pdfsubject={Sistemas Concurrentes y Distribuidos}
+}
+
+\definecolor{ideaBg}{RGB}{238,247,242}
+\newtcolorbox{idea}[1][La idea en sencillo]{enhanced,colback=ideaBg,colframe=scdGreen,boxrule=0.6pt,leftrule=3pt,arc=2pt,
+  title={\textsf{\textbf{#1}}},coltitle=scdGreen,colbacktitle=ideaBg,attach boxed title to top left={yshift=-1mm,xshift=3mm},
+  boxed title style={boxrule=0pt,colframe=ideaBg},top=8pt,bottom=6pt,breakable}
+\newcommand{\si}{\textcolor{scdGreen}{\textbf{Sí}}}
+\newcommand{\no}{\textcolor{scdRed}{\textbf{No}}}
+\newcommand{\figura}[2]{\begin{center}\adjustbox{max width=\linewidth}{\input{fig/#1}}\\[2pt]{\footnotesize #2}\end{center}}
+\newcommand{\leyenda}{\footnotesize Flechas azules hacia arriba: activaciones. Flechas rojas hacia abajo: plazos. Rayado: sección crítica.}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  {\Huge\bfseries\color{scdDarkBlue}\textsf{Sistemas Concurrentes y Distribuidos}}\\[0.6cm]
+  {\LARGE\bfseries\color{scdPrimary}\textsf{Relaciones de los Temas 3 y 4 resueltas}}\\[0.3cm]
+  {\Large\textsf{Paso de mensajes · Sistemas de tiempo real}}\\[0.2cm]
+  {\large\textsf{Problemas 64 a 106 y cuestiones de síntesis}}\\[1.2cm]
+  \begin{tcolorbox}[colback=scdLightAccent,colframe=scdAccent,arc=4pt,width=0.86\textwidth]
+  \small
+  \textbf{Enunciados.} Copiados de las relaciones oficiales: «Relación de problemas. Tema 3» (18/11/2026,
+  problemas 64–76 y S1–S3) y «Relación de problemas. Tema 4» (1/12/2026, problemas 77–106).\\[4pt]
+  \textbf{Soluciones.} Cada una explica primero la idea y después el desarrollo completo, con la conclusión
+  escrita como se pide en el examen. En el Tema 4, \textbf{todos los cronogramas y cifras se han obtenido con un
+  simulador} (prioridades fijas, EDF, LLF, ejecutivo cíclico, protocolos de recursos y servidores) y se han
+  contrastado con las cuentas a mano: no hay ningún dibujo hecho de memoria.\\[4pt]
+  \textbf{Convenios.} Los de cada relación (al principio de cada parte). En el Tema 4: $P=1$ es la máxima
+  prioridad, empates por menor índice, $D_i=T_i$ salvo que se diga otra cosa y terminar justo en el plazo es válido.
+  \end{tcolorbox}
+  \vfill
+  {\large\textsf{repasaYA · Universidad de Granada}}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\input{rel_t3}
+\input{rel_t4}
+
+\end{document}

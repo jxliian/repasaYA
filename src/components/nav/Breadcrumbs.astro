@@ -1,4 +1,5 @@
 ---
+import { lowerUi } from '../../lib/catalog';
 /**
  * Migas de pan. El último elemento va sin `href` y se marca como
  * página actual. Emite también JSON-LD para que Google pinte la
@@ -34,9 +35,9 @@ const jsonLd = {
       crumbs.map((c, i) => (
         <li>
           {c.href ? (
-            <a href={c.href}>{c.label.toLowerCase()}</a>
+            <a href={c.href}>{lowerUi(c.label)}</a>
           ) : (
-            <span aria-current="page">{c.label.toLowerCase()}</span>
+            <span aria-current="page">{lowerUi(c.label)}</span>
           )}
           {i < crumbs.length - 1 && (
             <span class="sep" aria-hidden="true">

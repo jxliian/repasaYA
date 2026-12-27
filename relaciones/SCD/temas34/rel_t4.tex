@@ -1,0 +1,1057 @@
+% ==============================================================================
+\chapter*{Tema 4 · Sistemas de tiempo real}
+\addcontentsline{toc}{chapter}{Tema 4 · Sistemas de tiempo real (problemas 77–106)}
+\markboth{Tema 4}{Tema 4}
+
+\begin{tcolorbox}[colback=scdGray,colframe=scdBorderGray,arc=2pt,title={\textsf{\textbf{Convenios generales (relación oficial)}}},coltitle=scdDarkBlue,colbacktitle=scdGray]
+\small
+Salvo indicación contraria, se considera un único procesador, tiempos en unidades enteras, activaciones iniciales
+simultáneas, tareas independientes, costes de planificación nulos y $D_i=T_i$. Los tiempos de cómputo son WCET. La
+planificación por prioridades es desplazante; $P=1$ representa la máxima prioridad. Los empates se resuelven por
+menor índice de tarea, salvo indicación expresa. Una finalización en el instante del plazo se considera válida. En
+los cronogramas deben indicarse activaciones, plazos, expulsiones, bloqueos (si procede) y tiempos ociosos.
+\end{tcolorbox}
+
+\begin{aviso}[las fórmulas que salen en esta relación]
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{ll}
+\toprule
+Utilización & $U=\sum_i C_i/T_i$ \quad (si $U>1$, nada es planificable en un procesador) \\
+Liu y Layland (RMS, $D=T$) & $U\le U_0(N)=N(2^{1/N}-1)$: suficiente, no necesaria \\
+Tiempo de respuesta & $w^{(q+1)}=C_i+B_i+\sum_{j<i}\lceil w^{(q)}/T_j\rceil C_j$, desde $w^{(0)}=C_i+B_i$ \\
+EDF con $D=T$ & planificable $\iff U\le1$ \\
+Ejecutivo cíclico & $T_M=\mathrm{mcm}(T_i)$, \; $T_S\mid T_M$, \; $\max C_i\le T_S\le\min D_i$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{aviso}
+
+% ==============================================================================
+\section*{I. Fundamentos, medida del tiempo y modelo de tareas}
+\addcontentsline{toc}{section}{I. Fundamentos, medida del tiempo y modelo de tareas}
+
+\section{Problema 77. Clasificación de aplicaciones}
+\begin{ejercicio}[77]
+Clasificar razonadamente como de misión crítica (hard), estricta (firm) o permisiva (soft) cada aplicación: control
+de frenado con plazo de seguridad obligatorio; cálculo de una cotización que se descarta al vencer su plazo;
+reproducción de audio con pérdida gradual de calidad por retardos. Explicar por qué un sistema rápido, interactivo o
+en línea no es necesariamente un STR. Relacionar reactividad, determinismo, responsividad y confiabilidad con un RTOS.
+\end{ejercicio}
+\begin{solucion}
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{p{4.2cm}p{2.6cm}p{7.4cm}}
+\toprule
+\textbf{Aplicación} & \textbf{Tipo} & \textbf{Por qué} \\ \midrule
+Control de frenado & \textbf{Misión crítica (hard)} & Incumplir el plazo una sola vez puede causar un accidente: el resultado tardío es un fallo grave. \\
+Cotización que se descarta & \textbf{Estricta (firm)} & Pasado el plazo, el resultado no vale nada y se tira, pero no provoca una catástrofe. \\
+Audio con pérdida gradual & \textbf{Permisiva (soft)} & Un retraso ocasional baja la calidad, pero el resultado sigue sirviendo. \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\textbf{Rápido, interactivo o en línea no es lo mismo que tiempo real.} Un STR es aquel en el que la respuesta
+correcta depende no solo de \emph{qué} se calcula, sino de \emph{cuándo} está disponible (diapositiva 4.2). Un sistema
+rápido puede ser muy veloz de media y aun así fallar un plazo. Uno interactivo o en línea responde al usuario, pero
+sin plazos garantizados.
+
+\textbf{Las cuatro propiedades y el RTOS} (que debe dar el servicio en un tiempo limitado y especificado a priori):
+\emph{reactividad} (responde a estímulos del entorno), \emph{determinismo} (tiempos de respuesta predecibles),
+\emph{responsividad} (tiempo acotado desde el evento hasta que empieza a atenderse) y \emph{confiabilidad} (sigue
+funcionando bien, con tolerancia a fallos, sobre todo en misión crítica).
+\end{solucion}
+
+\section{Problema 78. Relojes de 32 bits}
+\begin{ejercicio}[78]
+Un reloj consta de oscilador, contador sin signo de 32 bits y software. Para resoluciones de 100 ns, 10\,µs y 1 ms,
+calcular periodo de desbordamiento y rango máximo representable. Determinar el número mínimo de bits para medir 24 h
+con resolución de 1\,µs. Distinguir resolución, exactitud y precisión. Explicar por qué se emplea un reloj monótono
+para medir intervalos y UTC o GPST para referencias absolutas; distinguir GPST de UTC.
+\end{ejercicio}
+\begin{solucion}
+$T_{desb}=2^{32}\cdot\Delta t$, con $2^{32}=4.294.967.296$. El valor más alto que se puede representar es
+$(2^{32}-1)\Delta t$, prácticamente lo mismo.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$\Delta t$ & $T_{desb}=2^{32}\Delta t$ & Rango máximo $(2^{32}-1)\Delta t$ \\ \midrule
+100 ns & 429,50 s ($\approx$ 7,16 min) & 429,4967295 s \\
+10 µs & 42.949,67 s ($\approx$ 11,93 h) & 42.949,67295 s \\
+1 ms & 4.294.967,3 s ($\approx$ 49,71 días) & 4.294.967,295 s \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Bits para 24 h a 1\,µs:} $24\cdot3600\cdot10^6=8{,}64\cdot10^{10}$ ticks. Como $2^{36}\approx6{,}87\cdot10^{10}$
+se queda corto y $2^{37}\approx1{,}37\cdot10^{11}$ ya llega: \textbf{37 bits} ($\lceil\log_2 8{,}64\cdot10^{10}\rceil
+=\lceil36{,}33\rceil$).
+
+\textbf{Resolución, exactitud y precisión:}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Resolución}: el intervalo más pequeño que distingue el reloj ($\Delta t$).
+  \item \emph{Exactitud}: cuánto se parece la lectura al tiempo verdadero (UTC).
+  \item \emph{Precisión}: cuánto se parecen entre sí lecturas repetidas, o lo estable que es el reloj.
+\end{itemize}
+Un reloj puede tener una resolución muy fina y ser poco exacto.
+
+\textbf{Monótono frente a absoluto.} Para medir intervalos se usa un reloj \emph{monótono}, que nunca va hacia atrás:
+un reloj de pared puede saltar por ajustes o segundos intercalares, y un intervalo podría salir negativo. Para
+referencias absolutas («a las 14:00 UTC») hace falta una escala común: UTC o GPST.
+
+\textbf{GPST frente a UTC.} GPST es continua, \emph{sin segundos intercalares}, basada en los relojes atómicos del GPS,
+con origen a las 0 h UTC del 6 de enero de 1980. UTC sale del tiempo atómico internacional (IAT) añadiendo segundos
+intercalares cuando hace falta. Por eso GPST se adelanta respecto a UTC un número entero de segundos que crece con
+cada segundo intercalar.
+\end{solucion}
+
+\section{Problema 79. Deriva acumulativa}
+\begin{ejercicio}[79]
+Una tarea debe activarse cada 50 ms a partir de $t=0$. Sus cuatro primeras ejecuciones duran 12, 8, 15 y 10 ms.
+Comparar los cinco primeros instantes de activación si se emplea \texttt{sleep\_for(50ms)} después de cada ejecución
+o si se espera mediante \texttt{sleep\_until} a instantes absolutos separados 50 ms. Calcular la deriva acumulativa y
+escribir pseudocódigo de la segunda opción. Distinguir deriva y latencia de despertar; explicar cómo usar
+temporizadores de un disparo y periódicos y qué hacer si se supera un periodo.
+\end{ejercicio}
+\begin{solucion}
+Con \texttt{sleep\_for(50)}: siguiente $=$ activación $+$ ejecución $+$ 50. Con \texttt{sleep\_until}: siguiente
+$=$ instante absoluto anterior $+$ 50.
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+\toprule
+Activación & 1ª & 2ª & 3ª & 4ª & 5ª \\ \midrule
+\texttt{sleep\_for(50)} & 0 & $0+12+50=62$ & $62+8+50=120$ & $120+15+50=185$ & $185+10+50=245$ \\
+\texttt{sleep\_until} & 0 & 50 & 100 & 150 & 200 \\
+Deriva acumulada & 0 & 12 & 20 & 35 & 45 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+La deriva acumulada es la suma de los tiempos de ejecución: $12+8+15+10=45$ ms en la 5ª activación, y sigue
+creciendo sin límite.
+\begin{lstlisting}
+tarea Periodica():
+  T := 50 ms
+  siguiente := now()              { reloj monótono }
+  while true:
+    Accion()
+    siguiente := siguiente + T
+    sleep_until(siguiente)
+\end{lstlisting}
+\textbf{Deriva frente a latencia de despertar.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item La \emph{deriva acumulativa} es el error que se suma activación tras activación al usar retardos relativos.
+        Con \texttt{sleep\_until} desaparece, porque cada instante se calcula desde el anterior teórico.
+  \item La \emph{latencia de despertar} (deriva local) es el pequeño retraso entre el instante pedido y el despertar
+        real, por la resolución del reloj y la planificación. No se acumula: \texttt{sleep\_until} la corrige en la
+        siguiente vuelta.
+\end{itemize}
+\textbf{Temporizadores.} \emph{De un disparo}: se arma con el próximo instante absoluto en cada vuelta (equivale a
+\texttt{sleep\_until}). \emph{Periódico}: se programa una vez con periodo $T$ y el sistema lo dispara cada $T$, sin
+deriva acumulativa.
+
+\textbf{Si una ejecución supera el periodo}, \texttt{siguiente} ya está en el pasado y \texttt{sleep\_until} vuelve
+enseguida. Hay que decidir una política: registrarlo como plazo incumplido; o bien saltar las activaciones perdidas
+(\texttt{siguiente} se avanza hasta superar \texttt{now()}), o ejecutar las pendientes para recuperarlas. Lo que no se
+debe hacer es reiniciar \texttt{siguiente := now()}, porque eso reintroduce la deriva.
+\end{solucion}
+
+\section{Problema 80. Atributos temporales de una tarea}
+\begin{ejercicio}[80]
+Una tarea tiene $T=20$, $D=16$, $C=8$ y fase $\phi=3$. Sus primeras activaciones se ejecutan en los intervalos
+$[5,8)$, $[10,14)$ y $[27,30)$, $[32,36)$, respectivamente. Calcular $t_a,t_s,t_f,d,J,c,e,R,H$ (holgura inicial)
+para cada activación y $RJ$ entre ambas. Calcular la holgura dinámica en $t=11$ suponiendo el WCET. Indicar si se
+cumplen los plazos. Distinguir recursos activos y pasivos y clasificar como periódica, esporádica o aperiódica una
+secuencia de activaciones con periodo exacto, intervalo mínimo o sin restricción, respectivamente.
+\end{ejercicio}
+\begin{solucion}
+Activaciones en $t_a=\phi+kT$: 3 y 23. La primera se ejecuta en $[5,8)\cup[10,14)$ y la segunda en
+$[27,30)\cup[32,36)$.
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccccc}
+\toprule
+& $t_a$ & $t_s$ & $t_f$ & $d=t_a+D$ & $J=t_s-t_a$ & $c$ & $e=t_f-t_s$ & $R=t_f-t_a$ & $H=D-C$ \\ \midrule
+1ª & 3 & 5 & 14 & 19 & 2 & $3+4=7$ & 9 & 11 & 8 \\
+2ª & 23 & 27 & 36 & 39 & 4 & $3+4=7$ & 9 & 13 & 8 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $RJ=|J(2)-J(1)|=|4-2|=\mathbf{2}$.
+  \item Fíjate en que $c=7<C=8$: el WCET es una cota y la ejecución real puede ser menor. Y $e=9>c$, porque la tarea
+        estuvo expulsada en $[8,10)$ y en $[30,32)$.
+  \item \textbf{Holgura dinámica en $t=11$}: lleva ejecutado $[5,8)$ y $[10,11)$, es decir, 4 unidades. Con el WCET
+        le quedan $8-4=4$. Holgura $=d-t-C_{rest}=19-11-4=\mathbf{4}$.
+  \item \textbf{Plazos}: $14\le19$ y $36\le39$. \textbf{Se cumplen los dos.}
+\end{itemize}
+\textbf{Recursos:} \emph{activos}, los que ejecutan (procesador, red); \emph{pasivos}, los que se usan sin ejecutar
+(datos, memoria, discos). \textbf{Tipos de tarea:} periodo exacto $\to$ \emph{periódica}; intervalo mínimo entre
+activaciones $\to$ \emph{esporádica}; sin restricción $\to$ \emph{aperiódica}.
+\end{solucion}
+
+% ==============================================================================
+\section*{II. Ejecutivo cíclico}
+\addcontentsline{toc}{section}{II. Ejecutivo cíclico}
+
+\begin{aviso}[método para el ejecutivo cíclico]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item $T_M=\mathrm{mcm}(T_i)$.
+  \item Candidatos a $T_S$: divisores de $T_M$ con $\max C_i\le T_S\le\min D_i$ (diapositiva 4.22).
+  \item Para cada candidato, intentar \textbf{asignar cada trabajo} (cada activación) a un marco
+        $[kT_S,(k+1)T_S)$ que empiece en su activación o después y acabe en su plazo o antes, sin pasarse de $T_S$
+        de carga por marco. Si un trabajo no cabe entero en ningún marco de su ventana, el candidato se descarta.
+\end{enumerate}
+\end{aviso}
+
+\section{Problema 81}
+\begin{ejercicio}[81]
+Determinar si el conjunto siguiente admite un ejecutivo cíclico sin fragmentación. Calcular el hiperperiodo $T_M$,
+los candidatos a marco secundario $T_S$ aplicando divisibilidad y cotas de tamaño, y verificar para cada candidato si
+existe una asignación de trabajos a marcos que respete activaciones y plazos. Si existe, construir el plan; en otro
+caso justificar la imposibilidad.
+\begin{center}\small
+\begin{tabular}{cccc}\toprule Tarea & $C_i$ & $T_i$ & $D_i$\\\midrule $\tau_1$&10&40&40\\$\tau_2$&18&50&50\\$\tau_3$&10&200&200\\$\tau_4$&20&200&200\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$T_M=\mathrm{mcm}(40,50,200)=\mathbf{200}$. Cotas: $\max C=20\le T_S\le\min D=40$. Divisores de 200 en ese intervalo:
+\textbf{20, 25 y 40}. $U=0{,}25+0{,}36+0{,}05+0{,}10=0{,}76$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $T_S=40$: \no. El 2º trabajo de $\tau_2$ se activa en 50 y vence en 100. Los marcos empiezan en
+        0, 40, 80, 120\ldots: el primero que empieza después de 50 es $[80,120)$, que acaba en 120 $>$ 100.
+  \item $T_S=25$: \no. El 3º trabajo de $\tau_1$ (activo en 80, plazo 120) solo podría ir en $[100,125)$, que acaba
+        en 125 $>$ 120.
+  \item $T_S=20$: \si. 10 marcos. Los trabajos de $\tau_2$ (18) no pueden compartir marco con uno de $\tau_1$ (10),
+        porque $18+10>20$; $\tau_4$ (20) ocupa un marco entero. Plan encontrado:
+\end{itemize}
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{l*{10}{c}}
+\toprule
+Marco & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+Intervalo & [0,20) & [20,40) & [40,60) & [60,80) & [80,100) & [100,120) & [120,140) & [140,160) & [160,180) & [180,200) \\ \midrule
+Tareas & $\tau_1\tau_3$ & $\tau_2$ & $\tau_1$ & $\tau_2$ & $\tau_1$ & $\tau_2$ & $\tau_1$ & $\tau_4$ & $\tau_1$ & $\tau_2$ \\
+Carga & 20 & 18 & 10 & 18 & 10 & 18 & 10 & 20 & 10 & 18 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Cada trabajo está en un marco de su ventana. Por ejemplo, el 2º de $\tau_2$ (activo en 50, plazo 100) va en
+$[60,80)$, y el 4º (150, 200) en $[180,200)$. \textbf{Sí admite ejecutivo cíclico, con $T_S=20$.} Tiempo ocioso
+$200-152=48$.
+\figura{p81_ts20}{Plan con $T_S=20$ (líneas gruesas: fronteras de marco).}
+\end{solucion}
+
+\section{Problema 82}
+\begin{ejercicio}[82]
+Determinar si el siguiente conjunto es planificable mediante ejecutivo cíclico sin fragmentar las tareas. Obtener
+$T_M$, $T_S$, cronograma completo y pseudocódigo de implementación con espera absoluta. Justificar la exclusión mutua
+de los procedimientos y explicar qué cambios serían necesarios si se modificase un periodo.
+\begin{center}\small
+\begin{tabular}{cccc}\toprule Tarea & $C_i$ & $T_i$ & $D_i$\\\midrule $\tau_1$&2&6&6\\$\tau_2$&2&8&8\\$\tau_3$&3&12&12\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$T_M=\mathrm{mcm}(6,8,12)=\mathbf{24}$; $3\le T_S\le6$; divisores de 24: \textbf{3, 4, 6}. $U=1/3+1/4+1/4=0{,}833$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $T_S=6$: \no. El 2º trabajo de $\tau_2$ (activo en 8, plazo 16) solo podría ir en $[12,18)$, que acaba
+        después de 16.
+  \item $T_S=3$: \no. $\tau_3$ llena un marco entero ($C=3$) y $\tau_1$ y $\tau_2$ no caben juntas ($2+2>3$). No
+        existe ninguna asignación que respete los plazos (la búsqueda exhaustiva no encuentra ninguna).
+  \item $T_S=4$: \si. 6 marcos:
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+Marco & [0,4) & [4,8) & [8,12) & [12,16) & [16,20) & [20,24) \\ \midrule
+Tareas & $\tau_1\,\tau_2$ & $\tau_3$ & $\tau_1\,\tau_2$ & $\tau_1$ & $\tau_3$ & $\tau_1\,\tau_2$ \\
+Carga / ocioso & 4 / 0 & 3 / 1 & 4 / 0 & 2 / 2 & 3 / 1 & 4 / 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\figura{p82_ts4}{Ejecutivo cíclico con $T_M=24$ y $T_S=4$.}
+\begin{lstlisting}
+void EjecutivoCiclico():
+  const Ts = 4; const nciclos = 6
+  siguiente := clock::now()
+  while true:
+    for frame := 0 to nciclos-1:
+      switch frame:
+        case 0: T1(); T2(); break
+        case 1: T3(); break
+        case 2: T1(); T2(); break
+        case 3: T1(); break
+        case 4: T3(); break
+        case 5: T1(); T2(); break
+      siguiente := siguiente + Ts
+      sleep_until(siguiente)
+\end{lstlisting}
+\textbf{Exclusión mutua.} Las tareas son \emph{procedimientos} que se llaman uno detrás de otro en una única hebra. Dos
+procedimientos nunca se ejecutan a la vez, así que los datos compartidos no necesitan semáforos ni monitores
+(diapositiva 4.23).
+
+\textbf{Si cambia un periodo}, cambian $T_M$ y los candidatos a $T_S$, y hay que \emph{rehacer el plan entero}: es la
+principal desventaja del ejecutivo cíclico (4.24).
+\end{solucion}
+
+\section{Problema 83}
+\begin{ejercicio}[83]
+Diseñar un ejecutivo cíclico para las tareas siguientes, eligiendo un marco que satisfaga las restricciones del tema.
+Indicar la carga y el tiempo ocioso de cada marco. Comparar la solución con una planificación expulsiva y discutir la
+incorporación de una petición aperiódica de coste 3.
+\begin{center}\small
+\begin{tabular}{cccc}\toprule Tarea & $C_i$ & $T_i$ & $D_i$\\\midrule $\tau_1$&3&10&10\\$\tau_2$&2&10&10\\$\tau_3$&4&20&20\\$\tau_4$&5&40&40\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$T_M=40$, $5\le T_S\le10$; divisores de 40: \textbf{5, 8, 10}. $U=0{,}3+0{,}2+0{,}2+0{,}125=0{,}825$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $T_S=8$: \no. El 2º trabajo de $\tau_1$ (activo en 10, plazo 20) solo podría ir en $[16,24)$.
+  \item $T_S=10$: \si, \textbf{la elegida} (menos marcos y la carga cabe sin partir ninguna tarea).
+  \item $T_S=5$: también \si.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Marco ($T_S=10$) & [0,10) & [10,20) & [20,30) & [30,40) \\ \midrule
+Tareas & $\tau_1\,\tau_2\,\tau_3$ & $\tau_1\,\tau_2\,\tau_4$ & $\tau_1\,\tau_2\,\tau_3$ & $\tau_1\,\tau_2$ \\
+Carga / ocioso & 9 / 1 & 10 / 0 & 9 / 1 & 5 / 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\figura{p83_ts10}{Ejecutivo cíclico con $T_M=40$ y $T_S=10$.}
+Con $T_S=5$: marcos $\{\tau_1\tau_2\},\{\tau_3\},\{\tau_1\tau_2\},\{\tau_4\},\{\tau_1\tau_2\},\{\tau_3\},\{\tau_1\tau_2\},\{\,\}$, con cargas
+$5,4,5,5,5,4,5,0$.
+
+\textbf{Comparación con planificación expulsiva (RMS).} $U=0{,}825>U_0(4)=0{,}757$: Liu y Layland no concluye. Por
+tiempo de respuesta: $R_1=3$, $R_2=5$, $R_3=9$, $R_4=19$, todos dentro de su plazo, así que también es planificable
+con prioridades. La expulsiva no necesita construir el plan ni rehacerlo si cambia algo, pero sí un núcleo multitarea
+y exclusión mutua para los datos compartidos.
+
+\textbf{Petición aperiódica de coste 3.} En el ejecutivo cíclico solo cabe entera donde haya 3 unidades ociosas
+seguidas en un marco. Con $T_S=10$, eso solo ocurre en el último marco $[30,40)$ (5 libres). Si llega justo después
+de las 35, puede esperar hasta el siguiente ciclo principal: más de 40 unidades. Partirla en trozos de 1 en los
+huecos de los marcos 0 y 2 obligaría a fragmentarla. En planificación expulsiva se atendería en segundo plano o con un
+servidor (sección V), sin tocar el plan.
+\end{solucion}
+
+% ==============================================================================
+\section*{III. Planificación periódica por prioridades}
+\addcontentsline{toc}{section}{III. Planificación periódica por prioridades}
+
+\section{Problema 84}
+\begin{ejercicio}[84]
+Comprobar si el siguiente conjunto es planificable con RMS mediante el test de utilización de Liu y Layland.
+Explicar qué se puede concluir si no supera el test y qué diferencia existe entre condición necesaria y suficiente.
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Tarea & $C_i$ & $T_i$\\\midrule $\tau_1$&9&30\\$\tau_2$&10&40\\$\tau_3$&10&50\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$U=9/30+10/40+10/50=0{,}30+0{,}25+0{,}20=\mathbf{0{,}75}\le U_0(3)=3(2^{1/3}-1)=0{,}7798$. \textbf{Planificable con
+RMS}, sin necesidad de cronograma. (Comprobación: $R_1=9$, $R_2=19$, $R_3=29$.)
+
+\textbf{Si no lo superara}, no se podría concluir nada: el test es \emph{suficiente} (si se cumple, es planificable)
+pero \emph{no necesario} (hay conjuntos con $U>U_0$ que son planificables). Habría que hacer el análisis del instante
+crítico o el cronograma. El ejemplo de las diapositivas 4.40–4.41 (10/30, 10/40, 10/50, con $U=0{,}783$) no pasa el
+test y aun así es planificable.
+\end{solucion}
+
+\section{Problema 85}
+\begin{ejercicio}[85]
+Aplicar el test de utilización RMS al conjunto siguiente. Calcular el hiperperiodo, construir el cronograma y obtener
+los tiempos de respuesta de las primeras activaciones. Determinar la planificabilidad por el teorema del instante
+crítico.
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Tarea & $C_i$ & $T_i$\\\midrule $\tau_1$&10&40\\$\tau_2$&20&60\\$\tau_3$&20&80\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$U=0{,}25+0{,}333+0{,}25=\mathbf{0{,}833}>0{,}7798$: el test \textbf{no es concluyente}.
+$T_M=\mathrm{mcm}(40,60,80)=\mathbf{240}$.
+
+\textbf{Instante crítico} (todas activadas en 0, que es el peor caso):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $R_1=10$.
+  \item $R_2$: $w=20+\lceil w/40\rceil10$; con $w=30$, $20+10=30$. \textbf{$R_2=30\le60$}.
+  \item $R_3$: $w^{(0)}=20+10+20=50$; $w^{(1)}=20+\lceil50/40\rceil10+\lceil50/60\rceil20=20+20+20=60$;
+        $w^{(2)}=20+\lceil60/40\rceil10+\lceil60/60\rceil20=60$. \textbf{$R_3=60\le80$}.
+\end{itemize}
+Todas cumplen en su instante crítico: \textbf{planificable con RMS}. En el cronograma, $\tau_3$ empieza en 30, es
+expulsada en 40 por $\tau_1$ y termina en 60.
+\figura{p85}{RMS durante el hiperperiodo completo $[0,240)$.}
+\end{solucion}
+
+\section{Problema 86}
+\begin{ejercicio}[86]
+Comprobar la planificabilidad mediante RMS del siguiente conjunto, construir el cronograma de un hiperperiodo y
+calcular los tiempos de respuesta máximos. Distinguir interferencia de tareas más prioritarias y espera inicial.
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Tarea & $C_i$ & $T_i$\\\midrule $\tau_1$&20&60\\$\tau_2$&20&80\\$\tau_3$&20&120\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$U=1/3+1/4+1/6=\mathbf{0{,}75}\le0{,}7798$: \textbf{planificable con RMS} por Liu y Layland. $T_M=240$.
+
+\textbf{Tiempos de respuesta máximos} (en el instante crítico): $R_1=20$; $R_2=20+20=40$; $R_3$:
+$w=20+\lceil w/60\rceil20+\lceil w/80\rceil20$, con $w=60$, $20+20+20=60$, así que \textbf{$R_3=60$}.
+
+\textbf{Interferencia frente a espera inicial.} La \emph{espera inicial} (latencia $J$) es lo que tarda en
+\emph{empezar}: $\tau_3$ empieza en 40, $J_3=40$. La \emph{interferencia} es todo el tiempo que las más prioritarias le
+quitan desde la activación hasta el final: $R_3-C_3=40$. Aquí coinciden porque $\tau_3$ no vuelve a ser expulsada una
+vez empieza. Si lo fuera (como $\tau_3$ en el 85), la interferencia sería mayor que la espera inicial.
+\figura{p86}{RMS durante el hiperperiodo $[0,240)$.}
+\end{solucion}
+
+\section{Problema 87}
+\begin{ejercicio}[87]
+Determinar si el conjunto puede planificarse mediante RMS y EDF, utilizando los tests apropiados y construyendo los
+cronogramas hasta el hiperperiodo o hasta el primer incumplimiento. En RMS, $\tau_3$ tiene prioridad sobre $\tau_4$;
+en EDF, los empates se resuelven por menor índice.
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Tarea & $C_i$ & $T_i$\\\midrule $\tau_1$&1&5\\$\tau_2$&1&10\\$\tau_3$&2&20\\$\tau_4$&10&20\\$\tau_5$&7&100\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$U=0{,}2+0{,}1+0{,}1+0{,}5+0{,}07=\mathbf{0{,}97}$. $T_M=100$.
+
+\textbf{EDF}: $D=T$ y $U\le1$, luego \textbf{planificable} (condición necesaria y suficiente).
+
+\textbf{RMS}: $U_0(5)=5(2^{1/5}-1)=0{,}743<0{,}97$, así que el test no concluye. Instante crítico:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $R_1=1$, $R_2=2$, $R_3=1+1+2=4$.
+  \item $R_4$: $14\to17\to18\to18$. \textbf{$R_4=18\le20$}.
+  \item $R_5$: $21\to39\to43\to57\to61\to75\to78\to79\to79$. \textbf{$R_5=79\le100$}.
+\end{itemize}
+\textbf{También planificable con RMS}, a pesar de $U=0{,}97$: los periodos son casi armónicos (5, 10, 20, 100).
+\figura{p87_rms}{RMS en $[0,100)$. En este conjunto EDF produce exactamente el mismo cronograma.}
+Con estos datos EDF elige en cada instante la misma tarea que RMS (los plazos absolutos ordenan igual que los
+periodos y los empates se resuelven por índice), así que el cronograma es idéntico.
+\end{solucion}
+
+\section{Problema 88}
+\begin{ejercicio}[88]
+Decidir razonadamente si el siguiente conjunto puede planificarse en un monoprocesador usando un ejecutivo cíclico o
+algún algoritmo de prioridades estáticas o dinámicas. ¿Es necesario construir cronogramas para justificar la
+conclusión?
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Tarea & $C_i$ & $T_i$\\\midrule $\tau_1$&1&5\\$\tau_2$&1&10\\$\tau_3$&2&10\\$\tau_4$&11&20\\$\tau_5$&5&100\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$U=0{,}2+0{,}1+0{,}2+0{,}55+0{,}05=\mathbf{1{,}10}>1$. En un hiperperiodo de 100 hay que ejecutar 110 unidades de
+trabajo y solo hay 100 de procesador. \textbf{No es planificable con nada}: ni ejecutivo cíclico, ni RMS, ni EDF, ni
+ningún otro algoritmo. \textbf{No hace falta cronograma}: $U\le1$ es condición \emph{necesaria} en un monoprocesador.
+\end{solucion}
+
+\section{Problema 89}
+\begin{ejercicio}[89]
+Para el conjunto siguiente, aplicar prioridades RMS, dibujar el cronograma de las primeras activaciones hasta que se
+completen las tres (aunque se incumpla un plazo), y obtener $J_i,e_i,R_i$ para ellas. Contar cuántas activaciones de
+$\tau_1$ ejecutan dentro del intervalo de respuesta de $\tau_3$ y de $\tau_2$. Distinguir entre interferencia y número
+de expulsiones. Explicar por qué el test clásico de utilización RM no es directamente aplicable.
+\begin{center}\small
+\begin{tabular}{cccc}\toprule Tarea & $C_i$ & $T_i$ & $D_i$\\\midrule $\tau_1$&1&3&2\\$\tau_2$&3&6&5\\$\tau_3$&2&13&13\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+Prioridades RMS por periodo: $\tau_1$ (3) $>$ $\tau_2$ (6) $>$ $\tau_3$ (13).
+\figura{p89}{RMS hasta $t=13$. $\tau_2$ es expulsada en 3; $\tau_3$, en 6.}
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+Tarea (1ª act.) & $t_a$ & $t_s$ & $t_f$ & $J$ & $e$ & $R$ & ¿$R\le D$? \\ \midrule
+$\tau_1$ & 0 & 0 & 1 & 0 & 1 & 1 & $1\le2$ \si \\
+$\tau_2$ & 0 & 1 & 5 & 1 & 4 & 5 & $5\le5$ \si\ (justo) \\
+$\tau_3$ & 0 & 5 & 12 & 5 & 7 & 12 & $12\le13$ \si \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{En el intervalo de respuesta de $\tau_2$} $[0,5)$ ejecutan 2 activaciones de $\tau_1$ (en 0 y en 3).
+        Interferencia: $R_2-C_2=2$ unidades. Expulsiones de $\tau_2$: \textbf{1} (en $t=3$).
+  \item \textbf{En el de $\tau_3$} $[0,12)$ ejecutan 4 activaciones de $\tau_1$ (0, 3, 6, 9) y 2 de $\tau_2$ (0, 6).
+        Interferencia: $4\cdot1+2\cdot3=10=R_3-C_3$. Expulsiones de $\tau_3$: \textbf{1} (en $t=6$; vuelve en 11).
+\end{itemize}
+\textbf{Interferencia no es lo mismo que número de expulsiones.} La interferencia mide \emph{tiempo} robado (10
+unidades a $\tau_3$), y casi todo ocurre \emph{antes} de que $\tau_3$ empiece. Las expulsiones cuentan cuántas veces
+se la interrumpe ya empezada: solo 1.
+
+\textbf{Liu y Layland no sirve aquí}: supone $D_i=T_i$, y aquí $D_1<T_1$ y $D_2<T_2$. Además RMS deja de ser óptimo
+con $D<T$, y lo adecuado sería DM (que aquí da las mismas prioridades). Hay que usar el análisis del tiempo de
+respuesta.
+\end{solucion}
+
+\section{Problema 90}
+\begin{ejercicio}[90]
+Verificar la planificabilidad del siguiente conjunto mediante EDF. Calcular $U$ y dibujar el cronograma de un
+hiperperiodo. Indicar el plazo absoluto de cada trabajo que se ejecuta y justificar los cambios de prioridad.
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Tarea & $C_i$ & $T_i$\\\midrule $\tau_1$&1&4\\$\tau_2$&2&6\\$\tau_3$&3&8\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$U=1/4+1/3+3/8=\mathbf{0{,}958}\le1$ con $D=T$: \textbf{planificable con EDF}. $T_M=24$.
+\figura{p90}{EDF en $[0,24)$ (sin ningún incumplimiento).}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Intervalo & Ejecuta (plazo absoluto) & Por qué \\ \midrule
+$[0,1)$ & $\tau_1$ ($d=4$) & el plazo más cercano: 4 frente a 6 y 8 \\
+$[1,3)$ & $\tau_2$ ($d=6$) & \\
+$[3,4)$ & $\tau_3$ ($d=8$) & \\
+$[4,5)$ & $\tau_1$ ($d=8$) & empata con $\tau_3$ ($d=8$): menor índice \\
+$[5,7)$ & $\tau_3$ ($d=8$) & termina en 7 \\
+$[7,8)$ & $\tau_2$ ($d=12$) & \\
+$[8,9)$ & $\tau_1$ ($d=12$) & empata con $\tau_2$: menor índice; expulsa a $\tau_2$ \\
+$[9,10)$ & $\tau_2$ ($d=12$) & termina en 10 \\
+$[10,12)$ & $\tau_3$ ($d=16$) & \\
+$[12,13)$ & $\tau_1$ ($d=16$) & empata con $\tau_3$: menor índice \\
+$[13,14)$ & $\tau_3$ ($d=16$) & \\
+$[14,16)$ & $\tau_2$ ($d=18$) & \\
+$[16,17)$ & $\tau_1$ ($d=20$) & \\
+$[17,18)$ & $\tau_3$ ($d=24$) & \\
+$[18,20)$ & $\tau_2$ ($d=24$) & empata con $\tau_3$ ($d=24$): menor índice \\
+$[20,21)$ & $\tau_1$ ($d=24$) & empate a 24: menor índice \\
+$[21,23)$ & $\tau_3$ ($d=24$) & termina en 23; $[23,24)$ ocioso \\
+\bottomrule
+\end{tabular}
+\end{center}
+La prioridad \emph{no pertenece a la tarea}, sino a cada \emph{trabajo}: cuando $\tau_1$ se reactiva con un plazo
+absoluto mayor, puede quedar por detrás de un trabajo de $\tau_3$ que antes era menos urgente.
+\end{solucion}
+
+\section{Problema 91}
+\begin{ejercicio}[91]
+Verificar la planificabilidad del siguiente conjunto mediante EDF. Los plazos son menores que los periodos:
+justificar por qué $U\le1$ no es suficiente en este caso. Construir el cronograma de un hiperperiodo o hasta el
+primer incumplimiento; si se cumple todo el hiperperiodo, comprobar que el estado se repite al final.
+\begin{center}\small
+\begin{tabular}{cccc}\toprule Tarea & $C_i$ & $T_i$ & $D_i$\\\midrule $\tau_1$&2&6&5\\$\tau_2$&2&8&4\\$\tau_3$&4&12&8\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+$U=2/6+2/8+4/12=\mathbf{0{,}917}\le1$. Pero con $D<T$ el trabajo tiene que caber en $D$, no en $T$, y la demanda en un
+intervalo corto puede superar el tiempo disponible aunque $U\le1$. La densidad $\sum C_i/D_i=0{,}4+0{,}5+0{,}5=1{,}4>1$
+indica que no basta con $U$: \textbf{hay que comprobarlo con el cronograma}. $T_M=24$.
+\figura{p91}{EDF en $[0,24)$: ningún plazo se incumple.}
+\textbf{Se cumplen todos los plazos.} Trabajos: $\tau_2$ $[0,2)$ ($d=4$); $\tau_1$ $[2,4)$ ($d=5$); $\tau_3$
+$[4,8)$, termina justo en su plazo 8; $\tau_1$ $[8,10)$ ($d=11$); $\tau_2$ $[10,12)$, justo en $d=12$; $\tau_1$
+$[12,14)$ ($d=17$); $\tau_3$ $[14,16)\cup[18,20)$, justo en $d=20$; $\tau_2$ $[16,18)$ ($d=20$); $\tau_1$ $[20,22)$
+($d=23$).
+
+\textbf{El estado se repite.} En $t=24$ no queda ningún trabajo pendiente (el procesador está ocioso en
+$[22,24)$) y todas las tareas se vuelven a activar a la vez, igual que en $t=0$. El cronograma se repite
+indefinidamente: es planificable.
+\end{solucion}
+
+\section{Problema 92}
+\begin{ejercicio}[92]
+Resolver el ejercicio 91 mediante Deadline Monotonic (DM), asignando prioridades según los plazos relativos y
+utilizando el instante crítico para comprobar el cumplimiento de los plazos. Comparar con RMS y EDF. Explicar las
+ventajas de prioridades fijas durante una sobrecarga transitoria.
+\end{ejercicio}
+\begin{solucion}
+\textbf{Prioridades DM} (menor $D$, más prioridad): $\tau_2$ ($D=4$) $>$ $\tau_1$ ($D=5$) $>$ $\tau_3$ ($D=8$).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $R_{\tau_2}=2\le4$.
+  \item $R_{\tau_1}=2+\lceil w/8\rceil2=4\le5$.
+  \item $R_{\tau_3}$: $w^{(0)}=4+2+2=8$; $w^{(1)}=4+\lceil8/8\rceil2+\lceil8/6\rceil2=4+2+4=10>8$. \textbf{No cumple.}
+\end{itemize}
+\figura{p92_dm}{DM: el primer trabajo de $\tau_3$ termina en 12 y su plazo era 8.}
+\textbf{DM no lo planifica} ($\tau_3$ incumple en $t=8$). \textbf{RMS} (por periodo: $\tau_1$, $\tau_2$, $\tau_3$)
+tampoco: $\tau_3$ vuelve a acabar en 12. \textbf{EDF sí} (problema 91): es óptimo en monoprocesador y aprovecha que los
+plazos absolutos cambian de orden en cada activación.
+
+\textbf{Ventaja de las prioridades fijas en sobrecarga} (diapositiva 4.43): se sabe de antemano \emph{quién} va a
+fallar, que son las menos prioritarias. Con EDF, en sobrecarga puede fallar cualquier trabajo, incluso en cadena
+(efecto dominó), y el comportamiento es menos predecible.
+\end{solucion}
+
+\section{Problema 93}
+\begin{ejercicio}[93]
+Tres trabajos aperiódicos independientes se activan en 0, 1, 2 y tienen, respectivamente, costes 3, 2, 2 y plazos
+absolutos 7, 5, 8. Construir los cronogramas EDF y LLF. En LLF, reevaluar en cada unidad de tiempo la holgura
+$d-t-C_{restante}$; mantener el trabajo en curso si empata y, en otro caso, elegir el menor índice. Comparar tiempos
+de respuesta y número de expulsiones. ¿Qué significa una holgura negativa?
+\end{ejercicio}
+\begin{solucion}
+\textbf{EDF.} En 0 solo está $J_1$. En 1 llega $J_2$ ($d=5<7$) y expulsa a $J_1$. $J_2$ termina en 3, $J_1$ en 5 y
+$J_3$ en 7.
+\figura{p93_edf}{EDF.}
+\textbf{LLF} (holgura $=d-t-C_{rest}$ de los trabajos activos en cada instante):
+\begin{center}\small
+\begin{tabular}{cccc|c}
+\toprule
+$t$ & $J_1$ & $J_2$ & $J_3$ & Ejecuta \\ \midrule
+0 & $7-0-3=4$ & -- & -- & $J_1$ \\
+1 & $7-1-2=4$ & $5-1-2=2$ & -- & $J_2$ (expulsa a $J_1$) \\
+2 & $7-2-2=3$ & $5-2-1=2$ & $8-2-2=4$ & $J_2$ \\
+3 & $7-3-2=2$ & -- & $8-3-2=3$ & $J_1$ \\
+4 & $7-4-1=2$ & -- & $8-4-2=2$ & $J_1$ (empate: sigue el que está en curso) \\
+5 & -- & -- & $8-5-2=1$ & $J_3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\figura{p93_llf}{LLF: en este caso coincide con EDF.}
+\begin{center}\small
+\begin{tabular}{lccc|cc}
+\toprule
+& $R_1$ & $R_2$ & $R_3$ & media & expulsiones \\ \midrule
+EDF & 5 & 2 & 5 & 4 & 1 \\
+LLF & 5 & 2 & 5 & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Coinciden en este caso. En general, LLF reevalúa en cada instante y suele producir \emph{más} expulsiones que EDF (si
+la holgura de dos trabajos se va cruzando, se alternan). Por eso el enunciado fija que, con empate, siga el trabajo
+en curso.
+
+\textbf{Holgura negativa}: $d-t-C_{rest}<0$ significa que, aunque el trabajo tuviera el procesador para él solo desde
+ya, \emph{terminaría después de su plazo}. Ese plazo ya es imposible de cumplir.
+\end{solucion}
+
+% ==============================================================================
+\section*{IV. Recursos compartidos e inversión de prioridad}
+\addcontentsline{toc}{section}{IV. Recursos compartidos e inversión de prioridad}
+
+\section{Problema 94}
+\begin{ejercicio}[94]
+Tres trabajos $\tau_1,\tau_2,\tau_3$ con prioridades nominales 1, 2, 3 se activan en $t=2,3,0$, respectivamente.
+$\tau_3$ ejecuta 1 unidad no crítica, adquiere $x$ y ejecuta 4 unidades en sección crítica; después libera $x$ y
+ejecuta 1 unidad. $\tau_1$ solicita $x$ al comenzar, lo utiliza durante 1 unidad y después ejecuta 1 unidad no
+crítica. $\tau_2$ ejecuta 3 unidades sin usar recursos. Dibujar los cronogramas sin protocolo, con sección crítica no
+expulsable, PIP y PPP (techo inmediato). En empate de prioridad efectiva se mantiene la tarea en ejecución. Calcular
+los tiempos de respuesta y bloqueo de $\tau_1$; explicar la inversión de prioridad y los cambios de prioridad
+efectiva.
+\end{ejercicio}
+\begin{solucion}[sin protocolo]
+$\tau_3$ coge $x$ en 1. En 2 llega $\tau_1$, que expulsa a $\tau_3$, pide $x$ y se bloquea. Vuelve $\tau_3$. En 3
+llega $\tau_2$, que expulsa a $\tau_3$ (que tiene $x$) y ejecuta 3 unidades: \textbf{inversión de prioridad},
+porque $\tau_1$ (la más prioritaria) espera a $\tau_2$, que ni siquiera usa $x$. $\tau_3$ termina su sección en 8 y
+$\tau_1$ entra en 8 y acaba en 10.
+\figura{p94_none}{Sin protocolo. \leyenda}
+$R_1=10-2=\mathbf{8}$; bloqueo de $\tau_1$: de 2 a 8, \textbf{6 unidades} (3 de ellas por $\tau_2$, que es justo la
+inversión). $R_2=3$, $R_3=11$.
+\end{solucion}
+\begin{solucion}[sección crítica no expulsable, PIP y PPP]
+Los tres protocolos dan \textbf{el mismo cronograma} en este caso. Lo que cambia es \emph{por qué} no se expulsa a
+$\tau_3$:
+\figura{p94_pip}{PIP (y también sección no expulsable y PPP). \leyenda}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{No expulsable}: de 1 a 5 $\tau_3$ ejecuta su sección con la prioridad máxima del sistema. Ni
+        $\tau_1$ ni $\tau_2$ pueden expulsarla.
+  \item \textbf{PIP}: en 1 $\tau_3$ sigue con prioridad 3. En 2 $\tau_1$ pide $x$ y se bloquea, y $\tau_3$ \emph{hereda}
+        la prioridad 1. En 3, $\tau_2$ (prioridad 2) ya no puede expulsarla. En 5 $\tau_3$ libera $x$ y vuelve a 3.
+  \item \textbf{PPP}: $\mathrm{Techo}(x)=\min(P_1,P_3)=1$. En 1, al coger $x$, $\tau_3$ sube \emph{inmediatamente} a
+        1, aunque nadie la espere aún. En 2, $\tau_1$ (prioridad 1) empata y, por el convenio, sigue la que está
+        ejecutando: $\tau_1$ ni siquiera llega a empezar. En 5 $\tau_3$ baja a 3.
+\end{itemize}
+\textbf{En los tres:} $\tau_1$ ejecuta en $[5,7)$. $R_1=7-2=\mathbf{5}$, bloqueo $5-2=\mathbf{3}$ (lo que le quedaba a
+$\tau_3$ de sección crítica). $R_2=10-3=7$, $R_3=11$. El bloqueo de $\tau_1$ baja de 6 a 3: desaparece la parte
+debida a $\tau_2$.
+\end{solucion}
+
+\section{Problema 95}
+\begin{ejercicio}[95]
+Se conocen las duraciones máximas $Dur_{j,k}$ de las secciones críticas indicadas en la tabla. El guion indica que la
+tarea no utiliza el recurso. Las tareas están ordenadas por prioridad nominal ($P_i=i$); no hay autosuspensiones y
+las secciones no están anidadas. Calcular los techos de todos los recursos, identificar las secciones
+potencialmente bloqueantes para cada tarea y calcular $B_i$ para sección crítica no expulsable, PIP (cotas $B_i^l$ y
+$B_i^s$) y PPP. Indicar el número máximo de bloqueos según las cotas del tema. Identificar un posible bloqueo sin
+recurso compartido directamente.
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule Tarea & $P_i$ & $x$ & $y$ & $z$\\\midrule $\tau_1$&1&1&1&--\\$\tau_2$&2&--&2&--\\$\tau_3$&3&3&--&2\\$\tau_4$&4&4&5&6\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+\textbf{Techos} (la prioridad más alta de quien lo usa): $\mathrm{Techo}(x)=\min(1,3,4)=\mathbf{1}$,
+$\mathrm{Techo}(y)=\min(1,2,4)=\mathbf{1}$, $\mathrm{Techo}(z)=\min(3,4)=\mathbf{3}$.
+
+\textbf{Potencialmente bloqueante para $\tau_i$}: una sección de una tarea \emph{menos prioritaria} sobre un recurso
+con $\mathrm{Techo}\le P_i$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\tau_1$ ($P=1$; recursos con techo $\le1$: $x$, $y$): $\tau_2$:$y$=2; $\tau_3$:$x$=3; $\tau_4$:$x$=4, $y$=5.
+  \item $\tau_2$ ($P=2$; también $x$, $y$): $\tau_3$:$x$=3; $\tau_4$:$x$=4, $y$=5. $\tau_2$ \textbf{no usa $x$} y aun
+        así puede bloquearla.
+  \item $\tau_3$ ($P=3$; $x$, $y$, $z$): $\tau_4$:$x$=4, $y$=5, $z$=6.
+  \item $\tau_4$: nadie por debajo, $B_4=0$.
+\end{itemize}
+\textbf{Cotas:}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{No expulsable}: la sección más larga de cualquier tarea menos prioritaria, sea cual sea el recurso.
+  \item \emph{PIP}: $B_i^l=\sum_{j>i}\max_k$ (una por tarea) y $B_i^s=\sum_k\max_{j>i}$ (una por semáforo), con
+        $B_i=\min(B_i^l,B_i^s)$.
+  \item \emph{PPP}: la sección potencialmente bloqueante más larga.
+\end{itemize}
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccc}
+\toprule
+& No expulsable & $B_i^l$ & $B_i^s$ & \textbf{PIP} & \textbf{PPP} & nº bloqueos PIP $\le\min(M,N)$ & nº PPP \\ \midrule
+$\tau_1$ & 6 & $2+3+5=10$ & $4+5=9$ & 9 & 5 & $\min(2,3)=2$ & 1 \\
+$\tau_2$ & 6 & $3+5=8$ & $4+5=9$ & 8 & 5 & $\min(2,2)=2$ & 1 \\
+$\tau_3$ & 6 & 6 & $4+5+6=15$ & 6 & 6 & $\min(3,1)=1$ & 1 \\
+$\tau_4$ & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Con no expulsable, $\tau_1$ y $\tau_2$ pueden esperar la sección $z$ de $\tau_4$ (6), aunque no tengan nada que ver
+con $z$.
+
+\textbf{Bloqueo sin recurso compartido:} $\tau_2$ no usa $x$. Si $\tau_3$ tiene $x$ y $\tau_1$ lo pide, con PIP
+$\tau_3$ hereda la prioridad 1 y $\tau_2$ queda bloqueada (\emph{bloqueo indirecto}). Con PPP basta que $\tau_3$ coja
+$x$: sube a 1 y retrasa a $\tau_2$ aunque $\tau_1$ ni haya llegado. Con no expulsable, cualquier sección de una tarea
+menos prioritaria retrasa a todas.
+\end{solucion}
+
+\section{Problema 96}
+\begin{ejercicio}[96]
+Usar las cotas de bloqueo del ejercicio 95 para analizar las tareas periódicas siguientes. Los costes incluyen las
+secciones críticas, y cada recurso indicado se usa una vez por activación. Para cada protocolo, calcular una cota
+del tiempo de respuesta mediante la recurrencia proporcionada, comenzando en $w_i^{(0)}=C_i+B_i$ y deteniéndose si
+converge o supera $D_i$:
+\[ w_i^{(q+1)}=C_i+B_i+\sum_{j<i}\left\lceil \frac{w_i^{(q)}}{T_j}\right\rceil C_j . \]
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Tarea & $C_i$ & $T_i$\\\midrule $\tau_1$&3&12\\$\tau_2$&4&20\\$\tau_3$&6&40\\$\tau_4$&16&80\\\bottomrule\end{tabular}
+\end{center}
+Interpretar el incumplimiento de una cota conservadora sin confundirlo con una demostración de incumplimiento real.
+Comparar los tres protocolos.
+\end{ejercicio}
+\begin{solucion}
+$U=0{,}25+0{,}2+0{,}15+0{,}2=0{,}8$. Con los $B_i$ del 95:
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+& No expulsable ($B=6,6,6,0$) & PIP ($B=9,8,6,0$) & PPP ($B=5,5,6,0$) \\ \midrule
+$\tau_1$ ($D=12$) & $9$ \;\si & $12$ \;\si\ (justo) & $8$ \;\si \\
+$\tau_2$ ($D=20$) & $13\to16\to16$ \;\si & $15\to18\to18$ \;\si & $12$ \;\si \\
+$\tau_3$ ($D=40$) & $19\to22\to26\to29\to29$ \;\si & igual: 29 \;\si & igual: 29 \;\si \\
+$\tau_4$ ($D=80$) & $29\to39\to42\to52\to55\to55$ \;\si & igual: 55 \;\si & igual: 55 \;\si \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\textbf{Los tres protocolos cumplen las cotas}: el conjunto es planificable con cualquiera de ellos. PPP da las cotas
+más bajas para las tareas prioritarias ($R_1=8$, $R_2=12$) porque limita el bloqueo a \emph{una} sección. PIP da las
+peores (puede sumar un bloqueo por cada recurso o tarea; $R_1$ llega justo a 12). $\tau_3$ y $\tau_4$ salen igual en
+los tres ($B_3=6$, $B_4=0$).
+
+\textbf{Interpretar un incumplimiento de la cota.} Si alguna $w$ superase $D$, solo significaría que \emph{no se ha
+podido demostrar} que cumple. La cota suma el peor bloqueo posible y la peor interferencia, aunque quizá no puedan
+darse a la vez. No demuestra que exista una ejecución real que falle: para eso haría falta un contraejemplo concreto.
+\end{solucion}
+
+\section{Problema 97}
+\begin{ejercicio}[97]
+Dos tareas comparten dos semáforos $x,y$. La de menor prioridad adquiere primero $x$ y luego $y$; la de mayor
+prioridad los adquiere en orden contrario. Construir una secuencia que produzca interbloqueo bajo PIP. Explicar por
+qué el protocolo de techo inmediato evita esa situación en el modelo clásico y cómo se actualiza la prioridad efectiva
+al liberar recursos anidados. Indicar las hipótesis necesarias.
+\end{ejercicio}
+\begin{solucion}
+Sean $\tau_H$ (alta) y $\tau_L$ (baja). \textbf{Secuencia con PIP:}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item $\tau_L$ ejecuta y adquiere $x$.
+  \item Se activa $\tau_H$, expulsa a $\tau_L$ y adquiere $y$ (está libre).
+  \item $\tau_H$ pide $x$, que tiene $\tau_L$: se bloquea. $\tau_L$ hereda la prioridad de $\tau_H$ y continúa.
+  \item $\tau_L$ pide $y$, que tiene $\tau_H$: se bloquea.
+\end{enumerate}
+Cada una espera un recurso que tiene la otra: \textbf{interbloqueo}. La herencia de prioridad no lo evita, porque solo
+cambia quién ejecuta, no el orden de adquisición.
+
+\textbf{Con PPP (techo inmediato)}: $\mathrm{Techo}(x)=\mathrm{Techo}(y)=P_H$. En el paso 1, al coger $x$, $\tau_L$ sube
+de inmediato a $P_H$. Cuando se activa $\tau_H$, \emph{no puede expulsarla} (misma prioridad, sigue la que ejecuta).
+$\tau_L$ coge $y$, usa los dos, los libera y solo entonces $\tau_H$ ejecuta y los encuentra libres. El ciclo de espera
+no puede formarse.
+
+\textbf{Liberación de recursos anidados}: al soltar un semáforo, la prioridad dinámica se recalcula con los que todavía
+tiene, $P_i^{din}=\min(\{P_i\}\cup\{\mathrm{Techo}(S_k):S_k\in S_i(t)\})$. Si suelta $y$ y aún tiene $x$, sigue con
+$\mathrm{Techo}(x)$; al soltar $x$, vuelve a su prioridad nominal.
+
+\textbf{Hipótesis}: monoprocesador; prioridades fijas; techos calculados de antemano (se conocen todos los recursos que
+usa cada tarea); las tareas no se autosuspenden dentro de una sección crítica; las secciones están bien anidadas.
+\end{solucion}
+
+\section{Problema 98}
+\begin{ejercicio}[98]
+Indicar razonadamente si son verdaderas o falsas las afirmaciones siguientes; aportar un contraejemplo para las
+falsas cuando proceda.
+\begin{enumerate}[label=\alph*),itemsep=0pt]
+  \item En PIP la prioridad efectiva sólo puede depender de tareas que esperan directamente por un recurso de la tarea
+        propietaria.
+  \item Con PPP se eleva la prioridad efectiva al adquirir un recurso, incluso si ninguna tarea espera todavía por él.
+  \item PPP exige que todos los recursos que una tarea utilizará estén libres antes de su primera ejecución.
+  \item Una tarea nunca puede retrasarse por otra de menor prioridad bajo PPP, si no comparten recursos directamente.
+  \item Bajo las hipótesis clásicas, PPP acota a uno los bloqueos causados por tareas de menor prioridad.
+  \item El protocolo original de techo siempre produce tiempos de respuesta estrictamente menores que PIP para todas
+        las tareas.
+  \item PIP evita por sí solo todos los interbloqueos.
+\end{enumerate}
+\end{ejercicio}
+\begin{solucion}
+\begin{enumerate}[label=\alph*),leftmargin=*,itemsep=2pt]
+  \item \textbf{Falsa.} La herencia es transitiva. Contraejemplo: $\tau_3$ tiene $y$; $\tau_2$ tiene $x$ y espera
+        $y$; $\tau_1$ espera $x$. $\tau_2$ hereda $P_1$, y por tanto $\tau_3$ (que bloquea a $\tau_2$) también hereda
+        $P_1$, aunque $\tau_1$ no espere directamente ningún recurso de $\tau_3$.
+  \item \textbf{Verdadera.} Es lo que la hace «inmediata»: la prioridad sube al techo en el momento de adquirir
+        (diapositiva 4.56, paso 3), haya o no alguien esperando.
+  \item \textbf{Falsa como requisito.} PPP no exige nada antes de empezar. Es al revés: en monoprocesador y sin
+        autosuspensiones, es una \emph{consecuencia}. Cuando una tarea consigue empezar, ninguna menos prioritaria
+        tiene un recurso con techo igual o superior al suyo, porque si lo tuviera estaría ejecutando con esa
+        prioridad. Por eso nunca se bloquea una vez ha empezado.
+  \item \textbf{Falsa.} La diapositiva 4.58 lo dice: puede haber bloqueo aunque no accedan a recursos comunes.
+        Contraejemplo: en el 95, $\tau_3$ coge $x$ (techo 1) y retrasa a $\tau_2$, que no usa $x$.
+  \item \textbf{Verdadera}: como máximo un bloqueo, de duración la sección potencialmente bloqueante más larga.
+  \item \textbf{Falsa.} Las \emph{cotas} de PPP son menores o iguales, no siempre estrictamente menores, y no para
+        todas las tareas en cada ejecución. En el 94 dan exactamente lo mismo. Además, PPP puede retrasar a una tarea
+        intermedia que con PIP no se habría retrasado (al subir de prioridad antes de que nadie espere).
+  \item \textbf{Falsa.} Contraejemplo: el problema 97.
+\end{enumerate}
+\end{solucion}
+
+% ==============================================================================
+\section*{V. Planificación de peticiones aperiódicas}
+\addcontentsline{toc}{section}{V. Planificación de peticiones aperiódicas}
+
+\begin{tcolorbox}[colback=scdGray,colframe=scdBorderGray,arc=2pt]
+\small\textbf{Convenio de la sección (relación).} Los servidores atienden exclusivamente peticiones aperiódicas en
+FIFO, son expulsables, y se considera capacidad disponible inicial $C_s$. El servidor sondeante pierde el presupuesto
+restante cuando no tiene peticiones pendientes al ser despachado; el diferido lo conserva hasta su siguiente recarga
+periódica, sin acumulación entre periodos. Las recargas se efectúan en $0, T_s, 2T_s,\dots$ En los cronogramas,
+representar también el presupuesto disponible.
+\end{tcolorbox}
+{\footnotesize En las figuras, la fila $c_s$ es el presupuesto que queda al final de cada unidad de tiempo.}
+
+\section{Problema 99}
+\begin{ejercicio}[99]
+Dadas las tareas periódicas $\tau_1:(C,T)=(1,5)$ y $\tau_2:(2,8)$, calcular la utilización máxima garantizada por el
+test de Liu y Layland para un servidor sondeante con prioridad intermedia. Fijar $T_s=6$ y determinar el mayor $C_s$
+entero certificado por el test. Diferenciar la cota suficiente del máximo real alcanzable.
+\end{ejercicio}
+\begin{solucion}
+El sondeante se trata como una tarea periódica más ($C_s,T_s$), así que son $N+1=3$ tareas:
+\[
+\frac15+\frac28+\frac{C_s}{T_s}\le 3(2^{1/3}-1)=0{,}7798 \;\Rightarrow\; U_s\le0{,}7798-0{,}45=\mathbf{0{,}3298}.
+\]
+Con $T_s=6$: $C_s\le6\cdot0{,}3298=1{,}979$, luego \textbf{$C_s=1$} es el mayor entero certificado. Con $T_s=6$ el
+servidor tiene periodo entre 5 y 8: prioridad intermedia, que es justo la que le daría RMS.
+
+\textbf{Máximo real (tiempo de respuesta, prioridades $\tau_1>S>\tau_2$):}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $C_s=2$: $R_S=2+1=3\le6$, y $R_2$: $5\to5\le8$. \si.
+  \item $C_s=3$: $R_S=4$, y $R_2$: $6\to7\to10>8$. \no.
+\end{itemize}
+El máximo real es $C_s=\mathbf{2}$ ($U=0{,}783>0{,}7798$). El test de utilización, al ser solo suficiente, se queda
+en 1.
+\end{solucion}
+
+\section{Problema 100. Servicio en segundo plano}
+\begin{ejercicio}[100]
+Con las tareas del ejercicio 99, considerar las peticiones siguientes. Construir un cronograma de 0 a 24 mediante
+servicio en segundo plano (prioridad inferior a todas las periódicas). Calcular los tiempos de respuesta individuales,
+medio y máximo.
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Petición & $t_a$ & $C$\\\midrule $J_1$&2&2\\$J_2$&7&2\\$J_3$&17&1\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+\figura{p100_bg}{Segundo plano: las peticiones solo usan los huecos que dejan las periódicas.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $J_1$: llega en 2, pero $\tau_2$ ejecuta en $[1,3)$; entra en $[3,5)$. \textbf{$R_1=3$}.
+  \item $J_2$: llega en 7, $[7,8)$; $\tau_2$ en $[8,10)$ y $\tau_1$ en $[10,11)$; acaba en $[11,12)$. \textbf{$R_2=5$}.
+  \item $J_3$: llega en 17, $\tau_2$ en $[16,18)$; entra en $[18,19)$. \textbf{$R_3=2$}.
+\end{itemize}
+Media $=(3+5+2)/3=\mathbf{3{,}33}$; máximo $=\mathbf{5}$. Con una carga periódica baja ($U_p=0{,}45$) hay muchos
+huecos, y el segundo plano resulta muy rápido. Su problema es que no ofrece ninguna garantía si la carga sube.
+\end{solucion}
+
+\section{Problema 101. Servidor sondeante}
+\begin{ejercicio}[101]
+Resolver el ejercicio 100 mediante servidor sondeante de prioridad intermedia con $T_s=6$, $C_s=1$. Marcar sondeos,
+capacidad perdida y peticiones atendidas. Si alguna petición no termina antes de 24, prolongar el cronograma hasta su
+finalización. Comparar con el segundo plano.
+\end{ejercicio}
+\begin{solucion}
+\figura{p101_poll}{Sondeante ($T_s=6$, $C_s=1$, prioridad entre $\tau_1$ y $\tau_2$), prolongado hasta 31.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $t=0$: recarga a 1, pero ejecuta $\tau_1$. $t=1$: se despacha el servidor, \textbf{no hay peticiones}
+        y \textbf{pierde la capacidad}. $J_1$ llega en 2 y tiene que esperar.
+  \item $t=6$: recarga; atiende 1 unidad de $J_1$. $t=12$: la otra unidad; \textbf{$J_1$ acaba en 13} ($R_1=11$).
+  \item $t=18$ y $t=24$: atiende $J_2$, que acaba en 25 ($R_2=18$). $t=30$: $J_3$, que acaba en 31 ($R_3=14$).
+\end{itemize}
+Media $=14{,}33$; máximo $=18$. \textbf{Mucho peor que el segundo plano} en este caso. Con $C_s=1$ cada petición de
+coste 2 necesita dos periodos del servidor, y la capacidad perdida en $t=1$ (sondeo sin peticiones) hace que $J_1$,
+que llega justo después, espere al siguiente periodo. Las periódicas cumplen todos sus plazos.
+\end{solucion}
+
+\section{Problema 102. Cotas del servidor diferido}
+\begin{ejercicio}[102]
+Para las tareas del ejercicio 99, calcular la utilización máxima del servidor diferido de máxima prioridad certificada
+por la cota finita del tema (con $N=2$) y por su versión asintótica:
+\[
+U_p\le N\left[\left(\frac{U_s+2}{2U_s+1}\right)^{1/N}-1\right],\qquad U_p\le\ln\left(\frac{U_s+2}{2U_s+1}\right).
+\]
+Despejar $U_s$ en ambos casos y, para $T_s=4$, obtener el mayor presupuesto entero certificado por cada test
+(admitiendo cero). Explicar por qué no se puede aplicar sin justificación esta cota a un servidor de prioridad
+intermedia y por qué las dos expresiones no son equivalentes para $N$ finito.
+\end{ejercicio}
+\begin{solucion}
+$U_p=0{,}45$. Sea $K=\frac{U_s+2}{2U_s+1}$. Despejando $U_s$ de $K$: $\;U_s=\frac{2-K}{2K-1}$. Como $K$ decrece al
+crecer $U_s$, el máximo $U_s$ corresponde al mínimo $K$ que exige cada cota.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Finita ($N=2$):} $0{,}45\le2(K^{1/2}-1)\Rightarrow K\ge(1{,}225)^2=1{,}500625$. Entonces
+        $U_s\le\frac{2-1{,}500625}{2\cdot1{,}500625-1}=\mathbf{0{,}2495}$. Con $T_s=4$: $C_s\le0{,}998$, luego
+        \textbf{$C_s=0$}.
+  \item \textbf{Asintótica:} $0{,}45\le\ln K\Rightarrow K\ge e^{0{,}45}=1{,}568312$. Entonces
+        $U_s\le\frac{2-1{,}568312}{2\cdot1{,}568312-1}=\mathbf{0{,}2020}$. Con $T_s=4$: $C_s\le0{,}808$, luego
+        \textbf{$C_s=0$}.
+\end{itemize}
+Ninguno de los dos tests certifica ni una unidad de presupuesto con $T_s=4$ (la finita se queda a un 0,2\,\% de
+certificar $C_s=1$).
+
+\textbf{Prioridad intermedia.} La cota se dedujo para el servidor \emph{con máxima prioridad} y para la configuración
+crítica $T_s<T_1<\dots<T_N<2T_1$ (diapositivas 4.66–4.68). Con prioridad intermedia, el peor caso es distinto: el
+servidor ya no interfiere con las que están por encima y sí puede hacer más daño a las de debajo. No se puede usar la
+fórmula sin rehacer el análisis.
+
+\textbf{Finita frente a asintótica.} $N(K^{1/N}-1)$ decrece con $N$ y tiende a $\ln K$ (diapositiva 4.69). Para $N$
+finito, $N(K^{1/N}-1)>\ln K$: la asintótica es una cota \emph{más conservadora}, válida para cualquier $N$, pero que
+certifica menos utilización.
+\end{solucion}
+
+\section{Problema 103. Servidor diferido de prioridad intermedia}
+\begin{ejercicio}[103]
+Resolver el ejercicio 100 mediante servidor diferido de prioridad intermedia con $T_s=6$, $C_s=1$. Comparar los
+tiempos de respuesta de las peticiones y la evolución del presupuesto con el sondeante. Comprobar los plazos
+periódicos del cronograma, sin interpretar la simulación de esa secuencia como garantía universal. Explicar mediante
+un ejemplo cómo puede un servidor diferido consumir dos presupuestos en torno a una frontera de recarga.
+\end{ejercicio}
+\begin{solucion}
+\figura{p103_def}{Diferido ($T_s=6$, $C_s=1$, prioridad intermedia), hasta 25.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item El presupuesto de $[0,6)$ \textbf{se conserva} aunque en $t=1$ no haya peticiones. $J_1$ llega en 2 y se
+        atiende enseguida (expulsa a $\tau_2$). La segunda unidad, tras la recarga de 6: \textbf{$J_1$ acaba en 7}
+        ($R_1=5$).
+  \item $J_2$ (llega en 7) se atiende en 12 y 18: acaba en 19 ($R_2=12$). $J_3$ (17), en 24: acaba en 25
+        ($R_3=8$).
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{lccc|cc}
+\toprule
+& $R_1$ & $R_2$ & $R_3$ & media & máx. \\ \midrule
+Segundo plano & 3 & 5 & 2 & 3,33 & 5 \\
+Sondeante & 11 & 18 & 14 & 14,33 & 18 \\
+Diferido & 5 & 12 & 8 & 8,33 & 12 \\
+\bottomrule
+\end{tabular}
+\end{center}
+El diferido mejora mucho al sondeante porque no pierde la capacidad cuando no hay peticiones. Las periódicas cumplen
+todos sus plazos en este cronograma. Pero esto es \emph{una} secuencia concreta, no una garantía para cualquier
+llegada de peticiones: la garantía la da (o no) el test de planificabilidad.
+
+\textbf{Dos presupuestos seguidos.} Supón una petición de coste 2 que llega en $t=5$ con el presupuesto entero.
+Consume 1 en $[5,6)$, se recarga en 6 y consume otra en $[6,7)$: \textbf{2 unidades en un intervalo de 2}, cuando una
+tarea periódica $(1,6)$ nunca daría más de 1 seguida. Por eso el diferido \emph{no} se puede tratar como una tarea
+periódica más y necesita su propia cota (problema 102).
+\end{solucion}
+
+\section{Problema 104. Diferido de máxima prioridad}
+\begin{ejercicio}[104]
+Un servidor diferido de máxima prioridad posee $T_s=4$, $C_s=1$. Las tareas periódicas tienen $(C,T)=(1,5),(2,10)$.
+Aplicar la cota finita y asintótica de utilización. Dibujar el cronograma hasta $t=20$ si llegan peticiones de coste 1
+en $t=3,4,9,10,15$. Explicar el efecto de las recargas sobre la interferencia y si el test garantiza los plazos de las
+periódicas para cualquier secuencia de peticiones.
+\end{ejercicio}
+\begin{solucion}
+$U_p=0{,}2+0{,}2=0{,}4$; $U_s=0{,}25$; $K=\frac{2{,}25}{1{,}5}=1{,}5$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Finita ($N=2$): $2(\sqrt{1{,}5}-1)=\mathbf{0{,}4495}\ge0{,}4$. \si.
+  \item Asintótica: $\ln1{,}5=\mathbf{0{,}4055}\ge0{,}4$. \si.
+\end{itemize}
+\figura{p104_def}{Diferido de máxima prioridad ($T_s=4$, $C_s=1$).}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $J_1$ (3) usa el presupuesto de $[0,4)$. Se recarga en 4 y $J_2$ (4) lo usa \emph{seguido}: dos unidades
+        consecutivas $[3,5)$ en torno a la frontera.
+  \item $J_3$ (9) lo usa en $[9,10)$. $J_4$ (10) ya no tiene presupuesto hasta 12: acaba en 13.
+  \item $J_5$ (15) espera a la recarga de 16: acaba en 17.
+\end{itemize}
+Respuestas: 1, 1, 1, 3 y 2. Todas las periódicas cumplen.
+
+\textbf{Efecto de las recargas.} Como el diferido guarda su presupuesto y se recarga en fronteras fijas, puede gastar
+el final de un periodo y el principio del siguiente seguidos, y meter más interferencia de golpe que una tarea
+$(C_s,T_s)$. La cota del tema ya tiene en cuenta ese peor caso. Por eso, \textbf{si se cumple, garantiza los plazos de
+las periódicas para cualquier secuencia de peticiones} (bajo las hipótesis del modelo). El cronograma de arriba solo
+ilustra una secuencia.
+\end{solucion}
+
+% ==============================================================================
+\section*{VI. Ampliación: servidor esporádico}
+\addcontentsline{toc}{section}{VI. Ampliación: servidor esporádico}
+
+\begin{tcolorbox}[colback=scdGray,colframe=scdBorderGray,arc=2pt]
+\small\textbf{Convenio de la sección (relación).} Usar un servidor esporádico con presupuesto inicial $C_s$ y periodo
+$T_s$: cada unidad consumida en $[t,t+1)$ repone una unidad en $t+T_s$; no se acumula más de $C_s$. El servidor es
+expulsable, atiende FIFO y tiene prioridad fija asignada por RM.
+\end{tcolorbox}
+
+\section{Problema 105}
+\begin{ejercicio}[105]
+Calcular la utilización máxima certificada para un servidor esporádico mediante el test RM de la relación anterior,
+modelándolo a efectos del test como una tarea periódica de coste $C_s$ y periodo $T_s$ con interferencia acotada por
+la de dicha tarea. Usar los datos del ejercicio 99; distinguir entre presupuesto certificado y máximo real. Resolver
+después el ejercicio 100 con $T_s=6$, $C_s=1$ y comparar con los servidores sondeante y diferido.
+\end{ejercicio}
+\begin{solucion}
+El esporádico \emph{sí} equivale a una tarea periódica $(C_s,T_s)$ (diapositiva 4.73), así que vale el test RM con
+$N+1$ tareas: $U_s\le3(2^{1/3}-1)-0{,}45=\mathbf{0{,}3298}$. Con $T_s=6$, el certificado es \textbf{$C_s=1$}; el
+máximo real por tiempo de respuesta es \textbf{$C_s=2$} (mismas cuentas que en el 99).
+\figura{p105_spor}{Esporádico ($T_s=6$, $C_s=1$): cada unidad gastada vuelve 6 unidades después.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $J_1$ gasta 1 en $[2,3)$, que se repone en 8; la otra unidad en $[8,9)$: \textbf{acaba en 9} ($R_1=7$).
+  \item $J_2$: la reposición de 14 le da $[14,15)$, y la de 20 llega mientras ejecuta $\tau_1$, así que la usa en
+        $[21,22)$: acaba en 22 ($R_2=15$).
+  \item $J_3$: reposición en 27, acaba en 28 ($R_3=11$).
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{lccc|cc}
+\toprule
+& $R_1$ & $R_2$ & $R_3$ & media & máx. \\ \midrule
+Segundo plano & 3 & 5 & 2 & 3,33 & 5 \\
+Sondeante & 11 & 18 & 14 & 14,33 & 18 \\
+Diferido & 5 & 12 & 8 & 8,33 & 12 \\
+Esporádico & 7 & 15 & 11 & 11 & 15 \\
+\bottomrule
+\end{tabular}
+\end{center}
+El esporádico queda entre el sondeante y el diferido. No pierde capacidad como el sondeante, pero repone más tarde que
+el diferido, porque cada unidad vuelve $T_s$ después de \emph{gastarla}, no en la frontera fija. A cambio, su
+interferencia sobre las periódicas está acotada como la de una tarea periódica, y por eso admite el test RM normal.
+\end{solucion}
+
+\section{Problema 106}
+\begin{ejercicio}[106]
+Utilizar un servidor esporádico con $C_s=2$, $T_s=6$ y prioridad inmediatamente superior a $\tau_2$ (por empate de
+periodo), e inferior a $\tau_1$. Construir el cronograma hasta $t=24$, prolongándolo si queda alguna petición
+aperiódica pendiente. Registrar cualquier incumplimiento de los plazos periódicos. Aplicar primero el test de
+utilización RM y, si no es concluyente, distinguir el análisis de garantías de la simulación concreta. Mostrar las
+reposiciones del presupuesto y los tiempos de respuesta de las peticiones.
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Tarea & $C_i$ & $T_i$\\\midrule $\tau_1$&1&4\\$\tau_2$&2&6\\\bottomrule\end{tabular}
+\qquad
+\begin{tabular}{ccc}\toprule Petición & $t_a$ & $C$\\\midrule $J_1$&2&2\\$J_2$&5&1\\$J_3$&10&2\\\bottomrule\end{tabular}
+\end{center}
+\end{ejercicio}
+\begin{solucion}
+\textbf{Test RM:} $U=0{,}25+0{,}333+0{,}333=0{,}917>3(2^{1/3}-1)=0{,}7798$: \textbf{no concluyente}.
+
+\textbf{Análisis de garantías (tiempo de respuesta, $\tau_1>S>\tau_2$):} $R_1=1$; $R_S=2+1=3\le6$;
+$R_2$: $w^{(0)}=5$, $w^{(1)}=2+\lceil5/4\rceil+\lceil5/6\rceil2=6$, $w^{(2)}=2+\lceil6/4\rceil+\lceil6/6\rceil2=6$.
+$R_2=6\le6$: \textbf{garantizado para cualquier secuencia de peticiones}, justo en el límite.
+\figura{p106_spor}{Esporádico ($C_s=2$, $T_s=6$) hasta 24: ningún plazo periódico se incumple.}
+\textbf{Reposiciones:} $J_1$ gasta $[2,3)$ y $[3,4)$, que se reponen en 8 y 9. $J_2$ (llega en 5) espera: en 8
+ejecuta $\tau_1$, y en 9 ya hay 2 unidades. $J_2$ gasta $[9,10)$ (se repone en 15) y $J_3$ gasta $[10,11)$ (se repone
+en 16). La segunda unidad de $J_3$ llega con la reposición de 15: $[15,16)$.
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+& $J_1$ & $J_2$ & $J_3$ \\ \midrule
+Llegada / fin & 2 / 4 & 5 / 10 & 10 / 16 \\
+$R$ & 2 & 5 & 6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ningún incumplimiento periódico.} La simulación lo \emph{ilustra} para esta secuencia, y el análisis del
+tiempo de respuesta lo \emph{garantiza} para cualquiera.
+\end{solucion}

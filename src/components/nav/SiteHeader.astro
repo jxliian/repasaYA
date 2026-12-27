@@ -59,6 +59,9 @@ const plural = (n: number) => `${n} ${n === 1 ? 'asignatura' : 'asignaturas'}`;
 
 <script>
   type Recent = { t: string; u: string; s?: string };
+  /* Igual que lowerUi() de lib/catalog: respeta «generadosIA» o «repasaYA» */
+  const lowerUi = (s: string) =>
+    s.split(/(\s+)/).map((w) => (/[a-záéíóúñ][A-ZÁÉÍÓÚÑ]/.test(w) ? w : w.toLowerCase())).join('');
 
   function initResume() {
     const box = document.querySelector<HTMLAnchorElement>('[data-resume]');
@@ -73,8 +76,8 @@ const plural = (n: number) => `${n} ${n === 1 ? 'asignatura' : 'asignaturas'}`;
         : undefined;
       if (!r) return;
       box.href = r.u;
-      box.querySelector('[data-resume-title]')!.textContent = r.t.toLowerCase();
-      box.querySelector('[data-resume-sub]')!.textContent = (r.s ?? '').toLowerCase();
+      box.querySelector('[data-resume-title]')!.textContent = lowerUi(r.t);
+      box.querySelector('[data-resume-sub]')!.textContent = lowerUi(r.s ?? '');
       box.hidden = false;
     } catch {
       /* sin almacenamiento: no se enseña */

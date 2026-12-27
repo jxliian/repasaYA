@@ -1,0 +1,9 @@
+{
+  "subject": "informatica/sistemas-concurrentes-y-distribuidos",
+  "type": "apuntes",
+  "group": "t34",
+  "title": "Relaciones de los Temas 3 y 4 resueltas: problemas 64 a 106 (50 págs.)",
+  "description": "Los 43 problemas de las relaciones oficiales del Tema 3 (paso de mensajes con select) y del Tema 4 (tiempo real), más las cuestiones de síntesis, con el enunciado tal cual y la solución paso a paso. Todos los cronogramas y cifras del Tema 4 están calculados con un simulador.",
+  "order": -19,
+  "pdf": "scd/relaciones-temas-3-4-resueltas-scd.pdf"
+}

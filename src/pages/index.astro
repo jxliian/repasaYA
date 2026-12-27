@@ -25,6 +25,7 @@ import {
   es,
   fmtDate,
   itemsOf,
+  lowerUi,
   materialDate,
   tileFor,
   visibleMaterials,
@@ -84,7 +85,7 @@ const plural = (n: number) => `${n} ${n === 1 ? 'asignatura' : 'asignaturas'}`;
             <br />
             {fmtDate(latest.d)}
             <br />
-            <span class="latest">{latest.m.data.title.toLowerCase()}</span> de {subjectSigla(latestSubject)}
+            <span class="latest">{lowerUi(latest.m.data.title)}</span> de {subjectSigla(latestSubject)}
           </div>
         ) : (
           <div class="r">gratis, sin registro<br />y sin anuncios</div>

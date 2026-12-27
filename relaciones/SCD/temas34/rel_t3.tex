@@ -1,0 +1,888 @@
+% ==============================================================================
+\chapter*{Tema 3 · Paso de mensajes}
+\addcontentsline{toc}{chapter}{Tema 3 · Paso de mensajes (problemas 64–76)}
+\markboth{Tema 3}{Tema 3}
+
+\begin{tcolorbox}[colback=scdGray,colframe=scdBorderGray,arc=2pt,title={\textsf{\textbf{Convenciones y modelo de comunicación (relación oficial)}}},coltitle=scdDarkBlue,colbacktitle=scdGray,breakable]
+\small
+Las soluciones deben expresarse en pseudocódigo de procesos distribuidos. Salvo indicación en contrario, cada proceso
+ejecuta su propio espacio de direcciones y los intercambios de información se realizan mediante mensajes. Las
+operaciones del enunciado se interpretan así:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \texttt{send(m,d)}: envío asíncrono seguro; al finalizar la operación, el sistema de paso de mensajes se
+        responsabiliza de conservar el mensaje hasta su entrega, aunque el receptor aún no lo haya recibido. Puede
+        bloquearse por falta de recursos.
+  \item \texttt{s\_send(m,d)}: envío síncrono (cita o rendezvous); se completa cuando el receptor acepta el mensaje
+        mediante la recepción correspondiente. No implica que el receptor haya terminado de procesarlo.
+  \item \texttt{receive(m,o)}: recepción bloqueante desde el origen \texttt{o}; cuando se use \texttt{ANY}, admite
+        cualquier origen y devuelve también la identidad del emisor.
+  \item \texttt{i\_send(m,d,req)} y \texttt{i\_receive(m,o,req)}: operaciones no bloqueantes que devuelven una
+        solicitud \texttt{req}. Su finalización se comprueba con \texttt{wait(req)} o \texttt{waitall(reqs)}. Los
+        búferes asociados no se reutilizan antes de completar la operación.
+  \item \texttt{select}: espera selectiva con ramas de recepción y guardas booleanas; solo se pueden ejecutar las
+        ramas habilitadas cuya comunicación pueda completarse. Si hay varias candidatas, la selección no presupone un
+        orden determinado ni justicia, salvo que se indique expresamente. Se admite \texttt{select for i in ...} como
+        abreviatura de ramas indexadas.
+\end{itemize}
+No se supone orden global de mensajes, relojes perfectamente sincronizados ni política de planificación justa salvo
+especificación explícita. Cuando un ejercicio exige progreso o equidad, hay que indicar las hipótesis que lo hacen
+posible. Diferenciar seguridad (algo incorrecto nunca ocurre) de vivacidad (algo deseable termina por ocurrir).
+\end{tcolorbox}
+
+\begin{aviso}[cómo se resuelve un servidor con \texttt{select}]
+Casi todos estos problemas son el mismo esquema, el del productor-consumidor de las diapositivas (3.43):
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Elige el \textbf{estado} del servidor: contadores, índices, quién fue el último\ldots\ Es lo que hará falta
+        mirar para decidir si se acepta o no una petición.
+  \item Escribe \textbf{una rama por cada tipo de mensaje} (indexada si viene de un vector de procesos).
+  \item Pon en cada rama la \textbf{guarda} que impide el estado prohibido: la guarda es la condición de
+        sincronización, y las guardas garantizan la seguridad.
+  \item Mete el \texttt{select} en un \texttt{while true}: en cada vuelta se vuelven a evaluar las guardas.
+  \item Para terminar, separa \textbf{seguridad} (lo prueban las guardas o un invariante) de \textbf{vivacidad}
+        (necesita alguna hipótesis: que las tareas terminen o que la selección sea justa).
+\end{enumerate}
+\end{aviso}
+
+% ------------------------------------------------------------------------------
+\section{Problema 64. Barrera reutilizable para grupos de tres procesos}
+
+\begin{ejercicio}[64]
+Seis clientes \texttt{Cliente[0..5]} solicitan permiso a un \texttt{Controlador} para ejecutar una tarea en grupos de
+exactamente tres. El controlador espera tres peticiones distintas y, una vez reunidas, responde a esos tres clientes.
+Después comienza otra ronda. Un cliente no puede solicitar un nuevo permiso hasta finalizar su tarea.
+\begin{lstlisting}
+process Cliente[i: 0..5]:
+  while true:
+    send(PETICION, Controlador)
+    receive(PERMISO, Controlador)
+    RealizarTareaGrupal()
+\end{lstlisting}
+Diseñar el controlador con \texttt{select} y almacenamiento de las identidades de los clientes participantes. Cada
+respuesta debe incluir un identificador de ronda para evitar confusiones. Justificar por qué no se liberan menos ni
+más de tres procesos por ronda. Extensión: imponer que los tres clientes de una ronda terminen la tarea antes de
+admitir la siguiente, añadiendo mensajes \texttt{FIN}.
+\end{ejercicio}
+
+\begin{idea}
+El controlador es un portero que va apuntando nombres en una lista de tres huecos. Mientras haya huecos, acepta
+peticiones; cuando la lista está llena, deja de aceptar, manda el permiso a los tres apuntados y borra la lista.
+\end{idea}
+
+\begin{solucion}
+\textbf{Estado:} \texttt{n} (peticiones aceptadas en la ronda actual, 0 a 3), \texttt{grupo[0..2]} (identidades) y
+\texttt{ronda} (número de ronda, que viaja en cada permiso).
+\begin{lstlisting}
+process Controlador:
+  var n: integer := 0
+      ronda: integer := 0
+      grupo: array[0..2] of integer
+  while true:
+    select
+      for i in 0..5
+        when n < 3 receive(PETICION, Cliente[i]) do
+          grupo[n] := i
+          n := n + 1
+      when n = 3 do                       { guarda sin sentencia de entrada }
+        for k in 0..2: send(PERMISO(ronda), Cliente[grupo[k]])
+        ronda := ronda + 1
+        n := 0
+    end
+
+process Cliente[i: 0..5]:
+  while true:
+    send(PETICION, Controlador)
+    receive(PERMISO(r), Controlador)      { r: ronda a la que pertenece }
+    RealizarTareaGrupal()
+\end{lstlisting}
+\textbf{Por qué son tres distintos.} Un cliente apuntado está bloqueado en \texttt{receive(PERMISO)} y no puede mandar
+otra \texttt{PETICION} hasta recibir el permiso y terminar la tarea. Por tanto, dentro de una ronda no puede aparecer
+dos veces la misma identidad.
+
+\textbf{Por qué nunca se liberan más de tres.} Las ramas de recepción tienen la guarda \texttt{n < 3}: con
+\texttt{n = 3} son \emph{no ejecutables} y no se acepta ninguna cuarta petición. Invariante: $0\le n\le 3$.
+
+\textbf{Por qué nunca se liberan menos de tres.} La única rama que envía permisos tiene la guarda \texttt{n = 3}.
+Además, con \texttt{n = 3} es la única guarda verdadera, así que se ejecuta seguro (es una guarda ejecutable sin
+entrada) y no hay riesgo de quedarse esperando con la lista llena. Tras enviarlos, \texttt{n := 0} abre la ronda
+siguiente.
+
+\textbf{Identificador de ronda.} Los permisos se envían con \texttt{send} asíncrono. Sin el número de ronda, un cliente
+lento no podría saber si el permiso que lee es el de su ronda. Con \texttt{PERMISO(ronda)} queda etiquetado.
+
+\textbf{Vivacidad.} Si las tareas terminan, siempre acaban volviendo a pedir al menos tres de los seis clientes, y la
+ronda se completa. Si solo quedaran dos clientes activos, esperarían indefinidamente. No sería un fallo del
+controlador: la especificación exige grupos de tres.
+\end{solucion}
+
+\begin{solucion}[extensión con \texttt{FIN}]
+Se añade \texttt{activos}: clientes de la ronda anterior que aún no han terminado. No se aceptan peticiones nuevas
+mientras \texttt{activos > 0}.
+\begin{lstlisting}
+      for i in 0..5
+        when n < 3 and activos = 0 receive(PETICION, Cliente[i]) do
+          grupo[n] := i; n := n + 1
+      when n = 3 do
+        for k in 0..2: send(PERMISO(ronda), Cliente[grupo[k]])
+        ronda := ronda + 1; n := 0; activos := 3
+      for i in 0..5
+        when activos > 0 receive(FIN, Cliente[i]) do
+          activos := activos - 1
+\end{lstlisting}
+El cliente añade \texttt{send(FIN, Controlador)} después de \texttt{RealizarTareaGrupal()}. Las peticiones que
+lleguen antes quedan pendientes en el sistema de mensajes (\texttt{send} es asíncrono seguro): no se pierden, solo
+esperan a que su guarda vuelva a ser cierta.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 65. Búfer de cuatro posiciones y productores alternos}
+
+\begin{ejercicio}[65]
+Tres productores generan enteros que envían mediante \texttt{s\_send} a un proceso \texttt{Buffer}, con capacidad
+cuatro; un consumidor recibe enteros desde él mediante operación síncrona. El búfer debe:
+\begin{enumerate}[label=\alph*),itemsep=0pt]
+  \item Entregar un elemento al consumidor solo cuando haya al menos dos elementos almacenados (justo antes de la
+        entrega).
+  \item Aceptar un elemento si hay sitio y el productor seleccionado es distinto del último productor admitido.
+        Inicialmente no existe productor anterior.
+  \item Preservar el orden FIFO de los datos almacenados y no superar nunca la capacidad cuatro.
+\end{enumerate}
+\begin{lstlisting}
+process Productor[i: 0..2]:          process Consumidor:
+  while true:                          while true:
+    dato = Producir()                    receive(dato, Buffer)
+    s_send(dato, Buffer)                 Consumir(dato)
+\end{lstlisting}
+Construir el proceso \texttt{Buffer} con \texttt{select} y guardas. Explicar si las condiciones anteriores
+garantizan por sí solas ausencia de inanición y cuándo podría quedar detenido el sistema (por ejemplo, si solo un
+productor continúa activo). \emph{Aclaración:} una entrega cuando hay exactamente dos elementos deja uno; por tanto,
+este comportamiento puede retener indefinidamente el último elemento si cesa la producción.
+\end{ejercicio}
+
+\begin{idea}
+Es el búfer circular de las diapositivas con dos condiciones más en las guardas: para recibir de un productor,
+que no sea el mismo de la vez anterior; para entregar al consumidor, que queden al menos dos.
+\end{idea}
+
+\begin{solucion}
+\textbf{Estado:} \texttt{buf[0..3]}, \texttt{ini} (siguiente a entregar), \texttt{fin} (siguiente hueco),
+\texttt{cont} (elementos guardados) y \texttt{ultimo} (último productor admitido; $-1$ al principio).
+\begin{lstlisting}
+process Buffer:
+  var buf: array[0..3] of integer
+      ini, fin, cont: integer := 0
+      ultimo: integer := -1
+  while true:
+    select
+      for i in 0..2
+        when cont < 4 and i <> ultimo receive(dato, Productor[i]) do
+          buf[fin] := dato
+          fin := (fin + 1) mod 4
+          cont := cont + 1
+          ultimo := i
+      when cont >= 2 do
+        s_send(buf[ini], Consumidor)      { cita: el consumidor está en receive }
+        ini := (ini + 1) mod 4
+        cont := cont - 1
+    end
+\end{lstlisting}
+\textbf{Cada condición, en su guarda:}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item a) Solo se entrega si \texttt{cont >= 2} justo antes de la entrega.
+  \item b) \texttt{cont < 4} (hay sitio) y \texttt{i <> ultimo}. Como \texttt{ultimo = -1} al principio, el primer
+        elemento puede venir de cualquiera.
+  \item c) FIFO, porque se escribe en \texttt{fin} y se entrega desde \texttt{ini}, los dos en orden circular. La
+        capacidad nunca pasa de 4, porque solo se incrementa \texttt{cont} con \texttt{cont < 4}. Invariante:
+        $0\le\texttt{cont}\le4$.
+\end{itemize}
+\textbf{Por qué \texttt{s\_send} y no \texttt{send} al consumidor.} Con \texttt{send} asíncrono el búfer podría
+«entregar» elementos que se quedarían guardados en el sistema de mensajes. La capacidad real sería mayor que cuatro y
+se incumpliría c). Con \texttt{s\_send}, la entrega termina cuando el consumidor la acepta. El precio es que, mientras
+el consumidor está en \texttt{Consumir}, el búfer espera en la cita y no atiende a los productores.
+
+\textbf{¿Garantizan las guardas ausencia de inanición? No por sí solas.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Entre los productores admisibles (todos menos \texttt{ultimo}), el \texttt{select} de la relación no
+        promete justicia. Por ejemplo, podría alternar siempre P0 y P1 y dejar a P2 esperando para siempre aunque su
+        guarda sea cierta. Hace falta suponer una selección justa: por ejemplo, la regla de las diapositivas de
+        elegir el \texttt{send} iniciado antes.
+  \item La alternancia obliga a que intervengan al menos dos productores distintos.
+\end{itemize}
+\textbf{Cuándo se detiene el sistema.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Solo un productor sigue activo} (P0): se admite un elemento suyo, \texttt{ultimo = 0}, y su guarda
+        queda falsa para siempre. Con un único elemento guardado (\texttt{cont = 1}) tampoco se entrega nada al
+        consumidor. Todos quedan bloqueados: P0 en su \texttt{s\_send} y el consumidor en su \texttt{receive}.
+  \item \emph{Cesa la producción} (aclaración del enunciado): cuando \texttt{cont} baja a 1 deja de entregarse. El
+        último elemento se queda retenido indefinidamente. No es un error de diseño: lo exige la condición a).
+\end{itemize}
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 66. Búfer de difusión para tres consumidores}
+
+\begin{ejercicio}[66]
+Un productor introduce elementos en un búfer circular de capacidad $B\ge1$. Cada elemento debe entregarse una vez a
+cada uno de tres consumidores, respetando para cada consumidor el orden de producción. Un elemento solo puede
+reutilizarse cuando los tres consumidores lo hayan recibido. Los consumidores pueden avanzar a ritmos distintos.
+Proponer el estado del búfer (por ejemplo, un contador de secuencia de producción, un contador de siguiente lectura
+por consumidor y un vector circular de datos), y diseñar el productor, los consumidores y el proceso búfer usando
+espera selectiva. Especificar formalmente la condición de admisión de una nueva escritura y la de disponibilidad de
+una lectura. Probar que ninguna posición se sobrescribe antes de que la hayan leído los tres consumidores.
+\end{ejercicio}
+
+\begin{idea}
+El búfer guarda cuántos elementos se han producido en total (\texttt{np}) y, para cada consumidor, cuántos ha leído
+(\texttt{sig[c]}). Un consumidor puede leer si va por detrás del productor. El productor puede escribir si el
+consumidor más lento no se ha quedado $B$ elementos atrás.
+\end{idea}
+
+\begin{solucion}
+\textbf{Estado:} \texttt{datos[0..B-1]}; \texttt{np} = elementos producidos (secuencia global);
+\texttt{sig[c]} = número de elementos que ha recibido el consumidor $c$ (el siguiente que le toca es el
+\texttt{sig[c]}-ésimo). El elemento de número $k$ vive en \texttt{datos[k mod B]}.
+
+\textbf{Condiciones formales:}
+\[
+\textsc{admite\_escritura}\;\equiv\; np - \min_{c}\,sig[c] < B
+\qquad\qquad
+\textsc{puede\_leer}(c)\;\equiv\; sig[c] < np
+\]
+\begin{lstlisting}
+process Productor:                     process Consumidor[c: 0..2]:
+  while true:                            while true:
+    d := Producir()                        s_send(PETICION, Buffer)
+    s_send(d, Buffer)                      receive(d, Buffer)
+                                           Consumir(d)
+process Buffer:
+  var datos: array[0..B-1] of T
+      np: integer := 0
+      sig: array[0..2] of integer := (0, 0, 0)
+  while true:
+    select
+      when np - min(sig[0], sig[1], sig[2]) < B receive(d, Productor) do
+        datos[np mod B] := d
+        np := np + 1
+      for c in 0..2
+        when sig[c] < np receive(PETICION, Consumidor[c]) do
+          send(datos[sig[c] mod B], Consumidor[c])
+          sig[c] := sig[c] + 1
+    end
+\end{lstlisting}
+Para responder al consumidor vale \texttt{send}: ese consumidor está esperando justo esa respuesta y nunca tiene más
+de una pendiente. Cada consumidor recibe los elementos en el orden $0,1,2,\dots$ porque \texttt{sig[c]} solo avanza
+de uno en uno.
+
+\textbf{Invariante.} $\;I \equiv \forall c:\; 0\le np - sig[c]\le B$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Al principio, $np = sig[c] = 0$.
+  \item \emph{Escritura}: se hace con $np-\min sig<B$, es decir, $np-sig[c]\le B-1$ para todo $c$. Tras
+        $np{+}{+}$, queda $\le B$.
+  \item \emph{Lectura de $c$}: se hace con $sig[c]<np$. Tras $sig[c]{+}{+}$, sigue $np-sig[c]\ge0$.
+\end{itemize}
+\textbf{No se sobrescribe nada sin leer.} La escritura número $np$ pisa la posición $np\bmod B$, que guardaba el
+elemento $np-B$. Por la guarda, $sig[c]\ge np-B+1$ para todo $c$: todos los consumidores han recibido ya los
+elementos $0,\dots,np-B$, incluido el $np-B$. \textbf{Lectura válida:} con $sig[c]<np$ el elemento $sig[c]$ ya se
+escribió, y por $I$ ($np-sig[c]\le B$) todavía no se ha sobrescrito.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 67. Olla compartida y cocinero}
+
+\begin{ejercicio}[67]
+Tres comensales obtienen raciones de una olla con capacidad $M>0$. Un proceso \texttt{Olla} arbitra todas las
+peticiones; un proceso \texttt{Cocinero} repone $M$ raciones cuando recibe una orden explícita. Cuando la olla se
+vacía, exactamente una orden de reposición debe ponerse en curso; los comensales esperan hasta que el cocinero
+confirme la reposición. No debe emitirse una nueva orden si hay una reposición pendiente.
+\begin{lstlisting}
+process Comensal[i: 0..2]:          process Cocinero:
+  while true:                          while true:
+    s_send(PEDIR_RACION, Olla)           receive(REPONER, Olla)
+    Comer()                              Preparar(M)
+                                         send(OLLA_LLENA, Olla)
+\end{lstlisting}
+Escribir los tres procesos y el \texttt{select} de \texttt{Olla}, distinguiendo una petición aceptada de la entrega
+efectiva de la ración. El cocinero permanece bloqueado mientras no se le necesite. Demostrar la ausencia de
+interbloqueo bajo la hipótesis de que \texttt{Preparar(M)} termina. Extensión: sustituir la preparación por un
+servicio remoto que pueda fallar; proponer una política de reintento sin duplicar reposiciones.
+\end{ejercicio}
+
+\begin{idea}
+La olla cuenta raciones. Mientras queden, acepta peticiones. Cuando se sirve la última, manda una sola orden al
+cocinero y apunta que hay una reposición pendiente; hasta que el cocinero diga «llena», no acepta a nadie.
+\end{idea}
+
+\begin{solucion}
+\textbf{Estado:} \texttt{raciones} (empieza en $M$) y \texttt{pendiente} (hay una orden en curso).
+\begin{lstlisting}
+process Olla:
+  var raciones: integer := M
+      pendiente: boolean := false
+  while true:
+    select
+      for i in 0..2
+        when raciones > 0 receive(PEDIR_RACION, Comensal[i]) do
+          raciones := raciones - 1             { la ración queda servida }
+          if raciones = 0 then
+            send(REPONER, Cocinero)            { exactamente una orden }
+            pendiente := true
+      when pendiente receive(OLLA_LLENA, Cocinero) do
+        raciones := M
+        pendiente := false
+    end
+\end{lstlisting}
+\textbf{Petición aceptada frente a ración entregada.} El comensal usa \texttt{s\_send}, que termina cuando la olla
+\emph{acepta} el mensaje. Como la rama solo acepta con \texttt{raciones > 0} y descuenta la ración en el mismo cuerpo,
+aquí aceptar la petición \emph{es} entregar la ración. El comensal que llega con la olla vacía no ve aceptada su
+petición: se queda en su \texttt{s\_send} hasta que la reposición vuelve a abrir la guarda. Si se quisiera separarlas
+(aceptar ya la petición y servir más tarde), el comensal tendría que esperar además una respuesta
+\texttt{receive(RACION, Olla)}, y la olla tendría que guardar en una cola a quién debe raciones.
+
+\textbf{Una sola orden.} \texttt{REPONER} solo se envía en la transición $1\to0$ de \texttt{raciones}. Mientras
+\texttt{pendiente} es cierto, \texttt{raciones = 0} y ninguna rama de comensal está habilitada, así que no puede
+repetirse esa transición. El cocinero pasa bloqueado en \texttt{receive(REPONER)} todo el tiempo en que no se le
+necesita.
+
+\textbf{Ausencia de interbloqueo} (si \texttt{Preparar(M)} termina). En cada estado se da uno de dos casos:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \texttt{raciones > 0}: cualquier comensal que pida es aceptado.
+  \item \texttt{raciones = 0}: entonces \texttt{pendiente} es cierto y \texttt{REPONER} ya está enviado. Como es un
+        \texttt{send} asíncrono, la olla no se ha quedado esperando al cocinero. El cocinero lo recibe, termina
+        \texttt{Preparar(M)} y envía \texttt{OLLA\_LLENA}, y esa guarda está habilitada.
+\end{itemize}
+Nunca están las dos guardas cerradas con todos esperando, luego no hay interbloqueo.
+
+\textbf{Extensión (servicio remoto que puede fallar).} Cada orden lleva un número: \texttt{REPONER(n)}. El cocinero
+responde \texttt{OLLA\_LLENA(n)} o \texttt{FALLO(n)}.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Ante \texttt{FALLO(n)}, la olla reenvía \texttt{REPONER(n)} con el \textbf{mismo} número (y, si se quiere,
+        espera un tiempo creciente entre intentos).
+  \item El servicio es \emph{idempotente}: recuerda la última orden completada y, si recibe otra vez un $n$ ya hecho,
+        contesta \texttt{OLLA\_LLENA(n)} sin volver a reponer.
+  \item La olla solo acepta \texttt{OLLA\_LLENA(n)} con el $n$ pendiente y descarta las confirmaciones viejas.
+\end{itemize}
+Así se reintenta sin duplicar reposiciones.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 68. Suma de valores en un anillo}
+
+\begin{ejercicio}[68]
+Hay $N\ge2$ procesos \texttt{P[0..N-1]}, enlazados en un anillo dirigido. \texttt{P[i]} envía a
+\texttt{P[(i+1) mod N]} y recibe de \texttt{P[(i-1+N) mod N]}. Cada proceso posee \texttt{mi\_valor}. En cada una de
+$N-1$ rondas recibe un valor originado en otro proceso, lo suma y lo reenvía en la ronda siguiente.
+Escribir un programa SPMD que calcule la suma global en todos los procesos. Importante: con \texttt{s\_send}
+bloqueante, una ronda en la que todos ejecuten primero el envío puede interbloquearse. Proponer y justificar un
+protocolo sin interbloqueo: por ejemplo, alternancia de operaciones según el identificador para un anillo de tamaño
+par, o una iniciación especial en un proceso para cualquier $N$. Indicar por qué hay exactamente $N-1$ rondas y no
+$N$.
+\end{ejercicio}
+
+\begin{idea}
+Los valores giran por el anillo como una bandeja que se va pasando. El riesgo de interbloqueo aparece si todos
+intentan entregar la bandeja a la vez y nadie tiene las manos libres para recogerla: basta con que uno empiece
+recogiendo.
+\end{idea}
+
+\begin{solucion}
+\textbf{Por qué se interbloquea la versión ingenua.} Si todos hacen primero \texttt{s\_send}, cada uno espera a que su
+sucesor ejecute \texttt{receive}. Pero el sucesor está a su vez esperando en su propio \texttt{s\_send}. Es una espera
+circular de los $N$ procesos.
+
+\textbf{Protocolo para cualquier $N$ (iniciación especial).} P[0] empieza cada ronda recibiendo; los demás, enviando.
+\begin{lstlisting}
+process P[i: 0..N-1]:                      { programa SPMD }
+  var suma, enviar, recibido: integer
+  suma := mi_valor
+  enviar := mi_valor
+  for r := 1 to N-1:
+    if i = 0 then
+      receive(recibido, P[N-1])
+      s_send(enviar, P[1])
+    else
+      s_send(enviar, P[(i+1) mod N])
+      receive(recibido, P[i-1])
+    suma := suma + recibido
+    enviar := recibido                     { en la ronda siguiente se reenvía }
+\end{lstlisting}
+\textbf{Sin interbloqueo.} P[N-1] envía a P[0], que está esperando en \texttt{receive}: la cita se completa. Después,
+P[N-1] recibe de P[N-2], que llevaba esperando en su \texttt{s\_send} y queda libre. Así se va deshaciendo la cadena
+hacia atrás hasta P[1], que recibe el mensaje que P[0] le envía tras su \texttt{receive}. La espera circular es
+imposible porque P[0] nunca espera en un envío mientras los demás esperan en el suyo. P[0] guarda lo recibido en
+\texttt{recibido}, distinto de \texttt{enviar}, para no pisar el valor que tiene que mandar en esa ronda.
+
+\textbf{Alternancia por paridad ($N$ par).} Los pares hacen \texttt{s\_send} y luego \texttt{receive}; los impares,
+al revés. Cada envío de un par encuentra a un impar recibiendo, y después se invierten los papeles: la ronda se
+completa en dos fases sin ninguna espera circular. Con $N$ impar, P[N-1] y P[0] son pares vecinos y los dos
+empiezan enviando. Sigue sin haber ciclo (hay procesos que empiezan recibiendo), pero las citas ya no se emparejan en
+dos fases limpias. Por eso la relación propone la paridad solo para $N$ par.
+
+\textbf{Por qué $N-1$ rondas.} En la ronda $r$, P[i] recibe el valor que nació en P[i$-r$]. Para
+$r=1,\dots,N-1$ recibe una vez cada valor ajeno. Una ronda $N$ le devolvería su propio \texttt{mi\_valor}, que ya
+está sumado desde el principio, y lo contaría dos veces.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 69. Problema de los fumadores}
+
+\begin{ejercicio}[69]
+Un estanquero dispone de papel, tabaco y cerillas; cada uno de tres fumadores dispone indefinidamente de uno de esos
+ingredientes. El estanquero elige \texttt{i} y coloca los otros dos ingredientes sobre el mostrador. Solo el fumador
+\texttt{i} puede recogerlos. Una vez recogidos, el estanquero puede comenzar la siguiente ronda sin esperar a que
+termine de fumar.
+\begin{lstlisting}
+process Estanquero:                 process Fumador[i: 0..2]:
+  while true:                         while true:
+    i = ElegirFumador()  // 0..2        ...
+    ...                                 LiarCigarrillo()
+                                        Fumar()
+\end{lstlisting}
+Diseñar una solución con \texttt{send} asíncrono seguro y \texttt{receive} síncrono, indicando qué mensaje representa
+la disponibilidad de ingredientes y cuál confirma su retirada. Argumentar la exclusión mutua sobre el mostrador.
+Extensión: ¿qué propiedad adicional requiere \texttt{ElegirFumador()} para evitar inanición?
+\end{ejercicio}
+
+\begin{solucion}
+\begin{lstlisting}
+process Estanquero:
+  while true:
+    i := ElegirFumador()
+    send(INGREDIENTES, Fumador[i])      { hay ingredientes para i en el mostrador }
+    receive(RETIRADOS, Fumador[i])      { espera a que i los recoja }
+
+process Fumador[i: 0..2]:
+  while true:
+    receive(INGREDIENTES, Estanquero)
+    send(RETIRADOS, Estanquero)         { confirma que el mostrador queda libre }
+    LiarCigarrillo()
+    Fumar()
+\end{lstlisting}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \texttt{INGREDIENTES}, dirigido a \texttt{Fumador[i]}, representa «los dos ingredientes que te faltan están en
+        el mostrador». Como va con destino \texttt{i}, solo ese fumador puede recogerlos.
+  \item \texttt{RETIRADOS} confirma que el mostrador ha quedado vacío.
+\end{itemize}
+\textbf{Exclusión mutua sobre el mostrador.} El estanquero no vuelve a ejecutar \texttt{send(INGREDIENTES)} hasta
+haber recibido \texttt{RETIRADOS} de la ronda anterior. Invariante: hay como mucho un juego de ingredientes en el
+mostrador. El fumador envía \texttt{RETIRADOS} \emph{antes} de liar y fumar, así que el estanquero empieza la ronda
+siguiente sin esperar a que termine de fumar, como pide el enunciado.
+
+\textbf{Extensión.} \texttt{ElegirFumador()} tiene que ser \textbf{justa}: todo $i$ debe elegirse infinitas veces (por
+ejemplo, por turno rotatorio o con alguna cota de rondas sin elegir a cada uno). Si devolviera siempre el mismo $i$,
+los otros dos fumadores sufrirían inanición aunque el protocolo de mensajes fuera correcto.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 70. Controlador que prohíbe exactamente 13 usuarios}
+
+\begin{ejercicio}[70]
+Un conjunto de $n$ clientes utiliza un recurso simultáneamente. El único estado prohibido es que haya exactamente 13
+clientes utilizándolo. Cada cliente solicita una entrada, espera permiso, utiliza el recurso y comunica su salida,
+esperando confirmación.
+\begin{lstlisting}
+process Cliente[i: 0..n-1]:
+  while true:
+    send(ENTRAR, Controlador)
+    receive(OK_ENTRADA, Controlador)
+    UsarRecurso()
+    send(SALIR, Controlador)
+    receive(OK_SALIDA, Controlador)
+\end{lstlisting}
+Escribir el \texttt{Controlador} con \texttt{select}. Inicialmente nadie usa el recurso. Nunca debe conceder una
+entrada que eleve la ocupación de 12 a 13, pero puede aceptar salidas desde cualquier ocupación positiva. Discutir si
+puede alcanzarse una ocupación mayor que 13 partiendo del estado inicial y aceptando solamente incrementos y
+decrementos unitarios. ¿Es correcta la formulación «permitir el máximo número de usuarios simultáneos» bajo esta
+restricción? Justificar la respuesta.
+\end{ejercicio}
+
+\begin{solucion}
+\begin{lstlisting}
+process Controlador:
+  var ocupacion: integer := 0
+  while true:
+    select
+      for i in 0..n-1
+        when ocupacion <> 12 receive(ENTRAR, Cliente[i]) do
+          ocupacion := ocupacion + 1
+          send(OK_ENTRADA, Cliente[i])
+      for i in 0..n-1
+        when ocupacion > 0 receive(SALIR, Cliente[i]) do
+          ocupacion := ocupacion - 1
+          send(OK_SALIDA, Cliente[i])
+    end
+\end{lstlisting}
+\textbf{¿Se puede llegar a más de 13? No.} Se parte de 0 y la ocupación solo cambia de uno en uno. Para llegar a 14
+habría que pasar antes por 13, y la única transición que lleva a 13 (de 12 a 13) está prohibida por la guarda.
+Invariante: $0\le\texttt{ocupacion}\le12$. (La guarda \texttt{ocupacion <> 12} es equivalente, desde el estado
+inicial, a \texttt{ocupacion < 12}.)
+
+\textbf{¿«Permitir el máximo número de usuarios simultáneos»? Es una formulación engañosa.} Literalmente, la
+restricción solo prohíbe el 13, y parecería que 14, 15\ldots\ están permitidos. Pero con incrementos unitarios desde
+0, el estado 13 funciona como una barrera, y el máximo que se puede alcanzar de verdad es \textbf{12}. Si se quisiera
+llegar a más de 13, harían falta entradas de dos en dos (pasar de 12 a 14 de golpe), lo que cambia el modelo.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 71. Impresión condicionada de tres productores}
+
+\begin{ejercicio}[71]
+Tres productores \texttt{Productor[i]}, $i\in\{0,1,2\}$, envían repetidamente su dígito mediante
+\texttt{s\_send(i,Impresor)}. El impresor acepta dígitos e imprime la secuencia, sometido a dos reglas:
+\begin{enumerate}[label=\alph*),itemsep=0pt]
+  \item Al proyectar la secuencia sobre los dígitos 0 y 1, estos deben alternar; el primero puede ser cualquiera de
+        los dos.
+  \item Para todo prefijo de la secuencia, $n_0+n_1\le 2n_2$, donde $n_i$ es el número de apariciones aceptadas de
+        $i$.
+\end{enumerate}
+Diseñar \texttt{Impresor} usando un \texttt{select} con guardas. Especificar el estado mínimo necesario y razonar por
+qué, inicialmente, solo es posible aceptar un 2. Determinar si la política de selección debe añadir justicia para
+impedir que un productor que cumple las guardas quede indefinidamente pospuesto.
+\end{ejercicio}
+
+\begin{idea}
+Cada 2 da «permiso» para imprimir dos dígitos 0 o 1. El impresor solo necesita saber cuántos permisos le quedan y si
+el último 0/1 fue un 0 o un 1.
+\end{idea}
+
+\begin{solucion}
+\textbf{Estado mínimo:} $k = 2n_2-(n_0+n_1)$, el margen de la regla b), que nunca puede ser negativo; y
+\texttt{ult} $\in\{-1,0,1\}$, el último dígito 0 o 1 aceptado ($-1$ si aún no hay ninguno). No hacen falta los tres
+contadores por separado.
+\begin{lstlisting}
+process Impresor:
+  var k: integer := 0
+      ult: integer := -1
+  while true:
+    select
+      when true receive(d, Productor[2]) do
+        print(2); k := k + 2
+      when k >= 1 and ult <> 0 receive(d, Productor[0]) do
+        print(0); k := k - 1; ult := 0
+      when k >= 1 and ult <> 1 receive(d, Productor[1]) do
+        print(1); k := k - 1; ult := 1
+    end
+\end{lstlisting}
+\textbf{Corrección.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item a) Un 0 solo se acepta si el último 0/1 no fue 0, y lo mismo para el 1: en la proyección sobre 0 y 1 nunca
+        hay dos iguales seguidos. Con \texttt{ult = -1}, el primero puede ser cualquiera.
+  \item b) Aceptar un 0 o un 1 exige $k\ge1$ y deja $k\ge0$. Aceptar un 2 suma 2. Invariante: $k\ge0$, que equivale
+        a $n_0+n_1\le 2n_2$ en todo prefijo.
+\end{itemize}
+\textbf{Al principio solo puede aceptarse un 2.} Con $n_0=n_1=n_2=0$, aceptar un 0 o un 1 daría $1\le0$, falso
+($k=0$). Las guardas de P0 y P1 son falsas; la de P2 es siempre cierta.
+
+\textbf{Hace falta justicia en la selección.} La guarda de P2 es \texttt{true}: siempre que P2 haya iniciado su
+envío, su rama es ejecutable. Si el \texttt{select} eligiera siempre a P2, P0 y P1 quedarían pospuestos
+indefinidamente aunque $k$ creciera y sus guardas fueran ciertas. Con la regla de las diapositivas (entre las ramas
+ejecutables con entrada, la del \texttt{send} iniciado antes) o con cualquier política débilmente justa, esto no
+ocurre. La relación dice que el \texttt{select} no presupone justicia, así que hay que \textbf{añadirla como
+hipótesis}.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 72. Recepción y espera de inactividad}
+
+\begin{ejercicio}[72]
+$n$ emisores producen ráfagas de mensajes \texttt{send(dato,Receptor)}. El receptor atiende los mensajes
+disponibles; si en el instante de tomar la decisión no hay mensajes aceptables pendientes, escribe «no hay mensajes,
+duermo», ejecuta \texttt{sleep\_for(10)} y vuelve a intentarlo. Se presupone un \texttt{select} que dispone de una
+rama \texttt{else} no bloqueante, ejecutada únicamente cuando ninguna comunicación está lista.
+Proponer un receptor con \texttt{select} y rama \texttt{else}. Compararlo con una recepción bloqueante y con una
+llamada \texttt{i\_receive}: explicar en qué condiciones una operación no bloqueante con \texttt{test(req)} también
+podría resolver el problema. Analizar la latencia adicional que puede introducir \texttt{sleep\_for(10)} y distinguir
+ausencia de mensajes ahora de ausencia de mensajes durante los siguientes diez segundos.
+\end{ejercicio}
+
+\begin{solucion}
+\begin{lstlisting}
+process Receptor:
+  while true:
+    select
+      for i in 1..n
+        when receive(dato, Emisor[i]) do
+          Procesar(dato)
+      else
+        print("no hay mensajes, duermo")
+        sleep_for(10)
+    end
+\end{lstlisting}
+\textbf{Comparación.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{\texttt{receive} bloqueante} (\texttt{receive(dato, ANY)}): el receptor se queda suspendido hasta que
+        llegue algo. No puede \emph{detectar} la ausencia de mensajes, así que nunca escribiría el aviso. Por eso este
+        problema no se resuelve solo con \texttt{receive}.
+  \item \textbf{\texttt{i\_receive} + \texttt{test}}: se publica una recepción
+        \texttt{i\_receive(dato, ANY, req)} y se pregunta \texttt{test(req)}. Si no se ha completado, se imprime el
+        aviso y se duerme. Al despertar se vuelve a hacer \texttt{test} sobre la \emph{misma} solicitud: no hay que
+        publicar otra mientras la anterior siga pendiente. Cuando se completa, se procesa y se publica una nueva.
+        Sirve si la biblioteca admite origen \texttt{ANY} en la recepción no bloqueante y se respeta que el búfer no
+        se toca hasta que la operación termina. Es el equivalente a \texttt{MPI\_Irecv} + \texttt{MPI\_Test} (o a
+        sondear con \texttt{MPI\_Iprobe}).
+\end{itemize}
+\textbf{Latencia.} Si un mensaje llega justo después de entrar en la rama \texttt{else}, espera hasta 10 unidades de
+tiempo (más la latencia de despertar) antes de ser atendido. El retraso añadido está en $[0,10]$ más ese margen,
+aunque el receptor no tenga nada que hacer.
+
+\textbf{«No hay mensajes ahora» no es «no habrá mensajes en 10 s».} La rama \texttt{else} solo dice que, \emph{en el
+instante de evaluar las guardas}, ninguna comunicación estaba lista. No dice nada del futuro. Dormir 10 segundos es
+apostar a que no llegará nada, y si llega, se paga en latencia. Con un \texttt{receive} bloqueante (o una espera con
+tiempo límite, si la hubiera) el receptor despertaría en cuanto llegara el mensaje.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 73. ¿Quién inició primero el envío?}
+
+\begin{ejercicio}[73]
+$N$ emisores ejecutan una única operación \texttt{s\_send(i,Receptor)}. El receptor debe anunciar qué emisor inició
+cronológicamente primero el envío, hacer que ese emisor termine y mantener pendientes a los restantes.
+Razonar, para cada alternativa, si se puede cumplir exactamente la especificación con: (a) \texttt{receive};
+(b) \texttt{i\_receive} y \texttt{test}; (c) \texttt{select}. No confundir «primer envío iniciado» con «primera
+operación de recepción completada» ni con el primer mensaje que el receptor observa. Si la especificación original es
+imposible sin hipótesis adicionales, proponer una versión implementable (por ejemplo, elegir la primera comunicación
+aceptada) y escribir su solución.
+\end{ejercicio}
+
+\begin{solucion}
+\textbf{Lo que se pide no es observable.} «Quién \emph{inició} antes» es un orden temporal entre sucesos de procesos
+distintos. La relación no supone reloj global ni orden global de mensajes, así que el receptor no tiene forma de
+conocer ese orden. Solo ve comunicaciones que se completan.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{(a) \texttt{receive}.} Con un origen concreto, el receptor decide él a quién escucha, no quién empezó
+        antes. Con \texttt{ANY} obtiene la \emph{primera cita que se completa}, que depende de la red y de la
+        planificación, no del orden de inicio. \no\ cumple la especificación exacta.
+  \item \textbf{(b) \texttt{i\_receive} + \texttt{test}.} Igual: \texttt{test} dice si \emph{ya} se completó la
+        recepción publicada, no cuándo empezó el emisor. \no.
+  \item \textbf{(c) \texttt{select}.} La regla de las diapositivas («si hay guardas ejecutables con sentencia de
+        entrada, se selecciona aquella cuyo \texttt{send} se inició antes») sí la cumpliría. Pero exige que el sistema
+        conozca el instante de inicio de cada envío, y la relación dice expresamente que su \texttt{select} no
+        presupone ningún orden. \textbf{Solo con esa hipótesis adicional} se cumple la especificación.
+\end{itemize}
+\textbf{Versión implementable:} anunciar el emisor de la \emph{primera comunicación aceptada}.
+\begin{lstlisting}
+process Receptor:
+  select
+    for i in 1..N
+      when receive(id, Emisor[i]) do
+        print("primera comunicación aceptada: emisor", id)
+  end
+  { no se acepta nada más: los demás siguen bloqueados en su s_send }
+\end{lstlisting}
+El emisor aceptado termina porque su \texttt{s\_send} se completa con la cita. Los demás siguen pendientes porque
+nadie ejecuta la recepción que concuerda con su envío síncrono.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 74. Intercambio completo entre $N$ procesos}
+
+\begin{ejercicio}[74]
+Cada proceso \texttt{P[i]}, $i\in\{0,\dots,N-1\}$, produce $N-1$ caracteres y envía uno a cada uno de los otros
+$N-1$ procesos. Debe imprimir exactamente una vez cada carácter recibido. No se exige un orden de impresión.
+\begin{enumerate}[label=\alph*),itemsep=0pt]
+  \item Estudiar si una solución que hace todos los \texttt{s\_send} antes de iniciar cualquier recepción puede
+        interbloquearse. Diseñar, si es posible, un protocolo sin interbloqueo que use envíos síncronos, recepciones y
+        un orden explícito de parejas.
+  \item Diseñar una solución con \texttt{send} seguro y \texttt{receive}, indicando bajo qué hipótesis de capacidad
+        del sistema de paso de mensajes progresa.
+\end{enumerate}
+Especificar el número de mensajes transmitidos y recibidos globalmente, sin contar mensajes auxiliares.
+\end{ejercicio}
+
+\begin{solucion}[a) envíos síncronos]
+\textbf{Todos los \texttt{s\_send} primero: interbloqueo seguro.} Cada proceso se queda en su primer \texttt{s\_send}
+esperando a que el destinatario haga \texttt{receive}. Pero todos están enviando y nadie recibe: es una espera
+circular.
+
+\textbf{Protocolo por parejas en orden explícito.} Cada proceso recorre a sus compañeros $j$ en orden creciente de
+índice. En la pareja $\{i,j\}$, el de menor índice envía primero y el de mayor recibe primero:
+\begin{lstlisting}
+process P[i: 0..N-1]:
+  for j := 0 to N-1:
+    if j <> i then
+      if i < j then
+        s_send(c[j], P[j]); receive(x, P[j])
+      else
+        receive(x, P[j]); s_send(c[j], P[j])
+      print(x)
+\end{lstlisting}
+\textbf{Sin interbloqueo.} Recorrer los compañeros por índice creciente equivale a recorrer las parejas
+$(\min,\max)$ en orden lexicográfico, igual para todos. Se toma la pareja $(a,b)$ más pequeña que aún no ha terminado.
+Todas las parejas menores de $a$ y de $b$ están hechas, así que los dos están justo en esa pareja: $a$ envía, $b$
+recibe, y la pareja se completa. Por inducción se completan todas.
+\end{solucion}
+
+\begin{solucion}[b) \texttt{send} seguro]
+\begin{lstlisting}
+process P[i: 0..N-1]:
+  for j := 0 to N-1:
+    if j <> i then send(c[j], P[j])
+  for k := 1 to N-1:
+    receive(x, ANY)
+    print(x)
+\end{lstlisting}
+Progresa si el sistema de mensajes puede \textbf{almacenar los envíos sin bloquear}. En el peor caso todos envían
+antes de que nadie reciba: hasta $N-1$ mensajes por destinatario y $N(N-1)$ en total. Si \texttt{send} se bloqueara
+por falta de recursos, podría volver la espera circular del apartado a).
+
+\textbf{Mensajes:} en ambos casos se transmiten $N(N-1)$ caracteres y se reciben $N(N-1)$ (cada proceso envía
+$N-1$ y recibe $N-1$). Cada carácter se imprime exactamente una vez, porque se recibe exactamente una vez.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 75. Orden de recepción frente a orden temporal de envío}
+
+\begin{ejercicio}[75]
+Modificar el intercambio completo del problema 74 para imponer un orden determinista de impresión, por ejemplo, según
+el identificador del emisor, usando \texttt{select} con guardas o recepciones específicas. Explicar por qué esta
+solución no garantiza necesariamente el orden cronológico global en que distintos emisores comenzaron a ejecutar sus
+envíos. Indicar qué mecanismos adicionales harían falta para definir un orden total consistente con una política de
+secuenciación, y discutir las limitaciones de usar relojes físicos sin sincronización garantizada.
+\end{ejercicio}
+
+\begin{solucion}
+Se toma la versión b) del 74 y se cambia la recepción \texttt{ANY} por recepciones con origen explícito, en orden de
+identificador:
+\begin{lstlisting}
+  for j := 0 to N-1:
+    if j <> i then
+      receive(x, P[j])          { primero el de P[0], luego el de P[1], ... }
+      print(x)
+\end{lstlisting}
+Con \texttt{select} sería equivalente: una rama indexada por $j$ con la guarda \texttt{j = siguiente} y
+\texttt{siguiente} avanzando (saltando $i$).
+
+\textbf{No da el orden cronológico.} Se imprime en el orden \emph{que impone el receptor}, no en el orden en que los
+emisores empezaron a enviar. Si P[3] envió mucho antes que P[1], su carácter se queda esperando (en el sistema de
+mensajes) hasta que llegue su turno. Y como no hay reloj global, el receptor ni siquiera puede saber quién empezó
+antes (es lo mismo que en el 73).
+
+\textbf{Para un orden total coherente:}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Relojes lógicos de Lamport}: cada mensaje lleva una marca; se ordena por (marca, identificador). El
+        orden total es coherente con la causalidad, pero no con el tiempo real.
+  \item Un \emph{proceso secuenciador}: todos piden un número de orden a un proceso central, que fija el orden.
+  \item \emph{Relojes físicos}: solo sirven si están sincronizados con un error acotado $\varepsilon$. Sin esa
+        garantía, dos envíos separados menos que el desfase entre relojes pueden quedar ordenados al revés. Además,
+        el reloj puede saltar (ajustes, segundos intercalares), y por eso para medir intervalos se usa un reloj
+        monótono.
+\end{itemize}
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Problema 76. Intercambio de bloques de gran tamaño}
+
+\begin{ejercicio}[76]
+Sustituir los caracteres de los problemas 74–75 por bloques \texttt{TipoBloque} (por ejemplo, imágenes de varios
+megabytes). Cada proceso dispone de memoria para al menos $2N$ bloques. El sistema de mensajería tiene capacidad
+limitada, de modo que los \texttt{send} seguros podrían bloquearse bajo presión de memoria.
+\begin{enumerate}[label=\alph*),itemsep=0pt]
+  \item Diseñar una solución que utilice \texttt{i\_send}, \texttt{i\_receive} y \texttt{waitall} para cada
+        proceso. Debe reservar primero los búferes de recepción, publicar las recepciones, iniciar las transmisiones
+        según se producen los bloques y esperar su finalización antes de consumir los recibidos.
+  \item Justificar que los búferes de envío no se modifican mientras una operación no bloqueante está pendiente y
+        que cada recepción tiene origen y etiqueta bien definidos.
+  \item Discutir qué propiedades garantizan la corrección, cuáles dependen del progreso del sistema de mensajes y por
+        qué no bloqueante no significa memoria ilimitada ni ausencia automática de interbloqueo.
+\end{enumerate}
+Comparar el solapamiento de producción, transmisión y consumo frente a una solución con envíos y recepciones
+bloqueantes. Indicar el total de bloques simultáneamente almacenables necesario para la solución propuesta.
+\end{ejercicio}
+
+\begin{solucion}
+\begin{lstlisting}
+process P[i: 0..N-1]:
+  var rbuf, sbuf: array[0..N-1] of TipoBloque
+      rreq, sreq: array[0..N-1] of Request
+  for j := 0 to N-1:                          { 1. publicar recepciones }
+    if j <> i then i_receive(rbuf[j], P[j], BLOQUE, rreq[j])
+  for j := 0 to N-1:                          { 2. producir y enviar }
+    if j <> i then
+      sbuf[j] := ProducirBloque(j)
+      i_send(sbuf[j], P[j], BLOQUE, sreq[j])
+  waitall(rreq)                               { 3. esperar recepciones }
+  for j := 0 to N-1:
+    if j <> i then Consumir(rbuf[j])
+  waitall(sreq)                               { 4. liberar envíos }
+\end{lstlisting}
+\textbf{b)}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Cada envío usa su propio búfer \texttt{sbuf[j]}, que no se vuelve a escribir: el siguiente bloque se produce
+        en \texttt{sbuf[j+1]}, y nada se reutiliza hasta \texttt{waitall(sreq)}.
+  \item Cada recepción tiene origen \texttt{P[j]} y etiqueta \texttt{BLOQUE} fijos y su propio búfer \texttt{rbuf[j]}.
+        No hay comodines, así que el bloque de P[j] solo puede caer en \texttt{rbuf[j]}.
+\end{itemize}
+\textbf{c)}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Corrección} (cada bloque llega a su búfer y no se corrompe): la dan los búferes distintos, los
+        envoltorios explícitos y no tocar los búferes antes del \texttt{waitall}.
+  \item \emph{Terminación}: depende del \emph{progreso del sistema de mensajes}. Como todas las recepciones se
+        publican antes de enviar, cada envío tiene ya un búfer de destino esperándole y puede transferirse sin
+        acumularse en el sistema. Aun así, hay que suponer que el sistema acaba completando las operaciones.
+  \item \emph{No bloqueante no es memoria ilimitada}: la llamada vuelve enseguida, pero los datos siguen ocupando
+        memoria (la del usuario, que no se puede tocar, y la del sistema). Tampoco evita el interbloqueo por sí sola:
+        un \texttt{wait} sobre un envío antes de haber publicado las recepciones, o recursos agotados, pueden volver a
+        bloquearlo todo.
+\end{itemize}
+\textbf{Solapamiento.} Mientras se produce el bloque $j+1$, el $j$ se está transmitiendo, y las recepciones avanzan
+a la vez. Con operaciones bloqueantes, cada transferencia grande para al proceso hasta acabar (y con \texttt{s\_send}
+habría además que ordenar parejas, como en el 74a).
+
+\textbf{Memoria:} $N-1$ búferes de recepción y $N-1$ de envío, es decir, $2(N-1)\le 2N$ bloques, que caben en la
+memoria disponible.
+\end{solucion}
+
+% ------------------------------------------------------------------------------
+\section{Cuestiones de síntesis}
+
+\begin{ejercicio}[S1]
+Distinguir para los problemas 64, 65, 66 y 71 las propiedades de seguridad, progreso y ausencia de inanición.
+Identificar qué supuestos de equidad son necesarios.
+\end{ejercicio}
+\begin{solucion}
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{p{1cm}p{4.2cm}p{4.2cm}p{4.2cm}}
+\toprule
+& \textbf{Seguridad} & \textbf{Progreso} & \textbf{Ausencia de inanición} \\ \midrule
+64 & Ninguna ronda libera más ni menos de tres; las identidades son distintas. & La ronda se completa si al menos tres clientes piden (las tareas terminan). & Un cliente concreto puede ser adelantado siempre por otros: hace falta selección justa entre los que piden. \\
+65 & $0\le cont\le4$, FIFO y entrega solo con $cont\ge2$. & Exige al menos dos productores activos y que el consumidor siga recibiendo. & Hace falta justicia entre los dos productores admisibles. \\
+66 & Ninguna casilla se pisa sin haber sido leída por los tres. & El productor avanza si el consumidor más lento avanza. & Cada consumidor progresa si su petición es atendida: justicia entre ramas. \\
+71 & Alternancia de 0 y 1 y $n_0+n_1\le2n_2$ ($k\ge0$). & Siempre se puede aceptar un 2. & P0 y P1 pueden ser pospuestos por P2: hace falta justicia. \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Las guardas dan la seguridad. El progreso y la ausencia de inanición necesitan hipótesis: que los procesos sigan
+enviando y que el \texttt{select} sea justo (por ejemplo, el \texttt{send} iniciado antes primero).
+\end{solucion}
+
+\begin{ejercicio}[S2]
+Explicar en qué difieren el almacenamiento garantizado de \texttt{send}, el acoplamiento temporal de
+\texttt{s\_send} y la responsabilidad del usuario sobre los búferes de \texttt{i\_send}.
+\end{ejercicio}
+\begin{solucion}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \texttt{send} (asíncrono seguro): al volver, el \emph{sistema} guarda una copia y el emisor ya puede tocar sus
+        datos. Emisor y receptor no se sincronizan, pero el sistema necesita memoria y puede bloquear el envío si se
+        queda sin ella.
+  \item \texttt{s\_send} (síncrono): no vuelve hasta que el receptor acepta: es una cita. Acopla a los dos procesos
+        en el tiempo y no necesita búfer intermedio, pero alguno puede quedarse esperando y, mal ordenado, puede
+        provocar interbloqueos.
+  \item \texttt{i\_send} (no bloqueante): vuelve enseguida, \emph{antes} de que sea seguro tocar el búfer. Es el
+        \emph{usuario} quien debe no modificarlo hasta comprobar con \texttt{wait}/\texttt{test} que la operación ha
+        terminado. A cambio permite solapar cálculo y comunicación.
+\end{itemize}
+\end{solucion}
+
+\begin{ejercicio}[S3]
+Proponer cómo podrían expresarse los problemas 66 o 76 con una biblioteca real de paso de mensajes (por ejemplo, MPI)
+sin confundir las primitivas abstractas del tema con funciones concretas de la biblioteca.
+\end{ejercicio}
+\begin{solucion}
+\textbf{76 en MPI:} \texttt{i\_receive} $\to$ \texttt{MPI\_Irecv(rbuf[j], n, tipo, j, BLOQUE, MPI\_COMM\_WORLD,
+\&rreq[j])}; \texttt{i\_send} $\to$ \texttt{MPI\_Isend}; \texttt{waitall} $\to$ \texttt{MPI\_Waitall}. El rango
+del proceso sale de \texttt{MPI\_Comm\_rank}.
+
+\textbf{66 en MPI:} el \texttt{select} no existe. Se imita con \texttt{MPI\_Probe}/\texttt{MPI\_Iprobe} sobre
+\texttt{MPI\_ANY\_SOURCE}, mirando \texttt{status.MPI\_SOURCE} y \texttt{MPI\_TAG}. Solo se hace \texttt{MPI\_Recv}
+del mensaje sondeado \emph{si su guarda es cierta}; si no, se sondea con otra etiqueta u origen concreto.
+\texttt{s\_send} $\to$ \texttt{MPI\_Ssend}; \texttt{send} $\to$ \texttt{MPI\_Send} (que no es exactamente el
+\texttt{send} seguro abstracto: puede comportarse como síncrono si MPI no tiene búfer).
+\end{solucion}

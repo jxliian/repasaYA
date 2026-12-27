@@ -1,4 +1,5 @@
 ---
+import { lowerUi } from "../../lib/catalog";
 /**
  * Cabecera de las páginas de catálogo: rótulo pequeño, título en Jost fina
  * y grande, una frase y la línea de cifras.
@@ -17,7 +18,7 @@ const { kicker, title, lede, stats = [] } = Astro.props;
 <header class="page-head">
   <div class="title">
     {kicker && <p class="mono-label">{kicker.toLowerCase()}</p>}
-    <h1>{title.toLowerCase()}</h1>
+    <h1>{lowerUi(title)}</h1>
   </div>
   {lede && <p class="lede">{lede}</p>}
   {

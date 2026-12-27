@@ -17,6 +17,7 @@ import {
 import {
   KIND,
   fmtDate,
+  lowerUi,
   materialDate,
   materialFigure,
   materialMeta,
@@ -90,7 +91,7 @@ const materials = entries
     const fig = materialFigure(m);
     return {
       title: m.data.title,
-      label: m.data.title.toLowerCase(),
+      label: lowerUi(m.data.title),
       description: m.data.description,
       type: m.data.type,
       family: family(m.data.type),
@@ -161,7 +162,7 @@ const siblingTiles = [...siblings]
             <a class="screen" href={featured.href} {...(featured.external ? { target: '_blank', rel: 'noopener' } : {})}>
               <span class="hint">empieza por aquí</span>
               <span class="t">{featured.label}</span>
-              <span class="sub">{featured.description ? featured.description.toLowerCase() : featured.meta}</span>
+              <span class="sub">{featured.description ? lowerUi(featured.description) : featured.meta}</span>
               <span class="cd">
                 {featured.fig.n && featured.fig.n !== 'pdf' ? (
                   <>

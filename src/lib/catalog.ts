@@ -264,3 +264,14 @@ export function tileFor(s: Subject, all: Material[], degreeName: string, now = n
     materials: s.data.materials,
   };
 }
+
+/**
+ * Pasa a minúsculas un texto de interfaz respetando las palabras que mezclan
+ * minúsculas y mayúsculas a propósito («generadosIA», «repasaYA»).
+ */
+export function lowerUi(s: string): string {
+  return s
+    .split(/(\s+)/)
+    .map((w) => (/[a-záéíóúñ][A-ZÁÉÍÓÚÑ]/.test(w) ? w : w.toLowerCase()))
+    .join('');
+}

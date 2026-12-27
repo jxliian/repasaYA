@@ -1,0 +1,844 @@
+{
+  "subject": "informatica/sistemas-concurrentes-y-distribuidos",
+  "type": "test",
+  "group": "t34",
+  "penalty": 0.5,
+  "examSize": 35,
+  "title": "Test Temas 3 y 4 · otros años (revisado)",
+  "description": "64 preguntas de los Temas 3 y 4 de InfoAdeHub y de las autoevaluaciones de losdeldgiim y elblogdeismael, sin repetidas, revisadas con las diapositivas de 2026 y con justificación. Las claves dudosas se han corregido y lo explica la propia justificación.",
+  "order": -17,
+  "items": [
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué problema resuelve la espera selectiva?",
+      "opts": [
+        "El uso de búferes compartidos.",
+        "La prioridad entre alternativas.",
+        "La sincronización entre nodos paralelos.",
+        "La recepción no determinista de señales.",
+        "La reducción de recursos de hardware."
+      ],
+      "correct": 3,
+      "justification": "El select resuelve recibir una entre varias señales pendientes sin depender del orden temporal de envío (diap. 3.37)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué ocurre si en un select todas las condiciones de las guardas son falsas?",
+      "opts": [
+        "El proceso emisor se bloquea.",
+        "Se genera un error o una excepción.",
+        "La instrucción select se bloquea.",
+        "Se selecciona una guarda potencialmente ejecutable.",
+        "La instrucción termina sin hacer nada."
+      ],
+      "correct": 1,
+      "justification": "Revisada: la pregunta original decía «si ninguna guarda es ejecutable», pero entonces, si hay potencialmente ejecutables, el select espera (regla 3). El error es cuando no hay ni ejecutables ni potencialmente ejecutables, es decir, todas las condiciones falsas (regla 4)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿En qué caso la sentencia select selecciona no determinísticamente una alternativa?",
+      "opts": [
+        "Cuando todas las alternativas contienen condiciones lógicas falsas.",
+        "Cuando todas las alternativas son ejecutables y tienen una orden de recibir mensajes.",
+        "Cuando ninguna alternativa es ejecutable ni potencialmente ejecutable.",
+        "Cuando solo hay alternativas potencialmente ejecutables.",
+        "Cuando hay alternativas ejecutables sin orden de recibir mensajes en la guarda."
+      ],
+      "correct": 4,
+      "justification": "Revisada: la clave original hablaba de alternativas «potencialmente» ejecutables sin receive, pero una guarda sin receive y condición cierta es ejecutable. Regla 2 de la diapositiva 3.41."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Cuál es una ventaja principal de las arquitecturas con múltiples elementos de cómputo?",
+      "opts": [
+        "Mejor rendimiento al evitar el cuello de botella.",
+        "Mayor coste de producción.",
+        "Menor escalabilidad.",
+        "Uso exclusivo de hardware especializado.",
+        "Requieren más energía."
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 3.4: consumen menos energía, son más baratas y dan mejor rendimiento porque resuelven el cuello de botella."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "En el modelo SPMD, ¿qué característica principal lo distingue?",
+      "opts": [
+        "Código único ejecutado sobre datos idénticos.",
+        "Código idéntico ejecutado sobre diferentes datos.",
+        "Uso exclusivo de hardware SIMD.",
+        "Uso de un procesador único.",
+        "Comunicación asíncrona entre nodos."
+      ],
+      "correct": 1,
+      "justification": "SPMD = Single Program, Multiple Data (diap. 3.9)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué problema es común en sistemas distribuidos con paso de mensajes?",
+      "opts": [
+        "Facilidad de depuración.",
+        "Complejidad en la sincronización.",
+        "Baja interoperabilidad.",
+        "Dependencia de memoria compartida.",
+        "Escalabilidad ilimitada."
+      ],
+      "correct": 1,
+      "justification": "No hay memoria compartida y la depuración es difícil (diap. 3.8); coordinar procesos solo con mensajes complica la sincronización."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué tipo de operación de paso de mensajes no bloquea al emisor?",
+      "opts": [
+        "Operación con comunicación garantizada.",
+        "Operación síncrona.",
+        "Operación bloqueante con búfer lleno.",
+        "Operación no bloqueante.",
+        "Operación de cita."
+      ],
+      "correct": 3,
+      "justification": "Revisada: la opción original «operación en búfer» era ambigua, porque el envío con búfer también bloquea si el búfer se llena. La que vuelve siempre de inmediato es la no bloqueante (diap. 3.17)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué define una comunicación con cita en paso de mensajes?",
+      "opts": [
+        "Comunicación de baja latencia.",
+        "Comunicación síncrona sin búfer.",
+        "Comunicación no bloqueante con hardware especializado.",
+        "Comunicación síncrona con búfer.",
+        "Comunicación asíncrona sin búfer."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.14: el mecanismo de citas es la operación bloqueante y sin búfer."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Cuál de los siguientes lenguajes tiene una biblioteca MPI según las diapositivas?",
+      "opts": [
+        "PHP.",
+        "FORTRAN.",
+        "Pascal.",
+        "JavaScript.",
+        "Ruby."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.19: biblioteca para C (mpi.h) y para FORTRAN (mpif.h). Revisada: se ha quitado Python de las opciones, porque también existen bindings de MPI para Python, aunque no estén en las diapositivas."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué hace MPI_Comm_size?",
+      "opts": [
+        "Establece las etiquetas de los mensajes.",
+        "Define el tamaño del búfer de mensajes.",
+        "Inicia la comunicación entre procesos.",
+        "Calcula el tamaño máximo del mensaje.",
+        "Determina el número de procesos en un comunicador."
+      ],
+      "correct": 4,
+      "justification": "MPI_Comm_size(MPI_COMM_WORLD, &nproc) (diap. 3.20)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué es el cuello de botella en las arquitecturas de programa único almacenado?",
+      "opts": [
+        "Limitación en el número de instrucciones ejecutadas simultáneamente.",
+        "Baja velocidad de las operaciones en paralelo.",
+        "Alta latencia de las operaciones aritméticas.",
+        "La limitación del bus compartido por instrucciones y datos.",
+        "Uso excesivo de la memoria compartida."
+      ],
+      "correct": 3,
+      "justification": "Diapositivas 3.2–3.3: no pueden producirse a la vez una búsqueda de instrucción y una operación de datos, y el bus limita la velocidad."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué es una guarda en una instrucción select?",
+      "opts": [
+        "Un protocolo de comunicación síncrono.",
+        "Una condición (y opcionalmente un receive) que habilita una alternativa.",
+        "Un identificador único para procesos.",
+        "Un mecanismo que evita interbloqueos.",
+        "Una sentencia que fuerza una condición."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.38: el texto entre when y do es la guarda: condición lógica y, opcionalmente, una orden de recibir."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué afirmación es correcta para sistemas con paso de mensajes?",
+      "opts": [
+        "Limitan la cantidad de procesos en ejecución.",
+        "Excluyen las operaciones síncronas.",
+        "Permiten la comunicación entre procesos con espacios de memoria independientes.",
+        "No requieren sincronización entre procesos.",
+        "Siempre dependen de memoria compartida."
+      ],
+      "correct": 2,
+      "justification": "Los procesos se comunican mediante mensajes, sin memoria común."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué función de MPI inicia un envío no bloqueante?",
+      "opts": [
+        "MPI_Isend",
+        "MPI_Recv",
+        "MPI_Wait",
+        "MPI_Send",
+        "MPI_Irecv"
+      ],
+      "correct": 0,
+      "justification": "Revisada: la pregunta original decía «inicia una comunicación no bloqueante», y MPI_Irecv también lo hace (recepción). Se precisa «envío»."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Frente a la cita, ¿qué ventaja ofrece el paso de mensajes bloqueante con búfer?",
+      "opts": [
+        "Garantiza la seguridad sin intervención del programador.",
+        "Elimina la sobrecarga de gestión de memoria.",
+        "Reduce la memoria utilizada.",
+        "Elimina los interbloqueos.",
+        "El emisor no espera al receptor salvo que el búfer se llene."
+      ],
+      "correct": 4,
+      "justification": "Revisada: la opción original «reducción del tiempo de espera» se ha concretado. Con búfer el emisor vuelve enseguida (diap. 3.15); a cambio hay sobrecarga de gestión del búfer (3.16)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué orden se usa para ejecutar aplicaciones MPI?",
+      "opts": [
+        "mpi.h",
+        "mpicc",
+        "MPI_Get_count",
+        "mpirun",
+        "PVM"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 3.19: mpicc compila, mpirun ejecuta, mpi.h es la cabecera y PVM es otra biblioteca."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Cuál es un ejemplo de comunicación síncrona?",
+      "opts": [
+        "Las operaciones no bloqueantes.",
+        "La comunicación basada en búferes internos.",
+        "El intercambio de mensajes en paralelo.",
+        "La comunicación con hardware especializado.",
+        "Las citas entre procesos."
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.13: sin búfer → sincronización por citas."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué define a un cliente en el modelo cliente/servidor?",
+      "opts": [
+        "Un controlador centralizado.",
+        "Un proceso activo que solicita servicios.",
+        "Un proceso que almacena mensajes.",
+        "Un proceso pasivo que recibe datos.",
+        "Un proceso intermedio entre servidor y base de datos."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.33: el cliente es activo; el servidor, pasivo."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué representa una alternativa indexada en un select?",
+      "opts": [
+        "Varias alternativas que se ejecutan juntas.",
+        "Una forma de replicar alternativas usando un índice.",
+        "Un índice que prioriza procesos.",
+        "Una comunicación síncrona.",
+        "Una instrucción para manejar errores."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.44: evita reescribir la misma alternativa; equivale a n alternativas, de las que se ejecuta una."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué permite MPI_ANY_SOURCE?",
+      "opts": [
+        "Recibir mensajes de un único proceso.",
+        "Recibir mensajes de cualquier origen.",
+        "Recibir solo mensajes con una etiqueta concreta.",
+        "Recibir mensajes sin etiqueta.",
+        "Recibir de cualquier comunicador."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.24: comodín del origen. El comunicador no tiene comodín."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "En el productor-consumidor con select, ¿qué proceso controla la sincronización?",
+      "opts": [
+        "El consumidor.",
+        "El cliente.",
+        "El productor.",
+        "El búfer intermedio.",
+        "Un coordinador externo."
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 3.43: el proceso intermedio, con sus guardas, decide cuándo acepta inserciones y extracciones."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué modelo de Flynn usa múltiples procesadores que ejecutan instrucciones independientes sobre sus datos?",
+      "opts": [
+        "MISD",
+        "SPMD",
+        "MIMD",
+        "SISD",
+        "SIMD"
+      ],
+      "correct": 2,
+      "justification": "SPMD es un estilo de programación (variante de MIMD), no una clase de Flynn."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Una guarda ejecutable con receive en un select significa que…",
+      "opts": [
+        "Todos los procesos quedan sincronizados.",
+        "Los datos se transmiten sin validación.",
+        "La condición es cierta y el emisor ya ha iniciado un send concordante.",
+        "Se ejecutan varias alternativas.",
+        "El emisor se ejecuta inmediatamente."
+      ],
+      "correct": 2,
+      "justification": "Revisada: la clave original («que el receptor esté listo») era imprecisa. Diapositiva 3.40."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué función de MPI comprueba, sin bloquearse, si ha terminado una operación no bloqueante?",
+      "opts": [
+        "MPI_Get_count",
+        "MPI_Comm_rank",
+        "MPI_Wait",
+        "MPI_Test",
+        "MPI_Recv"
+      ],
+      "correct": 3,
+      "justification": "Revisada: la pregunta original preguntaba qué «minimiza interbloqueos», algo que las diapositivas atribuyen a las operaciones no bloqueantes en general. MPI_Test comprueba sin bloquear; MPI_Wait bloquea (3.25, 3.28)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué función libera explícitamente una solicitud en MPI?",
+      "opts": [
+        "MPI_Wait",
+        "MPI_Send",
+        "MPI_Finalize",
+        "MPI_Recv",
+        "MPI_Request_free"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.28."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "La fluctuación (jitter) de una tarea se refiere a…",
+      "opts": [
+        "Variaciones en su latencia de inicio entre activaciones.",
+        "Una holgura máxima constante.",
+        "Activaciones a intervalos exactos.",
+        "Plazos de respuesta arbitrarios.",
+        "Prioridades dinámicas en cada activación."
+      ],
+      "correct": 0,
+      "justification": "Revisada: RJ = max |J(k+1) − J(k)| (diap. 4.33); la redacción original mezclaba jitter con deriva."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué propiedad define el determinismo en los STR?",
+      "opts": [
+        "Interrupciones rápidas y eficientes.",
+        "Asignación dinámica de prioridades.",
+        "Poder predecir los tiempos de respuesta.",
+        "Ejecutar tareas concurrentes.",
+        "Acceso a recursos compartidos."
+      ],
+      "correct": 2,
+      "justification": "Es una de las cuatro propiedades definitorias (diap. 4.2)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "El modelo simple de tareas asume…",
+      "opts": [
+        "Acceso concurrente a recursos compartidos.",
+        "Dependencia entre todas las tareas.",
+        "Activaciones dinámicas no predecibles.",
+        "Exclusión mutua en tiempo real.",
+        "Tareas periódicas con plazo igual a su periodo."
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.26."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué reduce los bloqueos por recursos compartidos en un STR?",
+      "opts": [
+        "La exclusión mutua en todos los recursos.",
+        "Todas las anteriores.",
+        "Los servidores diferidos.",
+        "Los algoritmos dinámicos.",
+        "Los protocolos de techo de prioridad."
+      ],
+      "correct": 4,
+      "justification": "Con techo, una tarea sufre como mucho un bloqueo por tareas menos prioritarias (diap. 4.55)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "En RMS, la prioridad relativa se basa en…",
+      "opts": [
+        "El tiempo de respuesta más corto.",
+        "El uso eficiente de CPU.",
+        "El número de recursos compartidos.",
+        "Los periodos: más prioridad a menor periodo.",
+        "Los plazos de respuesta máximos."
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.35."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Con herencia de prioridad, el bloqueo indirecto ocurre cuando…",
+      "opts": [
+        "Una tarea menos prioritaria retrasa a otra al ejecutar con prioridad heredada.",
+        "Dos tareas tienen igual prioridad.",
+        "Ninguna de las anteriores.",
+        "Una tarea depende de varios recursos.",
+        "Las tareas tienen restricciones temporales flexibles."
+      ],
+      "correct": 0,
+      "justification": "Revisada: la clave original («un recurso compartido interfiere en tareas no relacionadas») era imprecisa. Diapositiva 4.53."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué ocurre en un STR durante una sobrecarga transitoria?",
+      "opts": [
+        "Los esquemas estáticos son más predecibles.",
+        "La planificación dinámica falla siempre.",
+        "Las tareas de menor prioridad se descartan.",
+        "La prioridad máxima se asigna automáticamente.",
+        "Todas las tareas se reinician."
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.43."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Si se cumple su test, el análisis de planificabilidad con servidor diferido garantiza…",
+      "opts": [
+        "La exclusión de tareas esporádicas.",
+        "Los plazos de las tareas periódicas.",
+        "Bloqueos mínimos en recursos compartidos.",
+        "La atención inmediata de las aperiódicas.",
+        "El uso máximo de CPU."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.65."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Un sistema operativo de tiempo real garantiza…",
+      "opts": [
+        "Exclusión mutua en todos los recursos.",
+        "Acceso prioritario a memoria.",
+        "Multitarea ilimitada.",
+        "Máxima utilización de CPU.",
+        "El servicio en un tiempo limitado y especificado a priori."
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.3."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué significa STR de misión crítica?",
+      "opts": [
+        "Tareas con tiempo límite flexible.",
+        "Tareas con alta tolerancia a fallos de plazo.",
+        "Que un fallo temporal puede tener consecuencias graves.",
+        "Planificación exclusivamente dinámica.",
+        "Aplicaciones que solo usan recursos compartidos."
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.4 (hard real-time; ejemplo: control de aterrizaje)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Un ejemplo de STR permisivo es…",
+      "opts": [
+        "El frenado de un vehículo.",
+        "Las reservas de vuelos.",
+        "El control de tráfico aéreo.",
+        "La adquisición de datos meteorológicos.",
+        "El control de aterrizaje."
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.4: reservas de vuelos es estricto; aterrizaje, misión crítica."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué tipo de medida de tiempo NO aparece en las diapositivas?",
+      "opts": [
+        "Absoluto.",
+        "Incremental.",
+        "Relativo.",
+        "GPS.",
+        "Atómico (IAT)."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.5: absoluto (local, UT0, IAT, UTC, GPS) e intervalos o relativo."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Cuál es una característica de los relojes de tiempo real según las diapositivas?",
+      "opts": [
+        "Tienen un periodo de desbordamiento.",
+        "Tienen granularidad variable.",
+        "Tienen baja precisión.",
+        "Se sincronizan con el tiempo relativo.",
+        "Tienen deriva acumulativa constante."
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.6: resolución, exactitud y precisión, periodo de desbordamiento y rango representable."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Un temporizador periódico se caracteriza por…",
+      "opts": [
+        "Activarse una vez y detenerse.",
+        "Presentar una deriva acumulativa constante.",
+        "Interrumpir la planificación actual.",
+        "Realizar activaciones repetitivas a intervalos definidos.",
+        "Permitir modificar dinámicamente los intervalos."
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.8: de un disparo o periódicos."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Cuál es un atributo temporal principal de una tarea de tiempo real?",
+      "opts": [
+        "El tiempo de cómputo máximo.",
+        "La prioridad dinámica asignada.",
+        "El número máximo de interrupciones.",
+        "El periodo mínimo de activación.",
+        "El tiempo de respuesta variable."
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.13: C, R, D y T. El periodo mínimo solo define a las esporádicas."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Cuál es una característica clave de los STR?",
+      "opts": [
+        "Exclusión de tareas concurrentes.",
+        "Respuesta correcta dentro de un tiempo límite.",
+        "Uso de sistemas operativos generales.",
+        "Alta disponibilidad de memoria.",
+        "Uso exclusivo de tareas periódicas."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.2."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué tipo de tarea se activa en instantes arbitrarios?",
+      "opts": [
+        "Síncrona.",
+        "Aperiódica.",
+        "Esporádica.",
+        "Periódica.",
+        "Asíncrona."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.15."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "La planificación cíclica usa…",
+      "opts": [
+        "Acceso a varios procesadores.",
+        "Algoritmos de análisis temporal en línea.",
+        "Un hiperperiodo igual al mcm de los periodos.",
+        "Prioridades dinámicas.",
+        "Exclusión de tareas esporádicas por diseño."
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.18."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Un algoritmo dinámico como EDF asigna la prioridad según…",
+      "opts": [
+        "El plazo absoluto más próximo.",
+        "Los requisitos de memoria.",
+        "El uso del procesador más bajo.",
+        "Los periodos más cortos.",
+        "La holgura más alta."
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.34."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿En qué consiste la inversión de prioridad?",
+      "opts": [
+        "En que las tareas menos críticas expulsan a las más importantes.",
+        "En un error en el orden de asignación de prioridades.",
+        "En que una tarea prioritaria puede quedar bloqueada mientras ejecutan otras menos prioritarias.",
+        "Ninguna de las anteriores.",
+        "En que la planificación cíclica falla en el análisis de Gantt."
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.46."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "El protocolo de herencia de prioridad…",
+      "opts": [
+        "Evita todos los interbloqueos.",
+        "Asigna la prioridad máxima a todas las tareas.",
+        "Desactiva las tareas aperiódicas.",
+        "Reduce las prioridades de las tareas esporádicas.",
+        "Cambia dinámicamente las prioridades según los bloqueos de recursos."
+      ],
+      "correct": 4,
+      "justification": "Revisada: se ha cambiado la distracción «garantiza la exclusión mutua completa» por «evita todos los interbloqueos», que es la trampa real (PIP no los evita)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué es el techo de prioridad de un recurso?",
+      "opts": [
+        "La prioridad asignada por el sistema operativo.",
+        "La prioridad media de las tareas que lo usan.",
+        "La prioridad de la tarea más prioritaria que puede usarlo.",
+        "La prioridad mínima que puede acceder al recurso.",
+        "Un atributo dinámico definido por EDF."
+      ],
+      "correct": 2,
+      "justification": "Revisada: la clave original («la prioridad más alta que puede bloquear») era imprecisa. Diapositiva 4.55."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "Un servidor diferido sirve para…",
+      "opts": [
+        "Sincronizar los relojes del sistema.",
+        "Planificar tareas periódicas críticas.",
+        "Atender peticiones aperiódicas.",
+        "Optimizar los tiempos de cómputo máximos.",
+        "Sustituir al protocolo de herencia."
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.63."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "El test de Liu y Layland (RMS) es aplicable a…",
+      "opts": [
+        "Tareas esporádicas con plazos variables.",
+        "Tareas periódicas independientes con D = T.",
+        "Tareas aperiódicas con plazos fijos.",
+        "Procesos con varios recursos compartidos.",
+        "Sistemas distribuidos concurrentes."
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.36."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Cuál es la cota de utilización de Liu y Layland para N tareas con RMS?",
+      "opts": [
+        "N(2^(1/N) − 1)",
+        "N × 2^(1/N)",
+        "N² × T",
+        "N(3^(1/N))",
+        "U0 × N"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.36."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué es el hiperperiodo de un conjunto de tareas periódicas?",
+      "opts": [
+        "El mínimo común múltiplo de los periodos.",
+        "El tiempo de respuesta máximo.",
+        "El mayor tiempo de cómputo.",
+        "La suma de los periodos.",
+        "El mayor plazo."
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.18."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "En una espera selectiva, si varias ramas con receive están habilitadas, según las diapositivas…",
+      "opts": [
+        "Se bloquea el proceso.",
+        "Se ejecutan todas.",
+        "Se ejecuta la última.",
+        "Se ejecuta la que corresponde al send iniciado antes.",
+        "Se ejecuta una de ellas de forma no determinista."
+      ],
+      "correct": 3,
+      "justification": "Revisada: es la regla 1 de la diapositiva 3.41. Ojo, la relación de problemas dice que su select no presupone ese orden. Si un enunciado no lo fija, la respuesta segura es la no determinista."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué algoritmo de planificación es óptimo en un monoprocesador con tareas expulsables?",
+      "opts": [
+        "RMS",
+        "FIFO",
+        "EDF",
+        "Round Robin",
+        "DM"
+      ],
+      "correct": 2,
+      "justification": "EDF es óptimo en monoprocesador. RMS y DM solo son óptimos entre los de prioridades estáticas."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué problema puede aparecer si todos los procesos usan exclusivamente s_send antes de recibir?",
+      "opts": [
+        "Interbloqueo.",
+        "Inversión de prioridad.",
+        "Pérdida de mensajes.",
+        "Inanición de un único proceso.",
+        "Expulsión del proceso en ejecución."
+      ],
+      "correct": 0,
+      "justification": "Cada s_send espera una recepción que nadie ejecuta: espera circular (problemas 68 y 74)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Por qué algunos problemas no pueden resolverse usando solo receive bloqueante?",
+      "opts": [
+        "Porque no permite detectar la ausencia de mensajes.",
+        "Porque no admite búferes.",
+        "Porque no es síncrono.",
+        "Porque no permite comunicación bidireccional.",
+        "Porque no es seguro."
+      ],
+      "correct": 0,
+      "justification": "Problema 72: para saber que no hay mensajes hace falta select con else o una operación no bloqueante con test."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "En un búfer con varios consumidores que deben recibir todos los elementos, ¿qué estructura es fundamental?",
+      "opts": [
+        "Un índice de lectura independiente por consumidor.",
+        "Un mutex global.",
+        "Una pila LIFO.",
+        "Un reloj lógico.",
+        "Un semáforo binario."
+      ],
+      "correct": 0,
+      "justification": "Problema 66: sig[c] por consumidor; se escribe si np − min(sig) < B."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué ocurre si un proceso ejecuta receive bloqueante y no hay mensajes pendientes?",
+      "opts": [
+        "Se ejecuta otra instrucción.",
+        "El proceso se bloquea.",
+        "Se lanza una excepción.",
+        "El proceso continúa.",
+        "Se pierde el mensaje."
+      ],
+      "correct": 1,
+      "justification": "Receive bloqueante espera a que llegue un mensaje concordante."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué condición garantiza la planificabilidad con EDF en monoprocesador si D = T?",
+      "opts": [
+        "Que los plazos sean mayores que los periodos.",
+        "Que la suma de las utilizaciones sea menor o igual que 1.",
+        "Que todas las tareas sean armónicas.",
+        "Que el hiperperiodo sea mínimo.",
+        "Que las prioridades sean estáticas."
+      ],
+      "correct": 1,
+      "justification": "Revisada: se añade «si D = T»; con D < T, U ≤ 1 no basta (problema 91)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué operación permite un envío no bloqueante en la notación de la relación?",
+      "opts": [
+        "receive",
+        "select",
+        "i_send",
+        "send síncrono",
+        "s_send"
+      ],
+      "correct": 2,
+      "justification": "i_send devuelve una solicitud que se comprueba con wait o waitall."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué problema ayuda a evitar i_send (con las recepciones ya publicadas) cuando los mensajes son grandes?",
+      "opts": [
+        "El desorden en la recepción.",
+        "Cualquier interbloqueo, de forma automática.",
+        "La inversión de prioridad.",
+        "La acumulación de bloques en el sistema de mensajes, que tiene memoria limitada.",
+        "La pérdida de mensajes."
+      ],
+      "correct": 3,
+      "justification": "Revisada: no bloqueante no significa memoria ilimitada ni ausencia automática de interbloqueo (problema 76)."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Cuál es la característica principal del envío síncrono (s_send)?",
+      "opts": [
+        "El mensaje puede perderse.",
+        "El emisor nunca se bloquea.",
+        "El receptor se bloquea siempre.",
+        "El mensaje se almacena en un búfer.",
+        "El emisor se bloquea hasta que el receptor acepta el mensaje."
+      ],
+      "correct": 4,
+      "justification": "Convenio de la relación: s_send se completa cuando el receptor acepta el mensaje, no cuando termina de procesarlo."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué construcción permite esperar a varios eventos de comunicación a la vez?",
+      "opts": [
+        "for",
+        "while",
+        "receive",
+        "select",
+        "if"
+      ],
+      "correct": 3,
+      "justification": "La espera selectiva."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "En RMS, la prioridad de una tarea depende de…",
+      "opts": [
+        "Su plazo.",
+        "Su instante de llegada.",
+        "Su tiempo de cómputo.",
+        "Su periodo.",
+        "Su utilización."
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.35."
+    },
+    {
+      "tema": "T3/T4 · Otros años (revisadas)",
+      "q": "¿Qué significa RMS?",
+      "opts": [
+        "Real Memory Scheduler.",
+        "Random Monotonic Scheme.",
+        "Response Maximum System.",
+        "Real-Time Multicore Scheduler.",
+        "Rate Monotonic Scheduling."
+      ],
+      "correct": 4,
+      "justification": "Cadencia monótona."
+    }
+  ]
+}

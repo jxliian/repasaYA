@@ -1,0 +1,1468 @@
+{
+  "subject": "informatica/sistemas-concurrentes-y-distribuidos",
+  "type": "test",
+  "group": "t34",
+  "penalty": 0.5,
+  "examSize": 35,
+  "title": "Test Temas 3 y 4 · generadosIA",
+  "description": "112 preguntas nuevas de nivel examen de paso de mensajes (MPI, select, diseño de servidores) y tiempo real (ejecutivo cíclico, RMS, EDF, protocolos de recursos y servidores de aperiódicas), cada una con su justificación. Están hechas para que la opción correcta no se note por la forma. Simulacro de 35 preguntas: un fallo resta medio acierto.",
+  "order": -18,
+  "items": [
+    {
+      "tema": "generadosIA · T3 · Arquitecturas y SPMD",
+      "q": "Según las diapositivas, el inconveniente principal de un multiprocesador con memoria común es…",
+      "opts": [
+        "la imposibilidad de usar semáforos o monitores",
+        "la falta de escalabilidad",
+        "que obliga a usar paso de mensajes entre procesadores",
+        "que no admite hebras de usuario en varios procesadores",
+        "que es más difícil de programar que un multicomputador"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.6: en un multiprocesador el inconveniente principal es la falta de escalabilidad, y el hardware de interconexión procesadores-memorias es caro. «Más difícil de programar» es el inconveniente del multicomputador, y allí son los semáforos y monitores los que no se pueden usar."
+    },
+    {
+      "tema": "generadosIA · T3 · Arquitecturas y SPMD",
+      "q": "¿Cuál de estas afirmaciones sobre los multicomputadores es correcta?",
+      "opts": [
+        "No suelen presentar problemas de escalabilidad",
+        "Se programan con las mismas primitivas que un multiprocesador",
+        "Necesitan una red de interconexión procesadores-memorias cara",
+        "Su principal ventaja es que son más fáciles de programar",
+        "Comparten una memoria de acceso común a todos los nodos"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 3.7: no hay memoria común, son más difíciles de programar, no suelen tener el problema de la escalabilidad y las primitivas clásicas de memoria compartida no se pueden utilizar. La interconexión cara es propia del multiprocesador."
+    },
+    {
+      "tema": "generadosIA · T3 · Arquitecturas y SPMD",
+      "q": "El estilo SPMD se describe en las diapositivas como…",
+      "opts": [
+        "un modelo en el que cada proceso ejecuta un programa diferente",
+        "una variante del modelo MIMD que no exige una arquitectura especial",
+        "una variante del modelo SIMD que necesita procesadores vectoriales",
+        "un modelo en que todos los procesos ejecutan la misma instrucción a la vez",
+        "un caso particular de MISD con un único flujo de datos"
+      ],
+      "correct": 1,
+      "justification": "SPMD (3.9–3.10): mismo programa sobre datos distintos, solución intermedia entre SIMD y MIMD. Es una variante de MIMD y no necesita arquitectura especial (a diferencia de SIMD). Los procesos ejecutan el mismo código de forma independiente, no en sincronía de instrucción."
+    },
+    {
+      "tema": "generadosIA · T3 · Arquitecturas y SPMD",
+      "q": "En SPMD, ¿qué permite que procesos con el mismo código hagan cosas distintas?",
+      "opts": [
+        "que el programa se divide en módulos antes de compilarlo",
+        "que cada uno se compila con opciones diferentes",
+        "que cada proceso usa un comunicador distinto",
+        "que el sistema operativo asigna funciones diferentes a cada nodo",
+        "el identificador distinto que recibe cada proceso"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.10: tras la compilación, a cada proceso paralelo se le asigna un identificador distinto, y con él cada uno ejecuta una parte distinta del programa común (en MPI, MPI_Comm_rank)."
+    },
+    {
+      "tema": "generadosIA · T3 · Arquitecturas y SPMD",
+      "q": "En el ejemplo SPMD del cliente y los trabajadores, tras «c{2} = 5» y «spmd f = c * b; end» (con b = 4 en el cliente), el trabajador 2 tiene f igual a…",
+      "opts": [
+        "5",
+        "no definido, porque los trabajadores no pueden leer b",
+        "20",
+        "8",
+        "4"
+      ],
+      "correct": 2,
+      "justification": "El cliente puede cambiar variables de los trabajadores: c{2} = 5 pone c = 5 en el trabajador 2. Los trabajadores pueden leer (no cambiar) las del cliente, así que f = 5 · 4 = 20. En el trabajador 1, c = 1 y f = 4."
+    },
+    {
+      "tema": "generadosIA · T3 · Arquitecturas y SPMD",
+      "q": "Sobre las variables en el modelo SPMD de las diapositivas, ¿qué es correcto?",
+      "opts": [
+        "solo pueden compartirse variables declaradas como globales",
+        "el cliente puede leer y cambiar las de los trabajadores",
+        "los trabajadores pueden leer y cambiar las del cliente",
+        "los trabajadores pueden cambiar las del cliente, pero no leerlas",
+        "ni el cliente ni los trabajadores ven variables ajenas"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.11: las variables del cliente pueden ser leídas por los trabajadores, pero no cambiadas; las de los trabajadores pueden ser leídas o cambiadas por el cliente."
+    },
+    {
+      "tema": "generadosIA · T3 · Arquitecturas y SPMD",
+      "q": "¿Cuál NO aparece en las diapositivas como inconveniente de la programación distribuida y paralela?",
+      "opts": [
+        "aprender un paradigma con varias líneas de ejecución a la vez",
+        "la necesidad de variables globales compartidas",
+        "que depurar bien exige acceso a la memoria y a las cachés",
+        "que depurar bien exige acceso a la red de interconexión",
+        "que la depuración se vuelve una tarea muy difícil"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.8: el paradigma es justo el contrario, sin variables globales compartidas. Los otros cuatro sí aparecen como inconvenientes."
+    },
+    {
+      "tema": "generadosIA · T3 · Semántica de send/receive",
+      "q": "En el contexto de send/receive, la «propiedad de seguridad» de una operación significa que…",
+      "opts": [
+        "el valor recibido coincide con el que se envió",
+        "nunca dos procesos están a la vez en la sección crítica",
+        "el mensaje no puede ser leído por un proceso no autorizado",
+        "el emisor no se bloquea aunque el receptor no esté listo",
+        "la operación nunca provoca un interbloqueo"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 3.12: no se cumple si se permite alterar el dato después de que send vuelva pero antes de que termine la transmisión; se cumple si el valor enviado coincide con el recibido. No tiene que ver con la seguridad del tema 1 ni con la confidencialidad."
+    },
+    {
+      "tema": "generadosIA · T3 · Semántica de send/receive",
+      "q": "Según la tabla de operaciones bloqueantes, el paso de mensajes bloqueante con búfer y con hardware especializado tiene…",
+      "opts": [
+        "sincronización relajada y no es seguro",
+        "sincronización completa y no es seguro",
+        "sincronización relajada y es seguro",
+        "ninguna sincronización y seguridad a cargo del programador",
+        "sincronización por citas y no es seguro"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 3.13: sin búfer → citas, seguro; con búfer y hardware → sincronización relajada, seguro; con búfer sin hardware → sincronización, seguro. Todas las bloqueantes son seguras; la seguridad a cargo del programador es de las no bloqueantes."
+    },
+    {
+      "tema": "generadosIA · T3 · Semántica de send/receive",
+      "q": "En el mecanismo de citas…",
+      "opts": [
+        "el receptor vuelve antes de recibir los datos si hay hardware",
+        "solo puede esperar el receptor; el emisor nunca se bloquea",
+        "la transmisión empieza primero y la cita se produce al terminar de copiar los datos",
+        "el emisor deja el mensaje en un búfer y continúa enseguida",
+        "la cita tiene lugar antes de que empiece la transmisión de los datos"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.14: es la operación bloqueante sin búfer. La cita ocurre antes de transmitir; el estado del emisor se mantiene hasta que vuelve la recepción, y emisor o receptor pueden sufrir espera ociosa hasta la cita."
+    },
+    {
+      "tema": "generadosIA · T3 · Semántica de send/receive",
+      "q": "En el paso de mensajes bloqueante con búfer, el emisor…",
+      "opts": [
+        "vuelve enseguida salvo que el búfer esté lleno",
+        "vuelve antes de copiar el mensaje y debe comprobarlo con wait",
+        "no vuelve hasta que el receptor ha ejecutado receive",
+        "siempre espera a que el receptor termine de procesar los datos",
+        "vuelve enseguida incluso con el búfer lleno, perdiendo mensajes"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 3.15: el emisor vuelve inmediatamente salvo que se llene el búfer; receive no vuelve hasta tener todos los datos (sin hardware especializado). Volver antes de copiar es lo propio de las no bloqueantes."
+    },
+    {
+      "tema": "generadosIA · T3 · Semántica de send/receive",
+      "q": "Sin hardware especializado, ¿cuál es la causa de ineficiencia del paso de mensajes mediante búfer?",
+      "opts": [
+        "la espera ociosa del emisor hasta la cita",
+        "que los datos se pueden corromper durante la transmisión",
+        "la pérdida de mensajes cuando el búfer se llena",
+        "la sobrecarga de gestionar el búfer",
+        "que el receptor tiene que sondear el búfer con espera ocupada"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 3.16: síncrono (citas) → espera ociosa de un proceso; mediante búfer → sobrecarga por gestión del búfer. La solución propuesta es usar operaciones que no se bloqueen."
+    },
+    {
+      "tema": "generadosIA · T3 · Semántica de send/receive",
+      "q": "Con operaciones de paso de mensajes no bloqueantes, ¿quién garantiza la propiedad de seguridad?",
+      "opts": [
+        "el programador, en exclusiva",
+        "el hardware de comunicaciones, si existe",
+        "el sistema de paso de mensajes, copiando el dato al búfer",
+        "nadie: las no bloqueantes nunca son seguras",
+        "el receptor, que devuelve un acuse de recibo"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 3.17: el cumplimiento de la seguridad pasa a ser responsabilidad exclusiva del programador, que no debe modificar los datos hasta comprobar (Test/Wait) que la operación ha terminado. Pueden ser seguras si se usan bien."
+    },
+    {
+      "tema": "generadosIA · T3 · Semántica de send/receive",
+      "q": "En una operación receive no bloqueante, ¿de qué depende que vuelva antes de terminar la transmisión?",
+      "opts": [
+        "de que el emisor haya usado un envío síncrono",
+        "del tamaño del búfer del sistema operativo",
+        "de que exista hardware especializado",
+        "de que se haya llamado antes a MPI_Probe",
+        "de que el mensaje tenga una etiqueta concreta"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 3.17: receive vuelve, o no, antes de terminarse la transmisión dependiendo de si existe o no hardware especializado."
+    },
+    {
+      "tema": "generadosIA · T3 · Semántica de send/receive",
+      "q": "¿Qué ventaja tiene el paso de mensajes no bloqueante con búfer frente al no bloqueante sin búfer?",
+      "opts": [
+        "elimina la necesidad de operaciones de comprobación",
+        "garantiza la seguridad sin intervención del programador",
+        "permite reutilizar el búfer de envío inmediatamente sin riesgo",
+        "reduce el tiempo de espera del receptor",
+        "obliga al emisor a esperar la cita y evita copias"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 3.18: con búfer se reduce el tiempo de espera, porque receive provoca la transferencia inmediata de los datos del búfer a la memoria del receptor. La seguridad sigue siendo cosa del programador."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "¿Qué campos forman el envoltorio de un mensaje MPI?",
+      "opts": [
+        "comunicador, búfer y estado",
+        "etiqueta, contador, tipo de datos y comunicador",
+        "origen, destino, tipo de datos y tamaño",
+        "búfer, contador y tipo de datos",
+        "origen o destino, etiqueta y comunicador"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.21: el envoltorio tiene destino/origen, etiqueta y comunicador; el cuerpo tiene búfer, contador y tipo de datos."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "¿En qué campo de MPI_Recv no se puede usar comodín?",
+      "opts": [
+        "en el comunicador",
+        "en ninguno: los tres admiten comodín",
+        "en la etiqueta",
+        "en el origen",
+        "en el origen ni en la etiqueta"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 3.24: se puede usar MPI_ANY_SOURCE en el origen y MPI_ANY_TAG en la etiqueta, pero el campo comunicador carece de comodín."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "¿Cuándo se completa MPI_Ssend?",
+      "opts": [
+        "cuando MPI_Probe detecta el mensaje en el receptor",
+        "cuando el receptor termina de procesar el mensaje",
+        "cuando termina de copiar el mensaje en el búfer del sistema",
+        "inmediatamente, y se comprueba después con MPI_Wait",
+        "cuando se produce la cita con el MPI_Recv concordante"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.23: MPI_Send se completa al copiar al búfer; MPI_Ssend, cuando hay cita con el proceso que llama a MPI_Recv y concuerdan los envoltorios; MPI_Recv, cuando hay un mensaje pendiente conforme."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "Si el mensaje que llega es mayor que el tamaño que declara MPI_Recv…",
+      "opts": [
+        "el resultado es indefinido pero sigue ejecutando",
+        "se truncan los datos sobrantes y sigue",
+        "el programa aborta",
+        "MPI_Recv espera a que llegue otro mensaje más pequeño",
+        "se devuelve el tamaño real en el contador y se reintenta"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 3.24: mensaje recibido mayor que el esperado → el programa aborta. Tipos incompatibles → resultado indefinido. Son dos errores distintos."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "¿Cómo obtiene el receptor el número de elementos de un mensaje ya recibido?",
+      "opts": [
+        "leyendo el campo MPI_TAG del estado",
+        "con MPI_Iprobe sobre el mismo mensaje",
+        "con el valor devuelto por MPI_Recv",
+        "con MPI_Comm_size sobre el comunicador",
+        "con MPI_Get_count sobre el MPI_Status"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.24: tamaño con MPI_Get_Count(status, t_datos, cont); el estado (último parámetro de MPI_Recv) da además origen y etiqueta. MPI_Recv devuelve un código de error (MPI_SUCCESS)."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "¿Qué diferencia hay entre MPI_Probe y MPI_Iprobe?",
+      "opts": [
+        "MPI_Probe necesita el tamaño del mensaje y MPI_Iprobe no",
+        "MPI_Iprobe bloquea hasta que hay mensaje y MPI_Probe no",
+        "MPI_Probe recibe el mensaje y lo guarda; MPI_Iprobe solo consulta si ha llegado",
+        "MPI_Probe bloquea hasta que hay mensaje; MPI_Iprobe vuelve enseguida",
+        "las dos reciben el mensaje, pero solo MPI_Iprobe sin bloquear"
+      ],
+      "correct": 3,
+      "justification": "Diapositivas 3.26–3.27: las dos solo comprueban si hay un mensaje y rellenan el estado; ninguna lo recibe (después hay que llamar a MPI_Recv). Probe es bloqueante; Iprobe vuelve inmediatamente con flag."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "Un proceso llama a MPI_Isend y, justo después, modifica el búfer que estaba enviando. ¿Qué puede pasar?",
+      "opts": [
+        "nada: MPI_Isend ya ha copiado el mensaje al volver",
+        "que el programa aborte por tamaño incorrecto",
+        "que MPI_Isend se bloquee hasta que termine la copia",
+        "que el receptor reciba datos alterados",
+        "que el mensaje se reenvíe automáticamente con los datos nuevos"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 3.25: MPI_Isend vuelve antes de comenzar a copiar el mensaje. Hasta que MPI_Wait o MPI_Test confirmen que ha terminado, tocar el búfer rompe la propiedad de seguridad."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "¿Qué operación bloquea al proceso hasta que una operación no bloqueante termina de forma segura?",
+      "opts": [
+        "MPI_Test",
+        "MPI_Iprobe",
+        "MPI_Request_free",
+        "MPI_Irecv",
+        "MPI_Wait"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.28: MPI_Wait bloquea hasta que la operación identificada por la solicitud termina de forma segura. MPI_Test solo lo comprueba (flag); MPI_Request_free libera la solicitud."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "En la criba de Eratóstenes en pipeline de las diapositivas, cada proceso filtro…",
+      "opts": [
+        "comprueba cada número que le llega con todos los primos encontrados hasta entonces",
+        "recibe números de cualquier proceso con MPI_ANY_SOURCE",
+        "se queda con el primer número que recibe y descarta sus múltiplos",
+        "envía al siguiente solo los múltiplos de su número",
+        "reenvía todos los números y el impresor elimina los compuestos"
+      ],
+      "correct": 2,
+      "justification": "Diapositivas 3.29–3.30: el filtro recibe su primer valor (primo), lo envía al impresor y después pasa al siguiente solo los x con x % valor != 0."
+    },
+    {
+      "tema": "generadosIA · T3 · MPI",
+      "q": "En MPI, ¿qué indica MPI_COMM_WORLD?",
+      "opts": [
+        "el número total de procesos lanzados con mpirun",
+        "el comunicador del proceso maestro",
+        "el comunicador que se usa por defecto solo en las operaciones colectivas",
+        "el identificador del proceso que llama",
+        "el comunicador que incluye a todos los procesos del programa"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.20: MPI_COMM_WORLD es el comunicador universal, que incluye a todos los procesos. El número de procesos se obtiene con MPI_Comm_size y el identificador con MPI_Comm_rank."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "¿Por qué es incorrecta la solución del museo en la que el controlador hace receive(P1) y luego receive(P2) alternativamente?",
+      "opts": [
+        "porque dos puertas no pueden enviar al mismo proceso",
+        "porque el contador se incrementa dos veces por cada persona que entra al museo",
+        "porque si solo entra gente por una puerta, esa puerta se bloquea",
+        "porque los receive no bloqueantes pierden mensajes",
+        "porque el controlador termina antes que las puertas"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 3.32: con operaciones bloqueantes, si llegan varias personas seguidas por P1, P1 queda bloqueada en su send mientras el controlador espera en receive(P2). Las órdenes deterministas obligan a fijar de antemano a quién escuchar."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "En el paradigma cliente/servidor de las diapositivas, el servidor se caracteriza por…",
+      "opts": [
+        "atender las peticiones de los clientes estrictamente en el orden de sus índices",
+        "tener carácter activo y enviar las peticiones de servicio",
+        "usar únicamente paso de mensajes asíncrono no bloqueante",
+        "comunicarse uno a uno con un único cliente cada vez que arranca",
+        "tener carácter pasivo y elegir de forma no determinista entre peticiones"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.33: comunicación muchos a uno; el cliente es activo (envía peticiones) y el servidor pasivo (recibe y responde), con selección no determinista entre las comunicaciones posibles."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "Una guarda de un select es «potencialmente ejecutable» cuando…",
+      "opts": [
+        "no tiene sentencia de entrada y su condición es cierta",
+        "su condición es cierta y el emisor nombrado aún no ha iniciado el send",
+        "se ha ejecutado en la vuelta anterior del bucle",
+        "su condición es cierta y el emisor nombrado ya ha iniciado un send concordante",
+        "su condición es falsa pero el emisor ya ha iniciado el send"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.40: ejecutable = condición cierta y, si tiene receive, el emisor ya inició un send concordante; potencialmente ejecutable = condición cierta pero el emisor aún no ha iniciado el send; no ejecutable = condición falsa."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "Al llegar a un select hay dos guardas ejecutables con receive: la de P3 (cuyo send empezó primero) y la de P1. Según las diapositivas…",
+      "opts": [
+        "se selecciona la de P3",
+        "se espera a que una de ellas deje de ser ejecutable",
+        "se ejecutan las dos, una detrás de otra",
+        "se selecciona la de P1, por tener menor índice",
+        "se selecciona cualquiera de las dos de forma no determinista"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 3.41, regla 1: si hay guardas ejecutables con sentencia de entrada, se selecciona aquella cuyo send se inició antes (esto garantiza a veces la equidad). El no determinismo puro es para ejecutables sin receive."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "Un select tiene una guarda con condición falsa y otra con condición cierta cuyo emisor todavía no ha enviado nada. ¿Qué ocurre?",
+      "opts": [
+        "se produce un error o se levanta una excepción",
+        "se ejecuta la guarda de condición falsa",
+        "se elige una de las dos de forma no determinista",
+        "el proceso se suspende hasta que ese emisor inicie el send",
+        "el select termina enseguida sin ejecutar ninguna alternativa y el bucle sigue"
+      ],
+      "correct": 3,
+      "justification": "Regla 3 (3.41): si no hay ejecutables pero sí potencialmente ejecutables, la instrucción espera hasta que alguno de los nombrados inicie un send. Solo hay error si no hay ni ejecutables ni potencialmente ejecutables."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "¿En qué caso un select produce normalmente un error o una excepción?",
+      "opts": [
+        "cuando hay varias guardas ejecutables a la vez",
+        "cuando ninguna guarda es ejecutable en ese instante",
+        "cuando dos emisores envían al mismo tiempo",
+        "cuando una de las guardas no tiene ninguna sentencia de entrada asociada",
+        "cuando todas las condiciones de sus guardas son falsas"
+      ],
+      "correct": 4,
+      "justification": "Regla 4 (3.41): sin guardas ejecutables ni potencialmente ejecutables, es decir, con todas las condiciones falsas. «Ninguna ejecutable» no basta: si hay potencialmente ejecutables, el select espera."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "¿Cuándo selecciona un select de forma no determinista según las diapositivas?",
+      "opts": [
+        "cuando solo hay guardas potencialmente ejecutables",
+        "cuando hay varias guardas ejecutables con receive",
+        "cuando hay guardas ejecutables pero ninguna tiene receive",
+        "siempre, porque el select es no determinista por definición",
+        "cuando todas las condiciones son falsas"
+      ],
+      "correct": 2,
+      "justification": "Regla 2 (3.41). Con receive se elige el send iniciado antes (regla 1); con solo potenciales se espera (regla 3); con todas falsas hay error (regla 4)."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "En un select con prioridad…",
+      "opts": [
+        "se elige siempre la alternativa cuyo emisor tiene más prioridad",
+        "solo se puede escribir una alternativa con receive",
+        "la selección sigue siendo no determinista entre las ejecutables",
+        "se ejecutan primero las guardas sin sentencia de entrada",
+        "el orden en que aparecen las alternativas fija su prioridad"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 3.42: en el select con prioridad la selección deja de ser no determinista, porque el orden de aparición de las alternativas establece su prioridad."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "En el productor-consumidor con select de las diapositivas, ¿qué garantiza la seguridad del acceso al búfer?",
+      "opts": [
+        "que el proceso intermedio use un semáforo interno",
+        "las guardas cont < tam y 0 < cont",
+        "que el consumidor pida antes de recibir",
+        "el orden FIFO de los índices esc y lec",
+        "que el productor use s_send en lugar de send"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 3.43: no se conoce de antemano el orden de las peticiones; las guardas garantizan la propiedad de seguridad (no insertar con el búfer lleno ni extraer con el búfer vacío)."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "En el productor-consumidor con select, el consumidor ejecuta s_send(s,B) y después receive(v,B). ¿Por qué no hace solo receive(v,B)?",
+      "opts": [
+        "porque receive no se puede usar dentro de un bucle",
+        "porque el búfer no conoce la identidad del consumidor",
+        "porque s_send es más eficiente que receive",
+        "porque el búfer solo puede seleccionar comunicaciones que recibe",
+        "porque así evita que el productor llene el búfer antes de que el consumidor lea"
+      ],
+      "correct": 3,
+      "justification": "Las guardas del select solo incluyen sentencias de entrada (receive). Para que el búfer pueda poner la extracción bajo la guarda 0 < cont, el consumidor tiene que mandar primero una petición que el búfer recibe; después el búfer le envía el dato."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "En el ejemplo de las guardas indexadas «for i := 0 to n-1 when suma[i] < 100 receive(numero, fuente[i])», ¿cuál es el resultado de una ejecución del select?",
+      "opts": [
+        "se recibe un número de una fuente con suma menor que 100",
+        "se recibe de la fuente de menor índice con suma menor que 100",
+        "se recibe de las fuentes en orden, de la 0 a la n−1",
+        "se recibe de todas las fuentes hasta que todas llegan a 100",
+        "se recibe un número de cada fuente con suma menor que 100"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 3.45: la construcción indexada equivale a n alternativas, pero el select ejecuta solo una: se recibe un número de un fuente[i] cuya suma era menor que 100 antes de recibir."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "En el servidor que suma números con un select y rama else, ¿cuándo termina el bucle?",
+      "opts": [
+        "cuando la primera suma llega a 100",
+        "cuando un emisor deja de enviar números",
+        "cuando todas las sumas han llegado a 100",
+        "nunca: la rama else solo se ejecuta si hay un error",
+        "cuando no hay mensajes pendientes en ese instante"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 3.46: los emisores envían continuamente, así que las guardas son ejecutables hasta que suma[i] ≥ 100 para todo i. Entonces todas las condiciones son falsas, se ejecuta else y continuar pasa a false."
+    },
+    {
+      "tema": "generadosIA · T3 · Servidores, guardas y select",
+      "q": "¿Qué sentencia permite a un servidor reaccionar a varios estímulos sin depender del orden temporal de envío?",
+      "opts": [
+        "una cadena de if-else sobre los emisores",
+        "una barrera entre todos los emisores",
+        "la espera selectiva (select)",
+        "un bucle de receive con origen fijo",
+        "un switch sobre el identificador del emisor"
+      ],
+      "correct": 2,
+      "justification": "Diapositivas 3.32 y 3.37: las órdenes condicionales deterministas no sirven para servidores; el select resuelve recibir una entre varias señales pendientes sin depender del orden de envío."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En el anillo de N procesos que suman valores (problema 68), ¿por qué basta con N−1 rondas?",
+      "opts": [
+        "porque en cada ronda cada proceso transmite dos valores a la vez a su sucesor",
+        "porque en la ronda N cada proceso recibiría su propio valor",
+        "porque el último mensaje se pierde al cerrar el anillo",
+        "porque el proceso 0 no participa en la última ronda",
+        "porque N rondas provocan siempre un interbloqueo"
+      ],
+      "correct": 1,
+      "justification": "En la ronda r, P[i] recibe el valor nacido en P[i−r]. Con r = 1..N−1 recibe una vez cada valor ajeno; la ronda N le devolvería el suyo, que ya estaba sumado."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En el anillo con s_send, ¿qué cambio evita el interbloqueo para cualquier N?",
+      "opts": [
+        "añadir una ronda inicial de sincronización",
+        "que todos los procesos empiecen con receive",
+        "usar MPI_ANY_SOURCE en todas las recepciones",
+        "que un solo proceso empiece cada ronda recibiendo",
+        "que los procesos impares envíen dos veces por ronda"
+      ],
+      "correct": 3,
+      "justification": "Si todos empiezan con s_send hay espera circular. Basta con que uno (P[0]) haga receive y luego s_send: la cadena se deshace. Si todos empezaran con receive, también se bloquearían."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En el búfer de difusión para tres consumidores (problema 66), con np elementos producidos y sig[c] leídos por el consumidor c, la condición correcta para admitir una escritura es…",
+      "opts": [
+        "sig[c] < np para algún c",
+        "np − min(sig) < B",
+        "np − min(sig) ≤ B",
+        "np − max(sig) < B",
+        "np < B"
+      ],
+      "correct": 1,
+      "justification": "La nueva escritura pisa la casilla del elemento np−B; solo se puede si el consumidor más lento ya lo ha leído, es decir, min(sig) > np − B. Con ≤ se podría sobrescribir un elemento no leído por todos."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En el controlador que prohíbe exactamente 13 usuarios (problema 70), partiendo de 0 y con incrementos unitarios, la ocupación máxima alcanzable es…",
+      "opts": [
+        "13",
+        "14",
+        "ilimitada, porque 14 no está prohibido",
+        "n, el número de clientes",
+        "12"
+      ],
+      "correct": 4,
+      "justification": "Para llegar a 14 hay que pasar por 13, y la entrada de 12 a 13 está prohibida. El estado 13 actúa de barrera: la ocupación queda en [0, 12]."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En el impresor del problema 71 (n0 + n1 ≤ 2·n2 y 0/1 alternando), ¿qué dígito puede aceptarse al principio?",
+      "opts": [
+        "ninguno hasta que lleguen los tres",
+        "solo el 0",
+        "cualquiera de los tres",
+        "solo el 2",
+        "el 0 o el 1, pero no el 2"
+      ],
+      "correct": 3,
+      "justification": "Con n0 = n1 = n2 = 0, aceptar un 0 o un 1 daría 1 ≤ 0, falso. La guarda del 2 es siempre cierta. Cada 2 da margen para dos dígitos 0/1."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En el problema 71, la guarda del productor 2 es siempre cierta. ¿Qué hace falta para que P0 y P1 no sean pospuestos indefinidamente?",
+      "opts": [
+        "añadir una rama else al select",
+        "dar prioridad al productor 2 en el select",
+        "reducir la capacidad del búfer a uno",
+        "usar send asíncrono en lugar de s_send",
+        "suponer una política de selección justa"
+      ],
+      "correct": 4,
+      "justification": "Si el select eligiera siempre a P2, P0 y P1 esperarían para siempre con su guarda cierta. La relación dice que el select no presupone justicia, así que hay que añadirla como hipótesis (por ejemplo, el send iniciado antes primero)."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "¿Puede un receptor anunciar con certeza qué emisor INICIÓ primero su s_send (problema 73) usando receive con ANY?",
+      "opts": [
+        "No: obtiene la primera comunicación completada, no la primera iniciada",
+        "Sí, si todos los emisores usan el mismo comunicador",
+        "Sí, porque ANY respeta el orden global de inicio de los envíos",
+        "No, porque receive con ANY no admite envíos síncronos",
+        "Sí, porque el s_send que se inició antes siempre es el primero en completarse"
+      ],
+      "correct": 0,
+      "justification": "Sin reloj ni orden global, el receptor solo ve qué cita se completa antes, que depende de la red y la planificación. La versión implementable es anunciar la primera comunicación aceptada."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En el intercambio completo entre N procesos con s_send (problema 74), ¿qué pasa si todos hacen sus s_send antes de cualquier recepción?",
+      "opts": [
+        "funciona si el sistema tiene búfer suficiente",
+        "se interbloquean con seguridad",
+        "funciona si N es impar",
+        "funciona si N es par",
+        "se pierden mensajes, pero no hay bloqueo"
+      ],
+      "correct": 1,
+      "justification": "Cada s_send espera a que el destinatario haga receive, pero todos están enviando: espera circular. Con s_send no hay búfer que valga; eso sería con send asíncrono (apartado b)."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "¿Cuántos mensajes de datos se transmiten en total en el intercambio completo entre N procesos?",
+      "opts": [
+        "N(N−1)",
+        "2N",
+        "N−1",
+        "N(N−1)/2",
+        "N"
+      ],
+      "correct": 0,
+      "justification": "Cada uno de los N procesos envía un carácter a cada uno de los otros N−1."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En la solución del problema 76 con i_send, i_receive y waitall, ¿por qué se publican primero todas las recepciones?",
+      "opts": [
+        "porque i_send no puede llamarse antes que i_receive",
+        "para que waitall pueda esperar solo a las recepciones",
+        "para poder reutilizar los búferes de envío enseguida",
+        "porque así el sistema de mensajes no necesita memoria",
+        "para que cada envío encuentre ya su búfer de destino"
+      ],
+      "correct": 4,
+      "justification": "Con las recepciones publicadas, los bloques pueden transferirse directamente sin acumularse en el sistema de mensajes. Aun así, no bloqueante no significa memoria ilimitada ni ausencia automática de interbloqueo."
+    },
+    {
+      "tema": "generadosIA · T3 · Diseño con paso de mensajes (relación)",
+      "q": "En el receptor con select y rama else que duerme 10 s (problema 72), si un mensaje llega justo después de evaluar las guardas…",
+      "opts": [
+        "provoca un error en la evaluación del select de la vuelta siguiente",
+        "despierta inmediatamente al receptor",
+        "se pierde, porque nadie lo estaba esperando",
+        "hace que se ejecute la rama else otra vez",
+        "puede esperar hasta unos 10 s antes de ser atendido"
+      ],
+      "correct": 4,
+      "justification": "El else solo dice que no había mensajes en ese instante, no en los siguientes 10 s. El mensaje (enviado con send seguro) queda pendiente y se atiende al despertar: añade una latencia de hasta 10 s."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "Según las diapositivas, ¿qué define un sistema de tiempo real?",
+      "opts": [
+        "que responde en menos tiempo que un sistema convencional",
+        "que la corrección depende también de cuándo esté el resultado",
+        "que interactúa continuamente con el usuario",
+        "que procesa los datos en línea, conforme van llegando, sin almacenarlos",
+        "que usa un sistema operativo con prioridades"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.2: los STR se confunden con sistemas en línea, interactivos y rápidos. Un STR es aquel en el que la respuesta correcta no solo depende de que haga lo que tiene que hacer, sino también de cuándo esté disponible el resultado."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "¿Cuál NO es una de las propiedades definitorias de un STR en las diapositivas?",
+      "opts": [
+        "la responsividad",
+        "el determinismo",
+        "la confiabilidad",
+        "la eficiencia",
+        "la reactividad"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.2: reactividad, determinismo, responsividad y confiabilidad."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "En la clasificación por criticidad de las diapositivas, «reservas de vuelos» es un ejemplo de…",
+      "opts": [
+        "sistema interactivo, no de tiempo real",
+        "sistema permisivo (soft)",
+        "sistema en línea sin plazos",
+        "sistema estricto (firm)",
+        "sistema de misión crítica (hard)"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.4: misión crítica = control de aterrizaje; estrictos = reservas de vuelos; permisivos = adquisición de datos meteorológicos."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "¿Qué complemento asocian las diapositivas a los sistemas de misión crítica?",
+      "opts": [
+        "tolerancia a fallos",
+        "calidad de respuesta",
+        "alta productividad",
+        "medidas de fiabilidad",
+        "interactividad"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.4: misión crítica → tolerancia a fallos; estrictos → calidad de respuesta; permisivos → medidas de fiabilidad."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "¿Qué diferencia a GPST de UTC?",
+      "opts": [
+        "UTC es una escala continua y GPST no",
+        "GPST no introduce segundos intercalares",
+        "GPST se obtiene del IAT añadiendo segundos intercalares",
+        "GPST se basa en relojes astronómicos y UTC en atómicos",
+        "UTC empezó el 6 de enero de 1980"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.5: GPST es continua, sin segundos intercalares, basada en los relojes atómicos del GPS, con origen el 6/1/1980 a las 0 h UTC. UTC se obtiene del IAT introduciendo segundos intercalares cuando corresponde."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "Con un contador de 32 bits y resolución de 1 µs, el periodo de desbordamiento es de unos…",
+      "opts": [
+        "429,5 segundos",
+        "119,3 horas",
+        "71,58 minutos",
+        "4,29 segundos",
+        "49,71 días"
+      ],
+      "correct": 2,
+      "justification": "T = 2^32 · 1 µs = 4.294,97 s ≈ 71,58 min. 429,5 s es con 100 ns, 119,3 h con 100 µs y 49,71 días con 1 ms."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "¿Cuántos bits necesita como mínimo un contador para medir 24 horas con resolución de 1 µs?",
+      "opts": [
+        "36",
+        "37",
+        "32",
+        "24",
+        "40"
+      ],
+      "correct": 1,
+      "justification": "24 · 3600 · 10^6 = 8,64·10^10 ticks; 2^36 ≈ 6,87·10^10 se queda corto y 2^37 ≈ 1,37·10^11 llega. ⌈log2 8,64·10^10⌉ = 37."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "Según las diapositivas, un reloj de tiempo real está formado por…",
+      "opts": [
+        "un temporizador, una interrupción y un manejador",
+        "un oscilador, un registro de comparación y el planificador",
+        "un oscilador, un contador y software",
+        "hardware de comunicaciones y un servidor de tiempo",
+        "un contador monótono y una escala UTC"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.6: concepto de reloj de tiempo real = {oscilador, contador, software}."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "Los temporizadores, según las diapositivas…",
+      "opts": [
+        "nunca presentan deriva",
+        "solo pueden ser periódicos",
+        "son instrucciones del lenguaje de programación",
+        "se programan con un único parámetro, que es su periodo de disparo",
+        "se activan con una llamada al sistema operativo"
+      ],
+      "correct": 4,
+      "justification": "Diapositivas 4.7–4.8: se activan con una operación del sistema operativo (no son instrucciones del lenguaje), son relojes especializados, pueden ser de un disparo o periódicos y pueden presentar deriva. Se programan con un tiempo de arranque y uno de parada."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "Una tarea periódica se programa como «do { Accion(); sleep_for(T); }». ¿Qué problema tiene?",
+      "opts": [
+        "que se activa antes de lo debido en cada vuelta",
+        "deriva local que se corrige sola en la vuelta siguiente",
+        "deriva acumulativa: el error crece en cada activación",
+        "ninguno, si T es mayor que el tiempo de Accion()",
+        "que pierde activaciones solo si hay expulsiones"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.10: cada vuelta dura T más lo que tarda la acción, y ese error se acumula; es imposible activarla cada periodo exacto. Con sleep_until(siguiente += T) se elimina."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "Una tarea con periodo 50 ms usa sleep_for(50) tras ejecutarse, y sus ejecuciones duran 12, 8 y 15 ms. ¿En qué instante es la cuarta activación?",
+      "opts": [
+        "200 ms",
+        "135 ms",
+        "170 ms",
+        "150 ms",
+        "185 ms"
+      ],
+      "correct": 4,
+      "justification": "0 → 0+12+50 = 62 → 62+8+50 = 120 → 120+15+50 = 185. Con sleep_until sería 150; la diferencia (35 ms) es la deriva acumulada."
+    },
+    {
+      "tema": "generadosIA · T4 · STR, relojes y temporizadores",
+      "q": "¿Qué elimina realmente la versión con sleep_until(siguiente_instante += T)?",
+      "opts": [
+        "la latencia de despertar, pero no la deriva acumulativa",
+        "la necesidad de un reloj monótono",
+        "las expulsiones de la tarea por otras más prioritarias",
+        "la deriva acumulativa, pero no la latencia de despertar",
+        "la deriva local y la acumulativa, porque despierta sin retraso"
+      ],
+      "correct": 3,
+      "justification": "El instante objetivo se calcula desde el anterior teórico, así que el retraso de una vuelta no se arrastra. Pero en cada despertar sigue habiendo una pequeña latencia (deriva local), que no se acumula."
+    },
+    {
+      "tema": "generadosIA · T4 · Modelo de tareas",
+      "q": "Una tarea se activa en 3, empieza a ejecutar en 5, es expulsada en [8,10) y termina en 14. ¿Cuánto valen J, e y R?",
+      "opts": [
+        "J = 3, e = 9, R = 11",
+        "J = 2, e = 7, R = 9",
+        "J = 2, e = 11, R = 11",
+        "J = 5, e = 9, R = 14",
+        "J = 2, e = 9, R = 11"
+      ],
+      "correct": 4,
+      "justification": "J = ts − ta = 5 − 3 = 2; e = tf − ts = 14 − 5 = 9 (incluye la expulsión); R = tf − ta = 11 = J + e. El tiempo efectivo c sería 7."
+    },
+    {
+      "tema": "generadosIA · T4 · Modelo de tareas",
+      "q": "En el modelo de tareas, la holgura H de una activación se define como…",
+      "opts": [
+        "D − R",
+        "d − tf",
+        "T − C",
+        "D − C",
+        "T − D"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.33: H(k) = d(k) − ta(k) − C = D − C, el margen al activarse considerando el WCET."
+    },
+    {
+      "tema": "generadosIA · T4 · Modelo de tareas",
+      "q": "La fluctuación relativa (RJ) de una tarea es…",
+      "opts": [
+        "la diferencia entre el tiempo de respuesta y el plazo",
+        "la máxima variación del periodo entre dos activaciones consecutivas de la tarea",
+        "la diferencia entre el WCET y el tiempo de cómputo real",
+        "la máxima variación de la latencia de inicio entre activaciones seguidas",
+        "el tiempo que la tarea pasa expulsada"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.33: RJ = max_k |J(k+1) − J(k)|."
+    },
+    {
+      "tema": "generadosIA · T4 · Modelo de tareas",
+      "q": "Una tarea repetitiva cuyo T es el intervalo MÍNIMO entre activaciones es…",
+      "opts": [
+        "aperiódica",
+        "crítica",
+        "periódica",
+        "de fase cero",
+        "esporádica"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.15: periódica = T exacto; esporádica = T mínimo; aperiódica = instantes arbitrarios."
+    },
+    {
+      "tema": "generadosIA · T4 · Modelo de tareas",
+      "q": "¿Cuál de estas hipótesis NO forma parte del modelo simple de tareas?",
+      "opts": [
+        "las tareas son periódicas con periodos conocidos",
+        "se ignoran los retrasos del sistema",
+        "el plazo de cada tarea coincide con su periodo",
+        "el tiempo máximo de cómputo de cada tarea es conocido y fijo",
+        "las tareas pueden bloquearse al compartir recursos"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.26: en el modelo simple las tareas son independientes. Que puedan bloquearse por recursos compartidos es del modelo general (4.45)."
+    },
+    {
+      "tema": "generadosIA · T4 · Modelo de tareas",
+      "q": "¿Qué son recursos pasivos de un STR?",
+      "opts": [
+        "los temporizadores del sistema",
+        "las interrupciones hardware",
+        "el procesador y la red",
+        "las tareas aperiódicas",
+        "datos, memoria y discos"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.12: activos = procesador, red de comunicaciones; pasivos = datos, memoria, discos."
+    },
+    {
+      "tema": "generadosIA · T4 · Ejecutivo cíclico",
+      "q": "Para tareas con periodos 25, 50 y 100, el hiperperiodo del ejecutivo cíclico es…",
+      "opts": [
+        "175",
+        "25",
+        "2500",
+        "50",
+        "100"
+      ],
+      "correct": 4,
+      "justification": "TM = mcm(25, 50, 100) = 100. Es el ciclo principal que se repite siempre."
+    },
+    {
+      "tema": "generadosIA · T4 · Ejecutivo cíclico",
+      "q": "En el diseño del ejecutivo cíclico, el ciclo secundario TS debe cumplir…",
+      "opts": [
+        "que es igual al menor periodo de las tareas",
+        "que es múltiplo de TM y que TS ≥ max D",
+        "que divide a TM y que TS ≥ max T",
+        "que divide a TM y que max C ≤ TS ≤ min D",
+        "que min C ≤ TS ≤ max D"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.22: divisibilidad (TM = k·TS), tiempo de cómputo (max Ci ≤ TS) y plazo recomendado (TS ≤ min Di)."
+    },
+    {
+      "tema": "generadosIA · T4 · Ejecutivo cíclico",
+      "q": "Tareas (C,T=D): (2,6), (2,8) y (3,12). ¿Qué candidatos a TS cumplen divisibilidad y cotas?",
+      "opts": [
+        "2, 3, 4 y 6",
+        "4, 6 y 12",
+        "solo 6",
+        "3, 4 y 6",
+        "3, 4, 6 y 8"
+      ],
+      "correct": 3,
+      "justification": "TM = 24. max C = 3 ≤ TS ≤ min D = 6 y TS divide a 24: 3, 4 y 6. Después hay que comprobar el plan: con estos datos solo TS = 4 tiene una asignación válida (problema 82)."
+    },
+    {
+      "tema": "generadosIA · T4 · Ejecutivo cíclico",
+      "q": "Con TS = 40, un trabajo que se activa en 50 y vence en 100 no se puede planificar sin fragmentar porque…",
+      "opts": [
+        "ningún marco de 40 cabe entero entre 50 y 100",
+        "40 no es divisor del hiperperiodo",
+        "40 supera el menor plazo del conjunto",
+        "su tiempo de cómputo es mayor que 40",
+        "el marco [40,80) empieza antes de su activación y no puede contenerlo"
+      ],
+      "correct": 0,
+      "justification": "Los marcos son [0,40), [40,80), [80,120)… El primero que empieza en 50 o después es [80,120), que acaba en 120 > 100. Es el caso del problema 81 con τ2."
+    },
+    {
+      "tema": "generadosIA · T4 · Ejecutivo cíclico",
+      "q": "¿Cuál es una ventaja del ejecutivo cíclico según las diapositivas?",
+      "opts": [
+        "no hacen falta semáforos ni monitores para los datos compartidos",
+        "se adapta sin cambios si se modifica un periodo",
+        "necesita un sistema operativo de tiempo real sencillo",
+        "admite sin problemas tareas cuyos periodos tienen órdenes de magnitud muy distintos",
+        "incorpora fácilmente tareas esporádicas"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.23: los procedimientos se ejecutan en secuencia, así que no hace falta exclusión mutua; tampoco núcleo multitarea ni RTOS, y es correcto por construcción. Lo demás son sus problemas (4.24)."
+    },
+    {
+      "tema": "generadosIA · T4 · Ejecutivo cíclico",
+      "q": "¿Por qué se dice que el ejecutivo cíclico es «correcto por construcción»?",
+      "opts": [
+        "porque el compilador verifica la exclusión mutua",
+        "porque el plan comprueba los plazos al construirse, sin test posterior",
+        "porque las tareas nunca superan su WCET",
+        "porque cualquier conjunto de tareas con U ≤ 1 admite siempre un plan sin fragmentar las tareas",
+        "porque usa prioridades RMS dentro de cada marco"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.23: no hace falta un análisis de planificabilidad; si se ha podido construir el plan respetando activaciones y plazos, el sistema cumple por construcción. Que U ≤ 1 no garantiza que exista plan sin fragmentar."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "En RMS, la prioridad de una tarea es mayor cuanto…",
+      "opts": [
+        "menor es su plazo relativo",
+        "más próximo está su plazo absoluto",
+        "menor es su tiempo de cómputo",
+        "menor es su periodo",
+        "mayor es su criticidad"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.35: Ti < Tj ⇒ Pi < Pj. Atiende a la urgencia (1/Ti), no a la criticidad. Menor plazo relativo es DMS; plazo absoluto más próximo es EDF."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "RMS es óptimo entre los algoritmos de prioridades estáticas cuando…",
+      "opts": [
+        "las tareas tienen D < T",
+        "las tareas comparten recursos con PIP",
+        "U ≤ 1",
+        "hay tareas aperiódicas",
+        "las tareas son periódicas y D = T"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.35. Con D < T el óptimo estático es DM."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Un conjunto de 3 tareas tiene U = 0,80 bajo RMS. Con el test de Liu y Layland, se concluye que…",
+      "opts": [
+        "es planificable solo con EDF",
+        "no es planificable",
+        "es planificable",
+        "el test no permite decidir",
+        "es planificable si los periodos son armónicos"
+      ],
+      "correct": 3,
+      "justification": "U0(3) = 0,7798 < 0,80: el test es suficiente pero no necesario, así que no concluye. Hay que aplicar el instante crítico o el cronograma. Solo U > 1 demuestra que no es planificable."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "La cota de Liu y Layland U0(N) cuando N tiende a infinito vale…",
+      "opts": [
+        "0,828",
+        "0,5",
+        "1, porque con muchas tareas se aprovecha todo",
+        "0,757",
+        "ln 2 ≈ 0,693"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.37: 100 % para N = 1, 82,8 % para 2, 78 % para 3, 75,7 % para 4… y tiende a 69,3 % = ln 2."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Tareas (C,T): (4,16), (5,40), (32,80). Con RMS…",
+      "opts": [
+        "no pasa el test, pero el cronograma muestra que es planificable",
+        "solo es planificable con EDF",
+        "no pasa el test y no es planificable",
+        "pasa el test, pero el cronograma muestra un incumplimiento",
+        "pasa el test de Liu y Layland y es planificable"
+      ],
+      "correct": 4,
+      "justification": "Ejemplo de la diapositiva 4.39: U = 0,25 + 0,125 + 0,4 = 0,775 ≤ 0,779 = U0(3). No hace falta cronograma; y si el test se cumple, nunca puede salir un incumplimiento."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Según el teorema del instante crítico, el peor tiempo de respuesta de una tarea con RMS se produce cuando…",
+      "opts": [
+        "se activa al final del hiperperiodo",
+        "coincide con la activación de las de menor prioridad",
+        "se activa a la vez que todas las de mayor prioridad",
+        "se activa justo cuando termina la de mayor prioridad",
+        "las de mayor prioridad están bloqueadas por un recurso"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.42. Por eso basta comprobar Ri ≤ Di en esa situación, y el test es necesario y suficiente bajo las hipótesis del modelo."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Tareas RMS (C,T): (10,40), (20,60), (20,80). ¿Cuál es el peor tiempo de respuesta de la tercera?",
+      "opts": [
+        "60",
+        "70",
+        "50",
+        "80",
+        "40"
+      ],
+      "correct": 0,
+      "justification": "w0 = 20+10+20 = 50; w1 = 20 + ⌈50/40⌉·10 + ⌈50/60⌉·20 = 60; w2 = 20 + ⌈60/40⌉·10 + ⌈60/60⌉·20 = 60. R3 = 60 ≤ 80 (problema 85, aunque U = 0,833 > U0)."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Tareas (C,T): (2,5) y (4,7). ¿Qué ocurre con RMS y con EDF?",
+      "opts": [
+        "ninguna, porque U > 1",
+        "RMS solo falla si las activaciones no son simultáneas",
+        "las dos las planifican",
+        "EDF las planifica y RMS no",
+        "RMS las planifica y EDF no"
+      ],
+      "correct": 3,
+      "justification": "Ejemplo 4.44: U = 0,4 + 0,571 = 0,971 ≤ 1, luego EDF sí. Con RMS, la primera activación de τ2 termina en 8 y su plazo es 7."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Para EDF con D = T en un monoprocesador, la condición U ≤ 1 es…",
+      "opts": [
+        "suficiente pero no necesaria",
+        "necesaria y suficiente",
+        "ni necesaria ni suficiente",
+        "suficiente solo si los periodos son armónicos",
+        "necesaria pero no suficiente"
+      ],
+      "correct": 1,
+      "justification": "Con D = T, EDF planifica cualquier conjunto con U ≤ 1, y si U > 1 nada puede planificarlo."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Con tareas cuyo plazo es menor que el periodo, ¿basta U ≤ 1 para asegurar que EDF las planifica?",
+      "opts": [
+        "Sí: EDF es óptimo y U ≤ 1 es suficiente siempre",
+        "Sí, siempre que además la densidad del conjunto sea menor que su utilización",
+        "Sí, si se usa prioridad por plazo relativo",
+        "No, porque con D < T EDF nunca es óptimo",
+        "No: el trabajo debe caber en D y hay que comprobarlo"
+      ],
+      "correct": 4,
+      "justification": "Con D < T, U ≤ 1 es necesaria pero no suficiente; la demanda en intervalos cortos puede superar el tiempo disponible. En el problema 91 U = 0,917 y la densidad es 1,4; el cronograma muestra que sí cumple, pero hubo que comprobarlo."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "¿Qué algoritmo asigna la prioridad a la tarea con menor plazo de respuesta relativo?",
+      "opts": [
+        "LLF",
+        "RMS",
+        "EDF",
+        "FIFO",
+        "DMS"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.32: DMS (Deadline Monotonic) da prioridad a la más urgente, la de menor Di. Es estático: Di no cambia."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Durante una sobrecarga transitoria, ¿por qué se prefieren las prioridades estáticas a EDF?",
+      "opts": [
+        "porque EDF no puede ejecutarse con U > 1",
+        "porque se sabe de antemano qué tareas fallarán",
+        "porque RMS reasigna las prioridades según la carga",
+        "porque con prioridades estáticas ninguna tarea falla",
+        "porque aprovechan mejor el procesador que EDF"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.43: un esquema estático suele ser predecible en sobrecarga (fallan las menos prioritarias); con EDF puede fallar cualquier trabajo, incluso en cadena."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Un trabajo tiene plazo absoluto 8 y le quedan 3 unidades en t = 6. Su holgura en LLF es…",
+      "opts": [
+        "0, y debe ejecutarse sin interrupción",
+        "5, la distancia al plazo",
+        "−1, y ya no puede cumplir su plazo",
+        "−1, pero puede cumplir si se ejecuta ya",
+        "2, y puede esperar dos unidades"
+      ],
+      "correct": 2,
+      "justification": "Holgura = d − t − Crest = 8 − 6 − 3 = −1. Negativa significa que, aunque tuviera el procesador para él solo, terminaría tarde."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "Conjunto (C,T): (1,5), (1,10), (2,10), (11,20), (5,100). ¿Qué se puede afirmar sin hacer cronogramas?",
+      "opts": [
+        "que es planificable con EDF pero no con RMS",
+        "que es planificable con un ejecutivo cíclico",
+        "que hace falta el cronograma para decidirlo",
+        "que es planificable con RMS por el instante crítico",
+        "que no es planificable con ningún algoritmo"
+      ],
+      "correct": 4,
+      "justification": "U = 0,2 + 0,1 + 0,2 + 0,55 + 0,05 = 1,10 > 1: en un monoprocesador falta tiempo. U ≤ 1 es condición necesaria (problema 88)."
+    },
+    {
+      "tema": "generadosIA · T4 · RMS, DMS, EDF y LLF",
+      "q": "En EDF, ¿a quién pertenece la prioridad?",
+      "opts": [
+        "a cada trabajo, según su plazo absoluto",
+        "a la tarea con menos holgura en cada instante",
+        "al planificador, que la fija en la compilación",
+        "a cada tarea, según su periodo",
+        "a cada tarea, según su plazo relativo"
+      ],
+      "correct": 0,
+      "justification": "En EDF la prioridad cambia en cada activación: un trabajo nuevo de una tarea frecuente puede quedar por detrás de un trabajo de otra que antes era menos urgente."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "¿En qué consiste la inversión de prioridad?",
+      "opts": [
+        "dos tareas intercambian sus prioridades nominales cada vez que comparten un recurso",
+        "una tarea menos prioritaria expulsa a otra más prioritaria",
+        "la tarea más prioritaria espera mientras se ejecutan otras menos prioritarias",
+        "las tareas aperiódicas reciben más prioridad que las periódicas",
+        "el planificador asigna mal las prioridades RMS"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.46: la tarea más prioritaria espera un tiempo arbitrariamente largo porque se ejecutan continuamente tareas menos prioritarias mientras ella está bloqueada. Invalida cualquier previsión, incluso con el test RMS superado."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Según las diapositivas, la inversión de prioridad…",
+      "opts": [
+        "solo ocurre con planificación dinámica EDF, nunca con prioridades fijas como RMS",
+        "no afecta a los conjuntos que pasan el test de Liu y Layland",
+        "se elimina completamente con herencia de prioridad",
+        "no puede eliminarse del todo, pero sus efectos se pueden minimizar",
+        "se evita con un ejecutivo cíclico de prioridades"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.46: se produce por el esquema estático de prioridades; no puede eliminarse completamente, pero sus efectos adversos pueden minimizarse."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Con el protocolo de sección crítica no expulsable…",
+      "opts": [
+        "la prioridad sube al techo del recurso al adquirirlo",
+        "puede retrasarse incluso a tareas que no usan recursos compartidos",
+        "se evitan los bloqueos largos de las tareas más prioritarias del conjunto de tareas",
+        "la prioridad sube solo cuando se bloquea a una más prioritaria",
+        "una tarea puede sufrir tantos bloqueos como semáforos haya"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.48: las secciones críticas se ejecutan con la prioridad máxima del sistema; es el más simple, puede inducir bloqueos excesivamente largos y puede impedir la ejecución de todas las tareas, incluso las que no usan recursos."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Con sección crítica no expulsable, el factor de bloqueo Bi de una tarea es…",
+      "opts": [
+        "cero, porque nadie puede expulsarla",
+        "la suma de las secciones críticas de las tareas menos prioritarias",
+        "la sección más larga de las tareas que usan sus mismos recursos",
+        "la suma de una sección por semáforo",
+        "la sección crítica más larga de las tareas menos prioritarias"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.50: Bi = max_{j>i} (max_k Dur(s_jk)). Como mucho la bloquea una sección crítica, sea cual sea su recurso."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "En el protocolo de herencia de prioridad, la prioridad efectiva de una tarea es…",
+      "opts": [
+        "la media de las prioridades de las tareas que comparten el recurso",
+        "el mínimo entre la suya y la de las tareas que tiene bloqueadas",
+        "la prioridad máxima del sistema mientras está en una sección crítica",
+        "su prioridad nominal más el número de tareas que bloquea",
+        "el techo del recurso que tiene ocupado"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.51: mínimo (más prioritaria) entre su prioridad por defecto y las de las tareas con las que comparte recursos y que tiene bloqueadas en ese momento."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Un bloqueo indirecto, con herencia de prioridad, ocurre cuando…",
+      "opts": [
+        "una tarea menos prioritaria retrasa a otra al ejecutar con prioridad heredada",
+        "una tarea espera un recurso que tiene otra menos prioritaria",
+        "una tarea espera a que termine otra de su misma prioridad nominal que va por delante",
+        "dos tareas esperan cada una un recurso de la otra",
+        "una tarea aperiódica bloquea al servidor"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.53: directo = espera por un recurso ocupado por otra de menor prioridad; indirecto = una de menor prioridad retrasa a otra al ejecutar con prioridad heredada (aunque la retrasada no use ese recurso)."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Con herencia de prioridad, si M es el número de semáforos que pueden bloquear a una tarea y N el de tareas menos prioritarias que pueden bloquearla, el número máximo de bloqueos es…",
+      "opts": [
+        "min(M, N)",
+        "M · N",
+        "M + N",
+        "max(M, N)",
+        "1"
+      ],
+      "correct": 0,
+      "justification": "Diapositiva 4.53: nbloq ≤ min(M, N), bajo las hipótesis del modelo clásico. Con los protocolos de techo es como mucho 1."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "El techo de prioridad de un recurso es…",
+      "opts": [
+        "la prioridad de la tarea que lo tiene en ese momento",
+        "la prioridad de la tarea más prioritaria que lo usa",
+        "la prioridad máxima del sistema",
+        "la prioridad de la tarea menos prioritaria que lo usa",
+        "la suma de las prioridades de quienes lo usan"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.55: Techo(Sk) = min{Pj : τj usa Sk}, con P = 1 la máxima."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Con el protocolo de techo de prioridad inmediato (PPP), la prioridad de una tarea sube…",
+      "opts": [
+        "al máximo del sistema al entrar en cualquier sección crítica",
+        "solo si el recurso está anidado dentro de otro",
+        "cuando otra tarea más prioritaria pide el recurso",
+        "en cuanto adquiere el recurso, aunque nadie lo espere",
+        "cuando el recurso alcanza su techo de uso"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.56, paso 3: al adquirir un semáforo la prioridad se eleva inmediatamente al techo del recurso, si es más prioritario. Subir cuando alguien espera es PIP."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "¿Qué afirmación sobre PIP y los protocolos de techo es correcta?",
+      "opts": [
+        "los dos previenen los interbloqueos",
+        "ninguno previene interbloqueos",
+        "los protocolos de techo previenen interbloqueos; PIP no",
+        "PIP previene interbloqueos y los de techo no",
+        "PIP los previene si las secciones críticas no están anidadas"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.55: los protocolos de techo previenen los interbloqueos. Con PIP, dos tareas que cogen dos semáforos en orden inverso pueden interbloquearse (problema 97)."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Bajo PPP, ¿puede una tarea retrasarse por otra menos prioritaria con la que no comparte ningún recurso?",
+      "opts": [
+        "sí, pero solo si hay secciones críticas anidadas",
+        "no, porque PPP acota a cero los bloqueos indirectos entre tareas que no comparten nada",
+        "sí, si la otra tiene un recurso de techo igual o mayor que su prioridad",
+        "no, PPP solo bloquea por recursos compartidos directamente",
+        "sí, pero solo con planificación EDF"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.58: puede producirse un bloqueo aunque las dos tareas no accedan a recursos comunes. Ejemplo: τ3 coge x (techo 1) y retrasa a τ2, que no usa x."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Con PPP, el factor de bloqueo de una tarea τi se acota por…",
+      "opts": [
+        "la suma de una sección por cada tarea menos prioritaria",
+        "la suma de las secciones potencialmente bloqueantes",
+        "el mínimo entre la suma de secciones por tareas y la suma de secciones por semáforos",
+        "la sección crítica más larga de todo el sistema",
+        "la sección potencialmente bloqueante más larga de las menos prioritarias"
+      ],
+      "correct": 4,
+      "justification": "Diapositiva 4.58: Bi = max{Dur_jk : Pj > Pi, Techo(Sk) ≤ Pi}. El mínimo de dos sumas (Bil, Bis) es la cota de PIP."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Tareas τ1..τ4 (P = 1..4). Recurso x lo usan τ1, τ3 y τ4; z lo usan τ3 y τ4. ¿Qué techos tienen?",
+      "opts": [
+        "Techo(x) = 1 y Techo(z) = 3",
+        "Techo(x) = 1 y Techo(z) = 1",
+        "Techo(x) = 3 y Techo(z) = 3",
+        "Techo(x) = 4 y Techo(z) = 4",
+        "Techo(x) = 1 y Techo(z) = 4"
+      ],
+      "correct": 0,
+      "justification": "El techo es la prioridad de la tarea más prioritaria que usa el recurso: x → τ1 (1); z → τ3 (3). Es el problema 95."
+    },
+    {
+      "tema": "generadosIA · T4 · Recursos e inversión de prioridad",
+      "q": "Con herencia de prioridad, la cota Bis de la tarea τi suma…",
+      "opts": [
+        "solo la sección crítica más larga",
+        "una sección por cada tarea más prioritaria",
+        "una sección crítica por cada tarea menos prioritaria",
+        "una sección crítica por cada semáforo potencialmente bloqueante",
+        "todas las secciones críticas de todas las tareas menos prioritarias que la tarea τi"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.54: Bil suma, por cada tarea menos prioritaria, su sección potencialmente bloqueante más larga; Bis suma, por cada semáforo, la más larga de las menos prioritarias. Bi = min(Bil, Bis)."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "¿Qué ocurre con el servidor sondeante si, al despacharse, no hay peticiones aperiódicas?",
+      "opts": [
+        "la repone una unidad cada Ts después de gastarla",
+        "la conserva hasta que llegue una petición",
+        "cede su capacidad a la tarea periódica siguiente",
+        "se ejecuta en segundo plano hasta que llega una petición",
+        "pierde su capacidad hasta el siguiente periodo"
+      ],
+      "correct": 4,
+      "justification": "Diapositivas 4.61–4.62 y convenio de la relación: el sondeante pierde el presupuesto restante si no tiene peticiones al ser despachado. El que la conserva es el diferido; el que repone tras gastar, el esporádico."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "Para un servidor sondeante con N tareas periódicas, el test de planificabilidad de las diapositivas es…",
+      "opts": [
+        "el de EDF con el servidor como tarea de plazo mínimo",
+        "la cota ln((Us+2)/(2Us+1))",
+        "el de RMS incluyendo al servidor como una tarea más",
+        "el de RMS sin contar al servidor, porque es aperiódico",
+        "U ≤ 1 para el conjunto periódico solamente"
+      ],
+      "correct": 2,
+      "justification": "Diapositiva 4.61: Σ Ci/Ti + Cs/Ts ≤ (N+1)(2^(1/(N+1)) − 1)."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "¿Qué diferencia al servidor diferido del sondeante?",
+      "opts": [
+        "el diferido repone cada unidad de presupuesto Ts unidades después de haberla gastado",
+        "el diferido solo atiende peticiones periódicas",
+        "el diferido no necesita análisis de planificabilidad",
+        "el diferido conserva el presupuesto aunque no haya peticiones",
+        "el diferido tiene siempre la prioridad más baja"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.63: preserva el tiempo aperiódico incluso en ausencia de peticiones, y se rellena hasta el máximo en cada periodo Ts. Reponer tras gastar es del esporádico."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "¿Por qué el servidor diferido no se puede analizar como una tarea periódica (Cs, Ts) más?",
+      "opts": [
+        "porque siempre tiene la prioridad mínima",
+        "porque puede consumir dos presupuestos seguidos en torno a una recarga",
+        "porque su prioridad cambia en cada periodo según las peticiones que tenga pendientes",
+        "porque atiende las peticiones en orden LIFO",
+        "porque su tiempo de cómputo no está acotado"
+      ],
+      "correct": 1,
+      "justification": "Diapositivas 4.66–4.68: puede gastar el final de un periodo y el principio del siguiente seguidos (2Cs de golpe), más interferencia que una periódica. Por eso tiene su propia cota."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "Para el servidor diferido de máxima prioridad, la cota asintótica ln((Us+2)/(2Us+1)) frente a la finita para N tareas es…",
+      "opts": [
+        "menos conservadora, porque crece con N",
+        "exactamente igual para cualquier N",
+        "más conservadora y no depende de N",
+        "menos conservadora y válida solo para N = 2",
+        "más conservadora, pero solo válida si Ts > T1"
+      ],
+      "correct": 2,
+      "justification": "N(K^(1/N) − 1) decrece con N y tiende a ln K: para N finito es mayor que ln K. La asintótica certifica menos, pero vale para cualquier número de tareas (4.69)."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "Tareas (1,5) y (2,8). ¿Qué utilización máxima del servidor sondeante certifica Liu y Layland?",
+      "opts": [
+        "unos 0,78",
+        "unos 0,33",
+        "unos 0,55",
+        "unos 0,25",
+        "unos 0,45"
+      ],
+      "correct": 1,
+      "justification": "Up = 0,2 + 0,25 = 0,45; U0(3) = 0,7798; Us ≤ 0,7798 − 0,45 = 0,3298. Con Ts = 6, Cs = 1 (problema 99)."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "En el servidor esporádico, ¿cuándo se repone el presupuesto?",
+      "opts": [
+        "cuando no quedan peticiones pendientes",
+        "Ts después de cada instante en que se consumió",
+        "al comienzo de cada periodo Ts, hasta Cs",
+        "cuando se agota del todo",
+        "al final del hiperperiodo de las tareas periódicas"
+      ],
+      "correct": 1,
+      "justification": "Diapositivas 4.70–4.71: no se repone automáticamente al comienzo de cada periodo, sino en función de cuándo se ha consumido: al gastar una unidad en t se inserta (t + Ts, 1) en la cola de reposiciones."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "A efectos del análisis por prioridades fijas, el servidor esporádico clásico…",
+      "opts": [
+        "necesita la misma cota de utilización que el servidor diferido de máxima prioridad",
+        "equivale a una tarea periódica de parámetros (Cs, Ts)",
+        "se analiza con el test de EDF",
+        "equivale a una tarea aperiódica de plazo Ts",
+        "no interfiere con las tareas periódicas"
+      ],
+      "correct": 1,
+      "justification": "Diapositiva 4.73: puede tratarse como una tarea periódica equivalente (Cs, Ts), y se aplica el test RMS con N + 1 tareas."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "Servidor esporádico con Cs = 2 y Ts = 6, sin tareas periódicas. J1 llega en 2 con coste 2 y J2 en 5 con coste 1. ¿Cuándo termina J2?",
+      "opts": [
+        "en 11",
+        "en 9",
+        "en 6",
+        "en 12",
+        "en 8"
+      ],
+      "correct": 1,
+      "justification": "Ejemplo 4.72: J1 gasta el presupuesto en [2,4); se repone una unidad en 8 y otra en 9. J2 espera hasta 8 y termina en 9 (RJ2 = 4)."
+    },
+    {
+      "tema": "generadosIA · T4 · Servidores de aperiódicas",
+      "q": "¿Qué inconveniente tiene atender las aperiódicas en segundo plano?",
+      "opts": [
+        "que puede hacer fallar los plazos de las periódicas",
+        "que necesita una cota de utilización especial",
+        "que obliga a dar a las aperiódicas la máxima prioridad del sistema",
+        "que pueden esperar mucho si la carga periódica es alta",
+        "que pierde la capacidad cuando no hay peticiones"
+      ],
+      "correct": 3,
+      "justification": "Diapositiva 4.60: el segundo plano tiene la prioridad más baja, así que nunca pone en peligro a las periódicas, pero las aperiódicas solo usan los huecos. Con poca carga periódica puede ser muy rápido (problema 100)."
+    }
+  ]
+}

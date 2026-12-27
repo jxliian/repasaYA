@@ -1,0 +1,1148 @@
+% ==============================================================================
+%  SCD · Teoría de los Temas 3 y 4 explicada desde cero
+%  Fuentes: diapositivas «Tema 3. Sistemas basados en paso de mensajes» (18/11/2026)
+%  y «Tema 4. Introducción a los Sistemas de Tiempo Real» (3/12/2026), Prof. M. I.
+%  Capel (UGR); apuntes de Ismael Sallami y temario de Infomates (LosDelDGIIM).
+%  Compilar: pdflatex teoria_t34.tex (dos pasadas)
+% ==============================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+\input{../config/estilo}
+\usetikzlibrary{patterns}
+\usepackage{adjustbox}
+
+\renewcommand{\thesection}{\arabic{section}}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\textsf{\thepage}}
+\fancyhead[L]{\footnotesize\textsf{SCD · Teoría de los Temas 3 y 4}}
+
+\lstset{language={},numbers=none,basicstyle=\ttfamily\small\color{black}}
+
+\hypersetup{
+  pdftitle={SCD - Teoria de los Temas 3 y 4 explicada desde cero},
+  pdfauthor={repasaYA - UGR},
+  pdfsubject={Sistemas Concurrentes y Distribuidos}
+}
+
+\definecolor{ideaBg}{RGB}{238,247,242}
+\newtcolorbox{idea}[1][La idea en sencillo]{enhanced,colback=ideaBg,colframe=scdGreen,boxrule=0.6pt,leftrule=3pt,arc=2pt,
+  title={\textsf{\textbf{#1}}},coltitle=scdGreen,colbacktitle=ideaBg,attach boxed title to top left={yshift=-1mm,xshift=3mm},
+  boxed title style={boxrule=0pt,colframe=ideaBg},top=8pt,bottom=6pt,breakable}
+\newtcolorbox{trampa}[1][Trampa de test]{enhanced,colback=red!3,colframe=scdRed,boxrule=0.6pt,leftrule=3pt,arc=2pt,
+  title={\textsf{\textbf{#1}}},coltitle=white,colbacktitle=scdRed,attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={arc=2pt,boxrule=0pt},top=8pt,bottom=6pt,breakable}
+\newcommand{\diap}[1]{\textcolor{gray}{\footnotesize[diap.~#1]}}
+\newcommand{\figura}[2]{\begin{center}\adjustbox{max width=\linewidth}{\input{fig/#1}}\\[2pt]{\footnotesize #2}\end{center}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  {\Huge\bfseries\color{scdDarkBlue}\textsf{Sistemas Concurrentes y Distribuidos}}\\[0.6cm]
+  {\LARGE\bfseries\color{scdPrimary}\textsf{Teoría de los Temas 3 y 4}}\\[0.3cm]
+  {\Large\textsf{explicada desde cero, diapositiva a diapositiva}}\\[1.2cm]
+  \begin{tcolorbox}[colback=scdLightAccent,colframe=scdAccent,arc=4pt,width=0.86\textwidth]
+  \small
+  \textbf{Tema 3. Sistemas basados en paso de mensajes} (diapositivas del 18/11/2026): arquitecturas, SPMD, semántica
+  de \texttt{send}/\texttt{receive}, MPI, procesos servidores, órdenes con guarda y \texttt{select}.\\[4pt]
+  \textbf{Tema 4. Introducción a los sistemas de tiempo real} (diapositivas del 3/12/2026): clasificación, relojes y
+  temporizadores, modelo de tareas, ejecutivo cíclico, RMS, EDF, inversión de prioridad (no expulsable, herencia,
+  techo inmediato) y servidores de aperiódicas (segundo plano, sondeante, diferido y esporádico).\\[4pt]
+  \textbf{Cómo leerlo.} Cada apartado sigue el orden de las diapositivas, con su número entre corchetes
+  \diap{3.14}. La caja verde explica la idea con palabras normales; la naranja, lo que pregunta el examen; la roja, la
+  trampa típica del test. Los cronogramas están calculados con un simulador, no dibujados a mano.\\[4pt]
+  \textbf{Complementos:} \emph{Relaciones de los Temas 3 y 4 resueltas} (problemas 64–106) y el \emph{test de los
+  Temas 3 y 4} de repasaYA.
+  \end{tcolorbox}
+  \vfill
+  {\large\textsf{repasaYA · Universidad de Granada}}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ==============================================================================
+\chapter*{Tema 3 · Sistemas basados en paso de mensajes}
+\addcontentsline{toc}{chapter}{Tema 3 · Sistemas basados en paso de mensajes}
+\markboth{Tema 3}{Tema 3}
+
+\section{Por qué hace falta más de un procesador}
+
+\subsection{El monoprocesador clásico y el cuello de botella de Von Neumann \diap{3.2--3.4}}
+En un computador monoprocesador clásico las instrucciones se ejecutan \emph{de una en una} en la CPU. En los
+computadores de \emph{programa almacenado} (la arquitectura de Von Neumann), instrucciones y datos están en la misma
+memoria y pasan por el mismo bus. Por eso \textbf{no pueden producirse a la vez una búsqueda de instrucción y una
+operación de datos}.
+
+Problemas de estas arquitecturas:
+\begin{itemize}[itemsep=1pt]
+  \item el \textbf{cuello de botella de Von Neumann};
+  \item la \textbf{limitación de velocidad del bus};
+  \item los programas necesitan \textbf{más tiempo de ejecución};
+  \item todo ello afecta al \textbf{rendimiento} de la computación;
+  \item y además \textbf{son más caras de producir}.
+\end{itemize}
+
+\begin{idea}
+Es como una cocina con una sola puerta para entrar ingredientes y sacar platos: por muy rápido que trabaje el
+cocinero, todo espera en la puerta. Poner varios cocineros, cada uno con su puerta, resuelve el atasco.
+\end{idea}
+
+\textbf{Arquitecturas con múltiples elementos de cómputo} \diap{3.4}: las instrucciones se ejecutan en varios
+procesadores y los datos se acceden de forma independiente. Según las diapositivas, resuelven los problemas
+anteriores porque \textbf{consumen menos energía}, \textbf{son más baratas de producir} y dan \textbf{mejor
+rendimiento al resolver el cuello de botella}.
+
+\begin{trampa}
+En el test, la ventaja de las arquitecturas con varios elementos de cómputo es «mejor rendimiento al evitar el cuello
+de botella». Opciones como «mayor coste», «menos escalabilidad» o «más energía» son justo lo contrario de lo que
+dicen las diapositivas.
+\end{trampa}
+
+\subsection{Multiprocesamiento y clasificación de Flynn \diap{3.5}}
+\textbf{Idea fundamental:} usar varios procesadores o núcleos para ejecutar los programas de una misma aplicación.
+Desde el punto de vista del sistema, es la capacidad de gestionar más de un procesador y \emph{reasignar tareas}
+entre ellos durante la ejecución. Cada procesador puede ejecutar una sola secuencia de instrucciones o varias, en
+contextos múltiples y simultáneos.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+& \textbf{Instrucción única} & \textbf{Múltiples instrucciones} \\ \midrule
+\textbf{Datos únicos} & SISD & MISD \\
+\textbf{Múltiples datos} & SIMD & MIMD \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{SISD}: el monoprocesador clásico, una instrucción sobre un dato.
+  \item \textbf{SIMD}: la misma instrucción sobre muchos datos a la vez (procesadores vectoriales, GPU).
+  \item \textbf{MISD}: varias instrucciones sobre el mismo dato (raro; sistemas redundantes).
+  \item \textbf{MIMD}: cada procesador ejecuta sus propias instrucciones sobre sus propios datos. Es \textbf{el más
+        útil} \diap{3.6}: procesadores individuales que ejecutan sus instrucciones independientemente.
+\end{itemize}
+
+\subsection{Multiprocesadores frente a multicomputadores \diap{3.6--3.7}}
+\begin{center}\small
+\begin{tabular}{p{3.2cm}p{5.6cm}p{5.6cm}}
+\toprule
+& \textbf{Multiprocesador} (memoria común) & \textbf{Multicomputador} (memoria distribuida) \\ \midrule
+Cómo se comunican & variables en memoria común a los procesadores & mensajes por una red de comunicación \\
+Inconveniente principal & \textbf{falta de escalabilidad}; hardware de interconexión procesadores-memorias caro & \textbf{más difíciles de programar} \\
+Escalabilidad & mala & \textbf{no suelen presentar el problema} \\
+Herramientas & semáforos, monitores (memoria compartida) & hace falta una notación más flexible: varios modos de comunicación y no determinismo en la recepción en servidores \\
+Primitivas de memoria compartida & sirven & \textbf{no se pueden utilizar} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Las diapositivas distinguen dos multiprocesadores: el \textbf{SMP} (simétrico, «multicore»), en el que un único
+sistema operativo gestiona por igual todos los procesadores, y el \textbf{AMP} (asimétrico), en el que cada procesador
+tiene un papel o un sistema operativo propio.
+
+\subsection{Inconvenientes de la programación distribuida y paralela \diap{3.8}}
+\begin{itemize}[itemsep=1pt]
+  \item Supone aprender un \textbf{paradigma nuevo}: varias líneas de ejecución avanzando a la vez y \textbf{sin
+        variables globales compartidas}.
+  \item La \textbf{depuración} se vuelve muy difícil.
+  \item Depurar bien exige acceso a la red de interconexión y a la memoria, tanto a nivel de caché como de los
+        multiprocesadores.
+\end{itemize}
+
+\section{El estilo SPMD}
+
+\subsection{Idea y características \diap{3.9--3.10}}
+\textbf{SPMD} (Single Program, Multiple Data) es una solución intermedia entre SIMD y MIMD: \textbf{el código que
+ejecutan los procesos es idéntico, pero actúa sobre datos diferentes}.
+\begin{itemize}[itemsep=1pt]
+  \item Es una \textbf{variante del modelo MIMD} de Flynn.
+  \item \textbf{No necesita una arquitectura especial} (a diferencia de SIMD).
+  \item Los procesadores ejecutan el mismo programa, pero \textbf{de forma independiente}.
+  \item Tras la compilación, a cada proceso se le asigna un \textbf{identificador distinto} (el \emph{rank}), y con él
+        cada proceso ejecuta una parte distinta del programa común.
+\end{itemize}
+\begin{idea}
+Todos los alumnos reciben la misma hoja de instrucciones: «haz el ejercicio cuyo número coincida con tu número de
+lista». La hoja es la misma; lo que hace cada uno depende de su número.
+\end{idea}
+
+\subsection{El ejemplo del cliente y los trabajadores \diap{3.11}}
+Un cliente lanza bloques \texttt{spmd} que ejecutan dos trabajadores. La tabla muestra el valor de cada variable tras
+cada línea (\texttt{-} es «sin definir»):
+\begin{center}\small
+\begin{tabular}{l|ccc|ccc|ccc}
+\toprule
+& \multicolumn{3}{c|}{Cliente} & \multicolumn{3}{c|}{Trabajador 1} & \multicolumn{3}{c}{Trabajador 2} \\
+Código & a & b & e & c & d & f & c & d & f \\ \midrule
+\texttt{a = 3;} & 3 & - & - & - & - & - & - & - & - \\
+\texttt{b = 4;} & 3 & 4 & - & - & - & - & - & - & - \\
+\texttt{spmd c = rank();} & 3 & 4 & - & 1 & - & - & 2 & - & - \\
+\texttt{\ \ \ d = c + a; end} & 3 & 4 & - & 1 & 4 & - & 2 & 5 & - \\
+\texttt{e = a + d\{1\};} & 3 & 4 & 7 & 1 & 4 & - & 2 & 5 & - \\
+\texttt{c\{2\} = 5;} & 3 & 4 & 7 & 1 & 4 & - & 5 & 5 & - \\
+\texttt{spmd f = c * b; end} & 3 & 4 & 7 & 1 & 4 & 4 & 5 & 5 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Paso a paso:
+\begin{itemize}[itemsep=1pt]
+  \item \texttt{c = rank()} da a cada trabajador su número (1 y 2).
+  \item \texttt{d = c + a} \emph{lee} la \texttt{a} del cliente: $1+3=4$ y $2+3=5$.
+  \item El cliente \emph{lee} la \texttt{d} del trabajador 1 con \texttt{d\{1\}}: $e=3+4=7$.
+  \item Con \texttt{c\{2\} = 5} el cliente \emph{cambia} la \texttt{c} del trabajador 2.
+  \item Por último, $f=c\cdot b$: $1\cdot4=4$ y $5\cdot4=20$.
+\end{itemize}
+\begin{aviso}[las dos reglas que se preguntan]
+Las variables del \textbf{cliente} pueden ser \textbf{leídas} por los trabajadores, pero \textbf{no cambiadas}. Las
+variables de los \textbf{trabajadores} pueden ser \textbf{leídas o cambiadas} por el cliente.
+\end{aviso}
+
+\section{Semántica de las operaciones de paso de mensajes}
+
+\subsection{Dos factores \diap{3.12}}
+El significado de \texttt{send()} y \texttt{receive()} depende de:
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{Si se cumple o no la propiedad de seguridad.}
+        \begin{itemize}[itemsep=0pt]
+          \item \emph{No se cumple}: se permite alterar el dato después de que \texttt{send} vuelva, pero antes de que
+                termine la transmisión. El receptor podría recibir el valor modificado.
+          \item \emph{Se cumple}: el valor enviado coincide con el recibido después.
+        \end{itemize}
+  \item \textbf{El modo de comunicación}: operaciones \textbf{bloqueantes} o \textbf{no bloqueantes} (asíncronas).
+\end{enumerate}
+\begin{trampa}
+Aquí «seguridad» \textbf{no} es la propiedad de seguridad de los programas concurrentes («nunca pasa nada malo»).
+Es una propiedad de la operación: que lo que llega es lo que se mandó.
+\end{trampa}
+
+\subsection{Operaciones bloqueantes \diap{3.13}}
+\textbf{Idea fundamental:} \texttt{send} solo vuelve cuando termina la transmisión del mensaje.
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Modo} & \textbf{Hardware especializado} & \textbf{Sincronización} & \textbf{Seguridad} \\ \midrule
+Sin búfer & -- & Sí (citas) & Sí \\
+Con búfer & Sí & Relajada & Sí \\
+Con búfer & No & Sí & Sí \\
+\bottomrule
+\end{tabular}
+\end{center}
+Todas las bloqueantes son \textbf{seguras}: como \texttt{send} no vuelve hasta que el dato está a salvo (entregado o
+copiado), el emisor no puede estropearlo.
+
+\subsection{El mecanismo de citas (rendezvous) \diap{3.14}}
+Es la comunicación \textbf{bloqueante y sin búfer}. La \emph{cita} tiene lugar \emph{antes} de que empiece la
+transmisión de los datos: el estado del emisor se mantiene hasta que vuelve la recepción en el otro proceso. Emisor
+o receptor pueden \textbf{esperar ociosos} hasta que llegue el otro:
+\begin{itemize}[itemsep=1pt]
+  \item si el emisor llega antes, espera en \texttt{send} hasta que el receptor ejecuta \texttt{receive};
+  \item si llega antes el receptor, espera en \texttt{receive}.
+\end{itemize}
+\begin{idea}
+Como entregar un paquete en mano: el mensajero no se va hasta que tú lo coges, y si tú bajas antes, esperas en el
+portal.
+\end{idea}
+
+\subsection{Bloqueante con búfer \diap{3.15}}
+El emisor \textbf{vuelve enseguida} tras \texttt{send} (salvo que el búfer esté lleno), porque el mensaje se copia en
+un búfer. \texttt{receive} no vuelve hasta tener todos los datos.
+\begin{center}\small
+\adjustbox{max width=\linewidth}{\begin{tabular}{lcc}
+\toprule
+& \textbf{Con hardware especializado} & \textbf{Sin hardware especializado} \\ \midrule
+Bloqueo del receptor & No (transferencia inmediata) & Sí (transferencia sincronizada) \\
+Cómo & el hardware copia mientras B sigue ejecutando & los datos se copian en un búfer interno \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection{Causas de ineficiencia sin hardware especializado \diap{3.16}}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Esquema} & \textbf{Motivo de la ineficiencia} \\ \midrule
+Síncrono (citas) & espera ociosa de un proceso \\
+Mediante búfer & sobrecarga por gestión del búfer \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Posible solución}: definir \texttt{send} y \texttt{receive} que \textbf{no se bloqueen}, dejando en manos del
+\textbf{programador} que no se alteren los datos mientras se transmiten.
+
+\subsection{Operaciones no bloqueantes \diap{3.17--3.18}}
+\textbf{Idea fundamental:} cumplir la propiedad de seguridad pasa a ser \textbf{responsabilidad exclusiva del
+programador}.
+\begin{itemize}[itemsep=1pt]
+  \item El tiempo de transmisión no es despreciable, en general.
+  \item Las operaciones de envío vuelven \textbf{inmediatamente}, incluso antes de que sea seguro modificar los datos
+        en tránsito.
+  \item Los lenguajes necesitan \textbf{operaciones de comprobación} del estado de los datos transmitidos (en MPI,
+        \texttt{MPI\_Test} y \texttt{MPI\_Wait}).
+  \item \texttt{receive} vuelve antes de que termine la transmisión \emph{si hay hardware especializado}, y no
+        vuelve hasta el final si no lo hay.
+\end{itemize}
+\textbf{No bloqueante sin búfer}: entre la petición y la transmisión hay una franja «insegura» en la que no se deben
+alterar los datos. Con hardware especializado existe una operación de comprobación que indica al receptor cuándo es
+seguro acceder a ellos. \textbf{No bloqueante con búfer}: se reduce la espera, porque \texttt{receive} provoca la
+transferencia inmediata del búfer a la memoria del receptor.
+
+\begin{aviso}[resumen en una frase]
+Bloqueante sin búfer $=$ cita (síncrona, segura, con esperas). Bloqueante con búfer $=$ el emisor sigue enseguida,
+el sistema guarda una copia y la gestión del búfer tiene un coste. No bloqueante $=$ vuelve ya, pero no puedes tocar
+el búfer hasta comprobar que la operación ha terminado.
+\end{aviso}
+
+\section{La interfaz de paso de mensajes: MPI}
+
+\subsection{Qué es MPI \diap{3.19}}
+\begin{itemize}[itemsep=1pt]
+  \item Una biblioteca para el \textbf{modelo SPMD}: \emph{Message Passing Interface}.
+  \item Funciones para \textbf{C} (cabecera \texttt{mpi.h}) y para \textbf{FORTRAN} (\texttt{mpif.h}).
+  \item Para compilar, \texttt{mpicc} y \texttt{mpif77} (versiones de \texttt{cc} y \texttt{f77}); para ejecutar,
+        \texttt{mpirun}. Tiene herramientas de monitorización y depuración.
+  \item No es la única biblioteca (PVM, NX en el Intel Paragon, MPL en el IBM SP2), pero sí la más utilizada.
+  \item Tiene comunicación \textbf{punto a punto} y \textbf{operaciones colectivas} sobre un grupo de procesos.
+  \item Los procesos se agrupan en \textbf{comunicadores}, que definen el ámbito de las colectivas y permiten un
+        diseño modular.
+\end{itemize}
+
+\subsection{Estructura mínima \diap{3.20}}
+\begin{lstlisting}
+#include "mpi.h"
+int main(int argc, char **argv) {
+  int nproc, yo;
+  MPI_Init(&argc, &argv);
+  MPI_Comm_size(MPI_COMM_WORLD, &nproc);   // número de procesos
+  MPI_Comm_rank(MPI_COMM_WORLD, &yo);      // mi identificador: 0 <= yo <= nproc-1
+  cout << "Soy el proceso " << yo << " de " << nproc << endl;
+  MPI_Finalize();
+}
+\end{lstlisting}
+Las funciones devuelven \texttt{MPI\_SUCCESS} si van bien. \texttt{MPI\_COMM\_WORLD} es el \textbf{comunicador
+universal} (todos los procesos del programa). Se pueden definir otros, y \textbf{todas las funciones de MPI reciben
+un comunicador}.
+
+\subsection{El mensaje MPI \diap{3.21--3.22}}
+Un mensaje es un bloque de datos con dos partes:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Envoltorio}: destino/origen, \textbf{etiqueta} y \textbf{comunicador}.
+  \item \textbf{Cuerpo}: \textbf{búfer}, \textbf{contador} (cuántos elementos) y \textbf{tipo de datos}.
+\end{itemize}
+\begin{lstlisting}
+int MPI_Send(void* bufer, int cont, MPI_Datatype t_datos,
+             int destino, int etiqueta, MPI_Comm comunicador);
+int MPI_Recv(void* bufer, int cont, MPI_Datatype t_datos,
+             int origen, int etiqueta, MPI_Comm comunicador, MPI_Status* estado);
+\end{lstlisting}
+
+\subsection{Semántica de las bloqueantes \diap{3.23--3.24}}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Concordancia}: el envoltorio enviado (origen, etiqueta, comunicador) tiene que coincidir con el que
+        espera la recepción.
+  \item \textbf{Bloqueo}: \texttt{MPI\_Send}, \texttt{MPI\_Ssend} y \texttt{MPI\_Recv} no vuelven hasta completarse.
+  \item \textbf{Cuándo se completan}:
+        \begin{itemize}[itemsep=0pt]
+          \item \texttt{MPI\_Send}, cuando termina de copiar el mensaje en el búfer del sistema;
+          \item \texttt{MPI\_Ssend}, cuando se produce la \textbf{cita} con el \texttt{MPI\_Recv} y hay concordancia;
+          \item \texttt{MPI\_Recv}, cuando ya hay un mensaje pendiente conforme (concordancia y tipos compatibles).
+        \end{itemize}
+  \item \textbf{Errores}: mensaje recibido más grande que el esperado, y el programa \textbf{aborta}; tipos
+        incompatibles entre emisor y receptor, y el resultado es \textbf{indefinido}.
+  \item \textbf{Comodines}: \texttt{MPI\_ANY\_SOURCE} en el origen y \texttt{MPI\_ANY\_TAG} en la etiqueta. El
+        \textbf{comunicador no tiene comodín}.
+  \item \textbf{Información del mensaje recibido}: \texttt{MPI\_Get\_count(status, t\_datos, \&cont)} para el
+        tamaño, y la estructura \texttt{MPI\_Status} (último parámetro de \texttt{MPI\_Recv}) con
+        \texttt{MPI\_SOURCE} y \texttt{MPI\_TAG}.
+\end{itemize}
+\begin{trampa}
+\texttt{MPI\_Send} no es «síncrono»: puede volver en cuanto el mensaje está copiado, sin que el receptor lo haya
+recibido. El envío síncrono (cita) es \texttt{MPI\_Ssend}. Y no hay comodín para el comunicador.
+\end{trampa}
+
+\subsection{Comunicación no bloqueante en MPI \diap{3.25--3.28}}
+\textbf{Para qué sirve}: evitar interbloqueos por un mal orden de envíos y recepciones, e impedir que el emisor se
+bloquee porque se desborda el búfer interno.
+\begin{center}\small
+\adjustbox{max width=\linewidth}{\begin{tabular}{lp{10cm}}
+\toprule
+\texttt{MPI\_Isend} & inicia el envío y vuelve \emph{antes de empezar a copiar} el mensaje \\
+\texttt{MPI\_Irecv} & inicia la recepción y vuelve \emph{antes de recibir} nada \\
+\texttt{MPI\_Test(r, \&flag, \&s)} & comprueba si la operación \texttt{r} ha terminado (\texttt{flag} $>0$). No bloquea \\
+\texttt{MPI\_Wait(r, \&s)} & \textbf{bloquea} hasta que la operación \texttt{r} termina de forma segura \\
+\texttt{MPI\_Request\_free(r)} & libera de forma explícita el objeto solicitud \\
+\texttt{MPI\_Iprobe(o, e, com, \&flag, \&s)} & ¿hay un mensaje pendiente? No bloquea. Si \texttt{flag} $>0$, hay que recibirlo con \texttt{MPI\_Recv} \\
+\texttt{MPI\_Probe(o, e, com, \&s)} & espera (\textbf{bloquea}) hasta que haya un mensaje, sin conocer su origen, etiqueta o tamaño \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{center}\small
+\adjustbox{max width=\linewidth}{\begin{tabular}{lll}
+\toprule
+& \texttt{MPI\_Probe} & \texttt{MPI\_Iprobe} \\ \midrule
+Bloqueante & sí & no \\
+Comportamiento & espera hasta que haya un mensaje disponible & vuelve inmediatamente con el estado \\
+Eficiencia & puede causar ineficiencia si no hay mensajes & permite trabajar en paralelo mientras se espera \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{trampa}
+\texttt{Probe} e \texttt{Iprobe} \textbf{no reciben} el mensaje: solo miran si hay uno y rellenan el estado. Después
+hay que llamar a \texttt{MPI\_Recv}. \texttt{MPI\_Wait} bloquea; \texttt{MPI\_Test} no.
+\end{trampa}
+
+\subsection{Ejemplo: criba de Eratóstenes en \emph{pipeline} \diap{3.29--3.30}}
+Una cadena de procesos genera los números primos:
+\begin{itemize}[itemsep=1pt]
+  \item el proceso 0 (\emph{inicio}) envía el 2 al impresor y después los impares $3,5,7,\dots$ al primer filtro;
+  \item cada \textbf{filtro} se queda con el primer número que recibe (que es primo), lo manda al impresor, y a partir
+        de ahí deja pasar al siguiente filtro solo los números que \emph{no} son múltiplos de su primo;
+  \item el último proceso (\texttt{size-1}) es el \textbf{impresor}.
+\end{itemize}
+\begin{lstlisting}
+if (rank == 0) {                                  // inicio
+  x = 2; MPI_Send(&x,1,MPI_INT,size-1,0,MPI_COMM_WORLD);
+  while (!fin) { i += 2; x = i; MPI_Send(&x,1,MPI_INT,rank+1,0,MPI_COMM_WORLD);
+                 MPI_Irecv(&x,1,MPI_INT,size-1,MPI_ANY_TAG,MPI_COMM_WORLD,&request); ... }
+} else if (rank == size-1) { ... }                // impresor
+else {                                            // filtros
+  MPI_Recv(&valor,1,MPI_INT,rank-1,0,MPI_COMM_WORLD,&status);   // mi primo
+  MPI_Send(&valor,1,MPI_INT,size-1,0,MPI_COMM_WORLD);
+  while (!fin) {
+    MPI_Recv(&x,1,MPI_INT,rank-1,0,MPI_COMM_WORLD,&status);
+    if (rank < size-2 && x % valor != 0) MPI_Send(&x,1,MPI_INT,rank+1,0,MPI_COMM_WORLD);
+    ...
+  }
+}
+\end{lstlisting}
+El \texttt{MPI\_Irecv} desde el impresor sirve para enterarse, sin bloquearse, de que hay que terminar: cuando el
+impresor ha recibido tantos primos como filtros, avisa de que acaben.
+
+\section{Diseño de programas distribuidos}
+
+\subsection{Tipos de procesos \diap{3.31}}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Filtros}: transforman datos (los de la criba).
+  \item \textbf{Clientes}: desencadenan algo (piden un servicio).
+  \item \textbf{Servidores}: son \textbf{reactivos} (esperan peticiones y responden).
+  \item \textbf{Pares}: procesos idénticos que cooperan para resolver un problema.
+\end{itemize}
+
+\subsection{El problema del museo y por qué falla un servidor determinista \diap{3.32}}
+Un museo tiene dos puertas (P1, P2) con un sensor que avisa a un controlador (P3) cada vez que entra una persona. La
+solución ingenua del controlador recibe alternando: primero de P1, luego de P2.
+\begin{lstlisting}
+Process P3::                       /* controlador */
+  for (j=1; j<20; j++) {
+    receive(P1, temp); cont = cont + temp;
+    receive(P2, temp); cont = cont + temp; }
+\end{lstlisting}
+\textbf{Es incorrecta con operaciones bloqueantes.} Si entran cinco personas seguidas por la puerta 1 y ninguna por
+la 2, P1 queda bloqueada en su segundo \texttt{send}, porque el controlador está esperando en \texttt{receive(P2)}.
+Una orden condicional determinista (\texttt{if}, \texttt{switch}) obliga a decidir \emph{de antemano} a quién
+escuchar.
+
+Por eso \diap{3.32}: las órdenes condicionales deterministas de los lenguajes secuenciales \textbf{no sirven para
+implementar servidores}. Hacen falta \textbf{sentencias no deterministas}, que reaccionen al estímulo que llegue.
+
+\subsection{Paradigma cliente/servidor \diap{3.33}}
+\begin{itemize}[itemsep=1pt]
+  \item Comunicación \textbf{muchos a uno}.
+  \item Cada comunicación es un par (datos de entrada, resultados).
+  \item En el servidor hay \textbf{selección no determinista} entre varias comunicaciones posibles.
+  \item El \textbf{cliente} es \textbf{activo}: envía mensajes pidiendo un servicio.
+  \item El \textbf{servidor} es \textbf{pasivo}: recibe la petición y devuelve el resultado.
+\end{itemize}
+Con paso de mensajes síncrono «a pelo», la simulación del servidor \textbf{no es segura}: si el servidor espera a un
+cliente concreto, los demás se bloquean.
+
+\subsection{Órdenes con guarda \diap{3.34}}
+Una \textbf{orden con guarda} es la pieza con la que se construye la sentencia \texttt{select}. Evita el bloqueo de
+los servidores cuando solo hay paso de mensajes síncrono desde los clientes, y forma las construcciones alternativas y
+repetitivas de los lenguajes concurrentes (cliente-servidor e invocaciones remotas):
+\begin{lstlisting}
+<orden.alternativa>  ::= if <conjunto.ordenes.con.guarda> fi
+<orden.repetitiva>   ::= do <conjunto.ordenes.con.guarda> od
+<conjunto...>        ::= <orden.con.guarda> { [] <orden.con.guarda> }
+<orden.con.guarda>   ::= <guarda> -> <lista.sentencias>
+<guarda>             ::= <expresion.booleana>
+                       | <expresion.booleana> ; receive(<argumentos>)
+                       | receive(<argumentos>)
+\end{lstlisting}
+
+\subsection{Solución correcta del museo \diap{3.35--3.36}}
+Cada \texttt{PUERTA(i)} lleva un contador de ticks \texttt{s}. Mientras no sea la hora de cierre, en cada tick envía
+una señal \texttt{S()} al control si ha pasado una persona (y espera al tick siguiente con \texttt{DELAY.UNTIL}).
+Al cierre espera 16 horas y envía \texttt{Start()} al control. El \texttt{CONTROL} arranca con el \texttt{Start()}
+de cualquiera de las dos puertas y después repite:
+\begin{lstlisting}
+do [] *[(j:1..2) receive(PUERTA(j), S()) -> cont := cont + 1 ]; od
+\end{lstlisting}
+La clave es que \textbf{acepta la señal de la puerta que la haya mandado}, sin fijar el orden. Por eso ya no se
+bloquea ninguna puerta.
+
+\section{La espera selectiva: \texttt{select}}
+
+\subsection{Ideas fundamentales \diap{3.37}}
+\begin{itemize}[itemsep=1pt]
+  \item Es una versión de la orden alternativa (selección no determinista entre órdenes con guarda) que tienen
+        lenguajes de programación distribuida como \textbf{Ada} o \textbf{SR}.
+  \item Mantiene el modo \textbf{síncrono} (paso de mensajes bloqueante) cliente/servidor, pero el servidor puede
+        tener \textbf{varias comunicaciones preparadas} para recibir, y recibe de una de ellas.
+  \item Resuelve el problema de recibir \textbf{una entre varias señales pendientes sin depender del orden temporal
+        de envío} (el problema del museo).
+\end{itemize}
+
+\subsection{Sintaxis \diap{3.38--3.39}}
+\begin{lstlisting}
+select
+  when condicion1 receive( variable1, proceso1 ) do
+    sentencias1
+  when condicion2 receive( variable2, proceso2 ) do
+    sentencias2
+  ...
+end
+\end{lstlisting}
+\begin{itemize}[itemsep=1pt]
+  \item Cada bloque \texttt{when ... do ...} es una \textbf{alternativa} (orden guardada).
+  \item El texto entre \texttt{when} y \texttt{do} es la \textbf{guarda}: una condición lógica y, opcionalmente, una
+        orden de recibir.
+  \item Cada \texttt{receive} nombra a un proceso emisor y una variable local donde se guarda lo recibido.
+  \item La \textbf{condición puede omitirse}: \texttt{when receive(m, p) do} equivale a \texttt{when true receive(m,
+        p) do}.
+  \item El \textbf{\texttt{receive} puede omitirse}: \texttt{when condicion do} es una guarda \textbf{sin sentencia de
+        entrada}.
+\end{itemize}
+
+\subsection{Los tres estados de una guarda \diap{3.40}}
+\begin{center}\small
+\begin{tabular}{p{3.5cm}p{11cm}}
+\toprule
+\textbf{Ejecutable} & la condición es cierta \emph{y}, si tiene \texttt{receive}, el proceso nombrado \textbf{ya ha iniciado} un \texttt{send} (de cualquier tipo) hacia P que concuerda \\
+\textbf{Potencialmente ejecutable} & la condición es cierta, pero el proceso nombrado \textbf{aún no ha iniciado} el \texttt{send} \\
+\textbf{No ejecutable} & la condición es \textbf{falsa} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Una guarda sin \texttt{receive} y con la condición cierta es ejecutable (no espera a nadie).
+
+\subsection{Cómo se elige la alternativa \diap{3.41}}
+Cuando el control llega al \texttt{select}, se clasifican las guardas y se aplica, por este orden:
+\begin{enumerate}[itemsep=2pt]
+  \item Si hay guardas \textbf{ejecutables con \texttt{receive}}, se elige aquella cuyo \texttt{send} \textbf{se inició
+        antes}. Esto garantiza a veces la equidad.
+  \item Si hay guardas ejecutables pero \textbf{ninguna tiene \texttt{receive}}, se elige una cualquiera de forma
+        \textbf{no determinista}.
+  \item Si no hay ejecutables pero sí \textbf{potencialmente ejecutables}, el \texttt{select} \textbf{espera} (suspende
+        al proceso) hasta que alguno de los nombrados inicie un \texttt{send}, y entonces se elige esa guarda.
+  \item Si no hay ni ejecutables ni potencialmente ejecutables, no se puede seleccionar nada, y el programa suele dar
+        \textbf{error o levantar una excepción}.
+\end{enumerate}
+\begin{trampa}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item «Ninguna guarda ejecutable» no basta para que haya error: si hay potencialmente ejecutables, el
+        \texttt{select} espera. El error es cuando \textbf{todas las condiciones son falsas}.
+  \item La selección no determinista pura es cuando hay ejecutables \textbf{sin} \texttt{receive}. Con
+        \texttt{receive}, gana el \texttt{send} más antiguo.
+  \item La relación de problemas usa un \texttt{select} que \textbf{no presupone} ese orden ni justicia: si un
+        ejercicio necesita equidad, hay que suponerla expresamente.
+\end{itemize}
+\end{trampa}
+
+\subsection{Consideraciones \diap{3.42}}
+\begin{itemize}[itemsep=1pt]
+  \item Un \texttt{select} conlleva posibles esperas, así que puede haber \textbf{esperas indefinidas
+        (interbloqueo)}.
+  \item Existe un \textbf{\texttt{select} con prioridad}: ya no es no determinista, porque el orden en que aparecen
+        las alternativas fija su prioridad.
+  \item Un \textbf{servidor} pone el \texttt{select} dentro de un \textbf{bucle}: en cada vuelta se reevalúan las
+        guardas y se elige una.
+\end{itemize}
+
+\subsection{Ejemplo: productor-consumidor con búfer FIFO \diap{3.43}}
+\begin{lstlisting}
+{ Productor (P) }            { Intermedio (B) }                     { Consumidor (C) }
+while true do                var esc, lec, cont : integer := 0;      while true do
+  v := Produce();            buf : array[0..tam-1] of integer;        s_send(s, B);
+  s_send(v, B);              while true do                            receive(v, B);
+                               select                                 Consume(v);
+                                 when cont < tam receive(v, P) do
+                                   buf[esc] := v; esc := (esc+1) mod tam; cont := cont+1;
+                                 when 0 < cont receive(s, C) do
+                                   s_send(buf[lec], C); lec := (lec+1) mod tam; cont := cont-1;
+                               end
+\end{lstlisting}
+No se conoce de antemano el orden de las peticiones de inserción y extracción. \textbf{Las guardas garantizan la
+propiedad de seguridad} en el acceso al búfer: no se inserta con el búfer lleno (\texttt{cont < tam}) ni se extrae
+con el búfer vacío (\texttt{0 < cont}). El consumidor primero \emph{pide} (\texttt{s\_send(s,B)}) y luego recibe.
+
+\subsection{Guardas indexadas \diap{3.44--3.45}}
+Para replicar una alternativa sin reescribirla:
+\begin{lstlisting}
+for i := 0 to n-1
+  when suma[i] < 100 receive( numero, fuente[i] ) do
+    suma[i] := suma[i] + numero;
+\end{lstlisting}
+Equivale a escribir $n$ alternativas, sustituyendo \texttt{i} por $0,1,\dots,n-1$. La condición, el mensaje, el
+proceso y las sentencias pueden usar el índice, y se pueden mezclar alternativas indexadas con normales. Resultado:
+se recibe un número de un \texttt{fuente[i]} cuya suma era menor que 100 \emph{antes} de recibir.
+
+\subsection{\texttt{select} con \texttt{else} \diap{3.46}}
+\begin{lstlisting}
+while continuar do begin
+  select
+    for i := 0 to n - 1
+      when suma[i] < 100 receive( numero, emisor[i] ) do
+        suma[i] := suma[i] + numero;
+  else continuar := false;
+  end
+end
+\end{lstlisting}
+La rama \texttt{else} se ejecuta \textbf{cuando ninguna guarda puede ejecutarse}. Aquí, como los emisores envían
+continuamente, las guardas son siempre ejecutables hasta que todas las sumas llegan a 100. Entonces todas las
+condiciones son falsas, entra el \texttt{else} y el bucle termina (sin el \texttt{else} habría error, regla 4).
+
+\section{Tema 3 en una página}
+\begin{center}\small
+\begin{tabular}{p{4cm}p{10.5cm}}
+\toprule
+Flynn & SISD, SIMD, MISD, MIMD. El útil es MIMD. SPMD es una variante de MIMD sin hardware especial \\
+Multiprocesador & memoria común, poco escalable, interconexión cara (SMP/AMP) \\
+Multicomputador & sin memoria común, escalable, más difícil de programar, primitivas de memoria compartida inútiles \\
+Seguridad de una operación & lo que se recibe es lo que se envió \\
+Bloqueante sin búfer & citas: síncrona, segura, espera ociosa \\
+Bloqueante con búfer & el emisor vuelve enseguida (salvo búfer lleno); sobrecarga de gestión \\
+No bloqueante & vuelve ya; la seguridad es cosa del programador (\texttt{Test}/\texttt{Wait}) \\
+MPI & SPMD; C (\texttt{mpi.h}) y FORTRAN; \texttt{mpicc}, \texttt{mpirun}; envoltorio (origen/destino, etiqueta, comunicador) + cuerpo (búfer, contador, tipo) \\
+Completación & \texttt{Send}: copiado al búfer. \texttt{Ssend}: cita. \texttt{Recv}: mensaje conforme \\
+Comodines & \texttt{MPI\_ANY\_SOURCE}, \texttt{MPI\_ANY\_TAG}; el comunicador no tiene \\
+Probe / Iprobe & miran si hay mensaje (bloqueante / no), no lo reciben \\
+Servidores & necesitan no determinismo: órdenes con guarda y \texttt{select} \\
+Guardas & ejecutable, potencialmente ejecutable, no ejecutable \\
+Elección & 1) con \texttt{receive}, el \texttt{send} más antiguo; 2) sin \texttt{receive}, cualquiera; 3) solo potenciales, espera; 4) ninguna, error \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+\chapter*{Tema 4 · Introducción a los sistemas de tiempo real}
+\addcontentsline{toc}{chapter}{Tema 4 · Introducción a los sistemas de tiempo real}
+\markboth{Tema 4}{Tema 4}
+
+\section{Qué es un sistema de tiempo real}
+
+\subsection{Definición y confusiones \diap{4.2--4.3}}
+Los STR se confunden con sistemas (a) \textbf{en línea}, (b) \textbf{interactivos} y (c) \textbf{rápidos}. Ninguna de
+esas tres cosas define un STR.
+\begin{tcolorbox}[colback=scdLightAccent,colframe=scdAccent,arc=2pt]
+Un \textbf{STR} es aquel en el que la respuesta correcta a un cálculo no solo depende de que el programa haga lo que
+tiene que hacer, sino también de \textbf{cuándo} esté disponible el resultado.
+\end{tcolorbox}
+\textbf{Propiedades definitorias}: (1) \textbf{reactividad}, (2) \textbf{determinismo}, (3) \textbf{responsividad},
+(4) \textbf{confiabilidad}.
+
+\textbf{Sistema operativo de tiempo real}: el que puede suministrar un nivel de servicio requerido \textbf{en un tiempo
+limitado y especificado a priori}.
+\begin{idea}
+Un GPS que calcula la ruta perfecta pero te la da cuando ya has pasado el cruce ha fallado, aunque la ruta sea
+correcta. Eso es tiempo real: llegar tarde es equivocarse.
+\end{idea}
+
+\subsection{Clasificación por criticidad \diap{4.4}}
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Denominación} & \textbf{Inglés} & \textbf{Ejemplo} & \textbf{Complementos} \\ \midrule
+Misión crítica & Hard real-time & control de aterrizaje & tolerancia a fallos \\
+Estrictos & Firm real-time & reservas de vuelos & calidad de respuesta \\
+Permisivos & Soft real-time & adquisición de datos meteorológicos & medidas de fiabilidad \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Misión crítica}: incumplir un plazo puede tener consecuencias graves (vidas, catástrofe).
+  \item \textbf{Estricto}: el resultado tardío no sirve y se descarta, pero no es catastrófico.
+  \item \textbf{Permisivo}: un retraso degrada la calidad, pero el resultado sigue siendo útil.
+\end{itemize}
+\begin{trampa}
+El ejemplo de las diapositivas para \emph{estricto} es «reservas de vuelos», y para \emph{permisivo}, «adquisición de
+datos meteorológicos». El control de tráfico aéreo o de aterrizaje es misión crítica.
+\end{trampa}
+
+\section{La medida del tiempo}
+
+\subsection{Tiempo absoluto y relativo \diap{4.5}}
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{Tiempo absoluto}: sistemas de referencia locales, astronómicos (UT0), atómicos (IAT), Tiempo Universal
+        Coordinado (UTC) y satelital (GPS).
+  \item \textbf{Intervalos o tiempo relativo}: lo que pasa entre dos instantes.
+\end{enumerate}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{GPST}: escala \textbf{continua, sin segundos intercalares}, basada en los relojes atómicos del sistema
+        GPS. Origen: 0 h UTC del \textbf{6 de enero de 1980}.
+  \item \textbf{UTC}: se obtiene del Tiempo Atómico Internacional (\textbf{IAT}) introduciendo \textbf{segundos
+        intercalares} cuando corresponde.
+\end{itemize}
+
+\subsection{El reloj de tiempo real \diap{4.6}}
+Un reloj es \{\textbf{oscilador, contador, software}\}. Sus características: \textbf{resolución} (granularidad),
+\textbf{exactitud y precisión}, \textbf{periodo de desbordamiento} y \textbf{rango temporal representable}. Los relojes
+pueden ser \textbf{monótonos} o \textbf{no monótonos}, y medir tiempo absoluto o relativo.
+\[ T_{desb}=2^{32}\cdot\Delta t \quad\text{(contador de 32 bits)} \]
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+Resolución $\Delta t$ & 100 ns & 1 µs & 100 µs & 1 ms & 1 s \\ \midrule
+Desbordamiento & 429,50 s & 71,58 min & 119,30 h & 49,71 días & 136,10 años \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{aviso}[cómo sacar cualquier valor de la tabla]
+Multiplica $2^{32}=4.294.967.296$ por la resolución. Por ejemplo, $4.294.967.296\cdot1\,\mu s=4.294{,}97$ s, que
+entre 60 da 71,58 min. Para el número de bits que hacen falta: $\lceil\log_2(\text{duración}/\Delta t)\rceil$.
+\end{aviso}
+
+\subsection{Temporizadores \diap{4.7--4.8}}
+\begin{itemize}[itemsep=1pt]
+  \item Se activan con una \textbf{llamada al sistema operativo}: no son instrucciones del lenguaje.
+  \item Son un tipo de reloj especializado del sistema operativo. Para programarlos hacen falta un tiempo de arranque y
+        uno de parada.
+  \item Tipos: \textbf{de un solo disparo} y \textbf{periódicos}. Pueden presentar \textbf{deriva}.
+\end{itemize}
+
+\subsection{Retardos y deriva acumulativa \diap{4.9--4.11}}
+Los retardos (\texttt{sleep\_for}) suspenden a la tarea \textbf{al menos} el tiempo indicado (nunca menos, pero puede
+que más). Si se programa una tarea periódica así:
+\begin{lstlisting}
+do { Accion(); sleep_for(T); } while (true);     // afectada de deriva
+\end{lstlisting}
+cada vuelta dura $T$ \emph{más} lo que tarde la acción, y el error se \textbf{acumula}: es imposible activarla
+cada periodo exacto. Es la \textbf{deriva acumulativa}. Además hay una \textbf{deriva local}: el pequeño retraso entre
+el instante pedido y el despertar real.
+
+\textbf{Solución}: dormir \emph{hasta un instante absoluto} que se calcula sumando el periodo al anterior:
+\begin{lstlisting}
+siguiente_instante = clock::now();
+do {
+  Accion();
+  siguiente_instante += t_ciclo;
+  sleep_until(siguiente_instante);
+} while (true);
+\end{lstlisting}
+Así la deriva local de una vuelta no se arrastra a la siguiente: la deriva acumulativa desaparece.
+\begin{idea}
+Si quedas cada día «24 horas después de la última vez que llegaste», cada retraso se suma al siguiente. Si quedas
+«todos los días a las 9:00», un día puedes llegar tarde, pero al siguiente vuelves a las 9:00.
+\end{idea}
+
+\section{Tareas, recursos y atributos temporales}
+
+\subsection{Elementos de un STR \diap{4.12--4.14}}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Tarea} (proceso): sujeta a restricciones de tiempo, definidas por sus \textbf{atributos temporales}.
+        Cada vez que se pone en marcha es una \textbf{activación}, con su \textbf{instante de activación}.
+  \item \textbf{Recursos}: \textbf{activos} (procesador, red de comunicaciones) y \textbf{pasivos} (datos, memoria,
+        discos).
+\end{itemize}
+Atributos principales: \textbf{tiempo de cómputo máximo} $C_i$, \textbf{tiempo de respuesta} $R_i$, \textbf{plazo de
+respuesta máximo} (deadline) $D_i$ y \textbf{periodo} $T_i$.
+
+\subsection{Notación completa \diap{4.27, 4.28, 4.33}}
+\begin{center}\small
+\adjustbox{max width=\linewidth}{\begin{tabular}{llp{9.5cm}}
+\toprule
+\textbf{Símb.} & \textbf{Atributo} & \textbf{Definición} \\ \midrule
+$P$ & prioridad & la asignada a la tarea, si procede \\
+$t_a$ & tiempo de activación & instante en que está disponible para ejecutarse \\
+$t_s$ & tiempo de comienzo & instante en que empieza realmente a ejecutarse \\
+$t_f$ & tiempo de finalización & instante en que termina \\
+$d$ ($t_l$) & tiempo límite (plazo absoluto) & $d=t_a+D$ \\
+$D$ & plazo relativo & máximo tiempo permitido entre activación y fin: $D=d(k)-t_a(k)$ \\
+$T$ & periodo & $T=t_a(k+1)-t_a(k)$ \\
+$J$ & latencia de inicio & $J(k)=t_s(k)-t_a(k)$ \\
+$c$ & tiempo de cómputo & tiempo efectivo de ejecución en el procesador \\
+$C$ & tiempo máximo de cómputo & en el peor caso: \textbf{WCET} \\
+$e$ & tiempo transcurrido & $e(k)=t_f(k)-t_s(k)$ (incluye las expulsiones) \\
+$R$ & tiempo de respuesta & $R(k)=J(k)+e(k)=t_f(k)-t_a(k)$ \\
+$\phi$ & fase o desplazamiento & instante de la primera activación: $t_a(0)=\phi$ \\
+$RJ$ & fluctuación relativa (jitter) & $RJ=\max_k|J(k+1)-J(k)|$ \\
+$H$ & holgura (laxity, slack) & $H(k)=d(k)-t_a(k)-C=D-C$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{trampa}
+$e\ne c$: $c$ es lo que la tarea \emph{ejecuta}; $e$, lo que pasa desde que empieza hasta que acaba, contando el
+tiempo que está expulsada. $R=J+e$, no $J+c$. Y el jitter ($RJ$) es la \emph{variación} de la latencia de inicio.
+\end{trampa}
+
+\subsection{Tipos de tareas \diap{4.15}}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Aperiódica}: se activa en instantes arbitrarios.
+  \item \textbf{Periódica}: repetitiva; $T$ es el tiempo \textbf{exacto} entre activaciones.
+  \item \textbf{Esporádica}: repetitiva; $T$ es el intervalo \textbf{mínimo} entre activaciones.
+\end{itemize}
+
+\subsection{Planificación y su problema central \diap{4.16--4.17}}
+\textbf{Planificar} es asignar las tareas a los recursos activos (sobre todo procesadores) para garantizar que cada
+una se ejecuta entera \textbf{antes de que expire su plazo $D$}. El problema central es \textbf{calcular a priori} si
+un conjunto arbitrario de tareas lo cumple en todas sus activaciones. Con tareas que se interrumpen unas a otras no hay
+una solución matemática sencilla. Se puede resolver de forma \textbf{estática} (ejecutivo cíclico) o, para hacerlo de
+forma \textbf{dinámica}, con un \textbf{modelo simple de tareas}.
+
+\section{Planificación cíclica: el ejecutivo cíclico}
+
+\subsection{Funcionamiento \diap{4.18--4.20}}
+\begin{itemize}[itemsep=1pt]
+  \item Se basa en una estructura de activación \textbf{fija} de las tareas periódicas.
+  \item El plan principal es un ciclo de duración constante, el \textbf{hiperperiodo} o ciclo principal
+        $T_M=\mathrm{mcm}(T_1,\dots,T_n)$.
+  \item El tiempo se cuenta siempre en unidades enteras (ticks).
+  \item El ciclo principal se divide en \textbf{ciclos secundarios} (marcos) de igual duración $T_S$.
+  \item El plan se hace \textbf{fuera de línea} (off line), sin acceso concurrente al procesador por prioridades. Fija
+        de una vez cómo se entrelazan las tareas, aunque el orden relativo puede variar entre marcos.
+  \item Cada tarea se ejecuta entera \textbf{una sola vez} en cada repetición de su periodo, y si empieza en un marco,
+        \textbf{tiene que terminar en ese marco}.
+\end{itemize}
+\textbf{Ejemplo de las diapositivas}: A(25,10), B(25,8), C(50,5), D(50,4), E(100,2) con $D=T$.
+$T_M=\mathrm{mcm}(25,50,100)=100$, cuatro marcos de $T_S=25$: \texttt{A B C | A B D E | A B C | A B D}.
+\figura{t_ciclico}{Plan de la diapositiva 4.19 (líneas gruesas: fronteras de marco).}
+\begin{lstlisting}
+void EjecutivoCiclico() {
+  const milliseconds tmp_secundario(25); const int nciclos = 4;
+  auto siguiente_instante = clock::now();
+  while (true)
+    for (int frame = 0; frame < nciclos; frame++) {
+      switch (frame) {
+        case 0: A(); B(); C();      break;
+        case 1: A(); B(); D(); E(); break;
+        case 2: A(); B(); C();      break;
+        case 3: A(); B(); D();      break; }
+      siguiente_instante += tmp_secundario;
+      sleep_until(siguiente_instante);    // sincroniza el comienzo del siguiente marco
+    }
+}
+\end{lstlisting}
+Cada vuelta del \texttt{for} es un ciclo secundario (25 ms) y cada vuelta del \texttt{while}, un ciclo principal
+(100 ms).
+
+\subsection{Elección del ciclo secundario \diap{4.22}}
+\begin{enumerate}[itemsep=1pt]
+  \item \textbf{Divisibilidad}: $T_M=k\cdot T_S$ con $k\in\mathbb{N}^+$.
+  \item \textbf{Tiempo de cómputo}: cada tarea cabe entera en un marco: $\max_i C_i\le T_S$.
+  \item \textbf{Plazo}: se recomienda $T_S\le\min_i D_i$.
+\end{enumerate}
+\[ \boxed{\;\max_i C_i\;\le\;T_S\;\le\;\min_i D_i\;} \]
+Con los candidatos, hay que \textbf{comprobar que existe un plan}: que cada activación quepa en un marco que empiece
+después de activarse y acabe antes de su plazo (problemas 81–83).
+
+\subsection{Propiedades y problemas \diap{4.23--4.24}}
+\begin{center}\small
+\begin{tabular}{p{7cm}p{7cm}}
+\toprule
+\textbf{Propiedades (ventajas)} & \textbf{Problemas} \\ \midrule
+No hay concurrencia: cada marco es una secuencia de llamadas a procedimientos &
+Difícil incorporar tareas con periodos largos \\
+No hace falta núcleo multitarea ni RTOS &
+Las esporádicas son difíciles de tratar (se podría usar un servidor de consulta) \\
+Los datos compartidos se acceden secuencialmente: \textbf{no hacen falta semáforos ni monitores} &
+El plan es difícil de construir: con periodos de órdenes de magnitud muy distintos salen muchísimos marcos, y puede haber que partir tareas \\
+No hace falta análisis de planificabilidad: \textbf{correcto por construcción} &
+Poco flexible y difícil de mantener: cualquier cambio obliga a rehacer toda la planificación \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Planificación con prioridades}
+
+\subsection{Algoritmo, test y modelo simple \diap{4.25--4.26}}
+Un esquema de planificación tiene dos partes: el \textbf{algoritmo} (en qué orden acceden las tareas al procesador) y
+el \textbf{método de análisis de planificabilidad} (un test que predice si cumplen sus plazos en \emph{todas} sus
+activaciones y en la \emph{situación más desfavorable}, el \textbf{WCET}).
+
+\textbf{Modelo simple de tareas}: un conjunto fijo de tareas en un procesador; periódicas con periodo conocido;
+\textbf{independientes} (no se bloquean por recursos); $D=T$; se ignoran los retrasos del sistema (cambios de
+contexto); los eventos no se guardan; $C_i$ conocido y fijo; sin esporádicas ni aperiódicas.
+
+\textbf{Factor de utilización} \diap{4.29}: \(\displaystyle U(N)=\sum_{i=1}^{N}\frac{C_i}{T_i}\). Objetivos:
+cumplir los plazos, aprovechar el procesador y tener un comportamiento predecible.
+
+\subsection{Prioridades \diap{4.30--4.34}}
+\begin{itemize}[itemsep=1pt]
+  \item Cada tarea tiene un entero positivo, su \textbf{prioridad}. Por convenio, \textbf{números menores $=$ más
+        urgentes} ($P=1$ es la máxima).
+  \item La prioridad la determinan las \textbf{necesidades temporales}, no el rendimiento del sistema.
+  \item Las tareas ejecutables se despachan por orden de prioridad.
+  \item \textbf{No confundir urgencia con criticidad}.
+\end{itemize}
+Características de un esquema: dinámico o estático; \textbf{desplazante} (preemptive, la más prioritaria expulsa a
+la menos); análisis dentro de una ventana temporal; concepto de \textbf{instante crítico}.
+\begin{center}\small
+\begin{tabular}{p{3.6cm}p{10.8cm}}
+\toprule
+\multicolumn{2}{l}{\textbf{Prioridades estáticas} (fijas durante toda la ejecución)} \\
+RMS (Rate Monotonic) & prioridad a la tarea \textbf{más frecuente} (menor periodo $T$) \\
+DMS (Deadline Monotonic) & prioridad a la \textbf{más urgente} (menor plazo relativo $D$) \\ \midrule
+\multicolumn{2}{l}{\textbf{Prioridades dinámicas} (cambian durante la ejecución)} \\
+EDF (Earliest Deadline First) & prioridad al trabajo con el \textbf{plazo absoluto más próximo} \\
+LLF (Least Laxity First) & prioridad al trabajo con \textbf{menos holgura}: el que menos tiempo puede seguir sin ejecutar antes de que expire su plazo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Cadencia monótona (RMS)}
+
+\subsection{La regla y su optimalidad \diap{4.35}}
+\[ \forall i,j:\; T_i<T_j\;\Rightarrow\;P_i<P_j \]
+No atiende a la criticidad sino a la \textbf{urgencia} ($1/T_i$). RMS es \textbf{óptimo entre los algoritmos de
+prioridades estáticas} cuando las tareas son periódicas y $D_i=T_i$: si alguna asignación de prioridades fijas
+funciona, RMS también.
+
+\subsection{Test de Liu y Layland \diap{4.36--4.38}}
+\textbf{Hipótesis}: tareas independientes, un procesador, expulsivo con prioridades fijas, mayor prioridad a menor
+periodo y $D_i=T_i$.
+\[ U(N)=\sum_{i=1}^N\frac{C_i}{T_i}\;\le\;U_0(N)=N\left(2^{1/N}-1\right) \]
+\begin{center}\small
+\begin{tabular}{ccccccccc}
+\toprule
+$N$ & 1 & 2 & 3 & 4 & 5 & 10 & $\to\infty$ \\ \midrule
+$U_0(N)$ & 100\,\% & 82,8\,\% & 78,0\,\% & 75,7\,\% & 74,3\,\% & 71,8\,\% & 69,3\,\% ($\ln 2$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[itemsep=1pt]
+  \item Si $U\le U_0(N)$, \textbf{planificable}.
+  \item Si $U>U_0(N)$, \textbf{no concluyente}.
+\end{itemize}
+Es una condición \textbf{suficiente pero no necesaria}. Si no se pasa, se recurre a un \textbf{diagrama de Gantt} en
+la ventana $M_i=\mathrm{mcm}(T_1,\dots,T_i)$ o al instante crítico. Los tests de utilización \textbf{no dan
+información sobre el tiempo de respuesta}.
+\begin{trampa}
+Si $U>U_0(N)$ \textbf{no} se puede decir que «no es planificable». Solo $U>1$ demuestra que no lo es (con cualquier
+algoritmo). Y la cota $U_0$ baja al aumentar $N$, hasta $\ln2\approx0{,}693$.
+\end{trampa}
+
+\textbf{Ejemplo que pasa el test} \diap{4.39}: (4,16), (5,40), (32,80). $U=0{,}25+0{,}125+0{,}4=0{,}775\le0{,}779$:
+planificable, sin hacer el cronograma.
+
+\textbf{Ejemplo que no pasa} \diap{4.40--4.41}: (10,30), (10,40), (10,50). $U=0{,}7833>0{,}7798$: no concluyente.
+Con activaciones simultáneas basta con revisar un hiperperiodo, $T_M=\mathrm{mcm}(30,40,50)=600$, y ahí todas cumplen.
+\figura{t_rms_ll}{RMS en $[0,160]$ (el cronograma completo llega hasta 600 sin ningún incumplimiento).}
+
+\subsection{Teorema del instante crítico \diap{4.42}}
+\begin{tcolorbox}[colback=scdLightAccent,colframe=scdAccent,arc=2pt]
+En un sistema de $N$ tareas periódicas e independientes, con planificación desplazante y prioridades RMS, \textbf{el
+peor tiempo de respuesta de cada tarea se produce cuando se activa a la vez que todas las de mayor prioridad}.
+\end{tcolorbox}
+\textbf{Test exacto}: el conjunto es planificable \textbf{si y solo si} cada tarea cumple su plazo en su instante
+crítico, $R_i\le D_i$. Permite certificar conjuntos con $U_0(N)<U\le1$. Es condición \textbf{necesaria y suficiente}
+bajo las hipótesis del modelo. El tiempo de respuesta en el instante crítico se calcula con la recurrencia (la de la
+relación, problema 96):
+\[ w_i^{(0)}=C_i+\sum_{j<i}C_j,\qquad w_i^{(q+1)}=C_i+\sum_{j<i}\left\lceil\frac{w_i^{(q)}}{T_j}\right\rceil C_j \]
+y se repite hasta que $w^{(q+1)}=w^{(q)}=R_i$ (converge) o se pasa de $D_i$ (no cumple).
+\begin{idea}
+$\lceil w/T_j\rceil$ es cuántas veces se activa la tarea $j$, más prioritaria, mientras tú esperas: cada activación
+te quita $C_j$. Se repite la cuenta hasta que el tiempo deja de crecer.
+\end{idea}
+
+\subsection{Ventajas de los esquemas estáticos \diap{4.43}}
+Más sencillos y eficientes de implementar que un ejecutivo con plazos absolutos calculados; permiten meter otros
+factores en las prioridades; y \textbf{durante una sobrecarga transitoria son predecibles} (fallan las menos
+prioritarias), cosa que \textbf{no ocurre necesariamente con EDF}.
+
+\section{Planificación dinámica: EDF \diap{4.44}}
+Con EDF la prioridad es del \emph{trabajo}, no de la tarea: en cada instante ejecuta el que tiene el plazo absoluto más
+cercano. Con $D=T$, en un monoprocesador:
+\[ \text{EDF planificable}\iff U\le1 \]
+EDF es \textbf{óptimo} en monoprocesador: si algún algoritmo planifica el conjunto, EDF también.
+
+\textbf{Ejemplo de las diapositivas}: $\chi_1=(C=2,T=D=5)$, $\chi_2=(4,7)$. $U=2/5+4/7=0{,}971\le1$: planificable con
+EDF. Con RMS, $\chi_2$ termina en 8 y su plazo era 7: \textbf{incumple}.
+\figura{t_edf}{EDF: ningún plazo incumplido.}
+\figura{t_rms}{RMS: la primera activación de $\tau_2$ termina en 8, después de su plazo 7.}
+
+\section{Modelo general e interacción entre tareas}
+
+\subsection{Modelo general \diap{4.45}}
+Respecto al simple: pueden aparecer tareas \textbf{aperiódicas o esporádicas}; las tareas \textbf{pueden bloquearse}
+por recursos compartidos (comparten semáforos); y $D$, en general, \textbf{no coincide con $T$} (las esporádicas
+suelen tener $D$ muy corto).
+
+\subsection{Inversión de prioridad \diap{4.46--4.47}}
+La tarea más prioritaria espera un tiempo \textbf{arbitrariamente largo} porque se ejecutan continuamente tareas menos
+prioritarias mientras ella está bloqueada. El escenario típico tiene tres tareas:
+\begin{itemize}[itemsep=1pt]
+  \item la baja coge un semáforo;
+  \item la alta lo pide y se bloquea;
+  \item llega una media que no lo usa, expulsa a la baja y ejecuta todo lo que quiera, mientras la alta sigue
+        esperando.
+\end{itemize}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Invalida} cualquier previsión de planificación, incluso si se pasó el test RMS.
+  \item Se debe al esquema \textbf{estático} de prioridades.
+  \item \textbf{No se puede eliminar del todo}, pero sus efectos se pueden \textbf{minimizar}.
+\end{itemize}
+\begin{idea}
+El jefe espera a que el becario le devuelva la impresora, y mientras tanto otro compañero ocupa al becario con cosas
+que no tienen nada que ver. Los protocolos de abajo hacen que el becario, mientras tiene la impresora, «suba de
+rango» para que nadie lo entretenga.
+\end{idea}
+
+\subsection{Sección crítica no expulsable \diap{4.48--4.50}}
+Las secciones críticas se ejecutan con \textbf{la prioridad máxima del sistema}.
+\begin{itemize}[itemsep=1pt]
+  \item Es el protocolo más simple.
+  \item Puede inducir \textbf{bloqueos excesivamente largos} de las más prioritarias.
+  \item Puede \textbf{retrasar a todas las tareas}, incluso a las que no usan recursos compartidos.
+\end{itemize}
+El peor caso de una tarea crece en un término constante, $C_i^*=C_i+B_i$, y como mucho la bloquea una sección crítica:
+\[ B_i=\max_{j>i}\left(\max_k Dur(s_{jk})\right) \]
+la sección más larga de \emph{cualquier} tarea menos prioritaria (sea cual sea el recurso).
+
+\subsection{Herencia de prioridad (PIP) \diap{4.51--4.54}}
+La \textbf{prioridad efectiva} de una tarea es el mínimo entre su prioridad por defecto y las prioridades de las
+tareas con las que comparte recursos \textbf{y que tiene bloqueadas en ese momento}. Las prioridades dejan de ser
+estáticas, se minimiza el efecto de la inversión y se aprovecha mejor el procesador.
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Bloqueo directo}: una tarea espera un recurso que tiene otra de menor prioridad.
+  \item \textbf{Bloqueo indirecto}: una de menor prioridad retrasa a otra porque ejecuta con prioridad heredada (en el
+        ejemplo de clase, $t_2$ sufre un bloqueo indirecto mientras $t_4$ hereda la prioridad de $t_1$).
+\end{itemize}
+\textbf{Número de bloqueos}: si $M$ es el número de semáforos distintos que pueden bloquear a la tarea y $N$ el de
+tareas menos prioritarias que pueden bloquearla, $n_{bloq}\le\min(M,N)$.
+
+\textbf{Factor de bloqueo}: dos cotas, y se toma la menor:
+\[
+B_i^l=\sum_{j=i+1}^{n}\max_k\{Dur_{j,k}:\mathrm{Techo}(S_k)\le P_i\},\qquad
+B_i^s=\sum_{k=1}^{m}\max_{j>i}\{Dur_{j,k}:\mathrm{Techo}(S_k)\le P_i\},
+\]
+\[ B_i=\min(B_i^l,B_i^s). \]
+$B^l$ suma una sección por \emph{tarea}; $B^s$, una por \emph{semáforo}. El máximo de un conjunto vacío es 0.
+
+\subsection{Protocolos de techo de prioridad \diap{4.55--4.58}}
+\textbf{Techo de un recurso}: la prioridad de la tarea más prioritaria que puede usarlo,
+$\mathrm{Techo}(S_k)=\min_{\tau_j\text{ usa }S_k}P_j$.
+
+\textbf{Propiedades}: como mucho \textbf{un bloqueo} por tareas de menor prioridad; \textbf{previenen los
+interbloqueos}; evitan los bloqueos transitivos; garantizan la exclusión mutua.
+
+\textbf{Techo inmediato (PPP)}:
+\begin{enumerate}[itemsep=1pt]
+  \item Cada tarea tiene una prioridad nominal $P_i$.
+  \item Cada semáforo tiene su techo.
+  \item Al \textbf{adquirir} un semáforo, la prioridad sube \textbf{inmediatamente} al techo (si es más alto), haya o
+        no alguien esperando.
+  \item Al \textbf{liberarlo}, se recalcula con los recursos que aún tiene:
+        $P_i^{din}(t)=\min(\{P_i\}\cup\{\mathrm{Techo}(S_k):S_k\in S_i(t)\})$.
+\end{enumerate}
+\textbf{Bloqueo}: la sección potencialmente bloqueante más larga de las tareas menos prioritarias:
+\[ B_i=\max_{j,k}\{Dur_{j,k}:P_j>P_i,\;\mathrm{Techo}(S_k)\le P_i\} \]
+Una tarea sufre como mucho un bloqueo, y \textbf{puede haber bloqueo aunque las dos tareas no accedan a recursos
+comunes}.
+\begin{center}\small
+\adjustbox{max width=\linewidth}{\begin{tabular}{lccc}
+\toprule
+& \textbf{No expulsable} & \textbf{PIP} & \textbf{PPP} \\ \midrule
+Cuándo sube la prioridad & al entrar en cualquier sección & cuando bloquea a otra más prioritaria & al coger el recurso \\
+Hasta dónde sube & la máxima del sistema & la de la tarea bloqueada & el techo del recurso \\
+Nº de bloqueos & 1 & $\le\min(M,N)$ & 1 \\
+$B_i$ & sección más larga de las menos prioritarias & $\min(B^l,B^s)$ & sección potencialmente bloqueante más larga \\
+¿Evita interbloqueos? & sí & \textbf{no} & sí \\
+Bloquea sin recurso común & sí (a todas) & sí (indirecto) & sí \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{trampa}
+PIP \textbf{no} evita los interbloqueos (problema 97 de la relación). Los protocolos de techo sí. Y PPP sube la
+prioridad \emph{al adquirir}, no al bloquear a alguien: eso es PIP.
+\end{trampa}
+
+\section{Planificación de tareas aperiódicas}
+
+\subsection{El problema \diap{4.59}}
+A las aperiódicas no se les puede dar una prioridad inferior a la de las tareas de misión crítica. Se usa un
+\textbf{servidor aperiódico}, una tarea real o conceptual, que permite ejecutarlas \textbf{tan pronto como sea
+posible} sin poner en peligro a las periódicas.
+
+\subsection{Segundo plano \diap{4.60}}
+Las aperiódicas se ejecutan con \textbf{la prioridad más baja}, en los huecos que dejan las periódicas. Es seguro para
+las periódicas, pero las aperiódicas pueden esperar mucho. El tiempo aperiódico se incrementa a intervalos regulares, y
+cuando no hay peticiones, se pierde.
+
+\subsection{Servidor sondeante \diap{4.61--4.62}}
+Se añade una \textbf{tarea sondeante} con periodo $T_s$ y peor caso $C_s$, con la prioridad que convenga. Se aplica
+el test RMS \textbf{incluyéndola}:
+\[ \sum_{i=1}^N\frac{C_i}{T_i}+\frac{C_s}{T_s}\le(N+1)\left[2^{1/(N+1)}-1\right] \]
+Si al despacharse no hay peticiones pendientes, \textbf{pierde su capacidad} hasta el siguiente periodo: una petición
+que llega justo después espera a la recarga siguiente.
+
+\subsection{Servidor diferido \diap{4.63--4.69}}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Preserva} el tiempo aperiódico aunque temporalmente no haya peticiones.
+  \item Tiene un tamaño $C_s$ que solo se gasta en atender aperiódicas, y se \textbf{rellena hasta el máximo en cada
+        periodo} $T_s$.
+  \item $C_s$ se fija con un análisis previo de planificabilidad.
+  \item Atiende con \textbf{prioridad alta} mientras le quede presupuesto.
+\end{itemize}
+\textbf{Test} (servidor diferido de \textbf{máxima prioridad} y $N$ periódicas RMS), con $U_p=\sum C_i/T_i$ y
+$U_s=C_s/T_s$:
+\[
+U_p\le N\left[\left(\frac{U_s+2}{2U_s+1}\right)^{1/N}-1\right]
+\qquad\text{y, para } N\to\infty,\qquad
+U_p\le\ln\left(\frac{U_s+2}{2U_s+1}\right).
+\]
+La asintótica es \textbf{más conservadora} e independiente del número de tareas.
+
+\textbf{De dónde sale} (configuración crítica, $T_s<T_1<\dots<T_N<2T_1$): el servidor puede gastar \textbf{dos
+presupuestos seguidos} en torno a una recarga y un tercero antes de $T_1$, así que $T_1=T_s+2C_s$. Con
+$C_i=T_{i+1}-T_i$ y minimizando la utilización con la media geométrica ($r_i=T_{i+1}/T_i$ todos iguales a
+$K^{1/N}$, $K=\frac{U_s+2}{2U_s+1}$) sale $U_{mls}=U_s+N(K^{1/N}-1)$. Cuando $N\to\infty$,
+$N(K^{1/N}-1)\to\ln K$.
+\begin{idea}
+El sondeante es un camarero que pasa cada 6 minutos: si no hay nadie pidiendo, se va y no vuelve hasta la siguiente
+ronda. El diferido se queda en la barra con su ficha guardada hasta que alguien pida. El esporádico, cada vez que
+gasta una ficha, la recupera 6 minutos después de haberla gastado.
+\end{idea}
+
+\subsection{Servidor esporádico \diap{4.70--4.73}}
+Parámetros: $C_s$ (capacidad máxima), $T_s$ (periodo de reposición), $P_s$ (prioridad) y $U_s=C_s/T_s$.
+
+\textbf{Diferencia con el diferido}: el presupuesto \textbf{no se repone automáticamente} al principio de cada
+periodo, sino \textbf{en función de cuándo se ha consumido}. Conserva la capacidad mientras no haya peticiones.
+
+\textbf{Cola de reposiciones}: parejas $(t_r,q_r)$. Al consumir una unidad en $t$: $c_s\leftarrow c_s-1$ y se
+inserta $(t+T_s,1)$. Al llegar a un $t_r$: $c_s\leftarrow\min(C_s,c_s+q_r)$.
+
+\textbf{Ejemplo de las diapositivas} ($C_s=2$, $T_s=6$; $J_1=(2,2)$, $J_2=(5,1)$). $J_1$ gasta el presupuesto entre 2
+y 4. Se repone una unidad en 8 y otra en 9. $J_2$ espera hasta 8 y acaba en 9. $R_{J_1}=2$, $R_{J_2}=4$.
+\figura{t_espor}{Servidor esporádico de la diapositiva 4.72 ($c_s$: presupuesto que queda al final de cada unidad).}
+\textbf{Análisis}: a efectos de prioridades fijas, el esporádico \textbf{equivale a una tarea periódica}
+$(C_s,T_s)$, así que vale el test RMS con $N+1$ tareas:
+\[ U_p+U_s\le(N+1)\left(2^{1/(N+1)}-1\right),\qquad U_s^{max}=(N+1)\left(2^{1/(N+1)}-1\right)-U_p. \]
+\begin{trampa}
+El diferido \textbf{no} equivale a una tarea periódica (puede gastar dos presupuestos seguidos) y necesita su cota
+propia. El sondeante y el esporádico sí se analizan como una periódica más.
+\end{trampa}
+
+\section{Tema 4 en una página}
+\begin{center}\small
+\begin{tabular}{p{4cm}p{10.5cm}}
+\toprule
+STR & la corrección depende también de cuándo. Propiedades: reactividad, determinismo, responsividad y confiabilidad \\
+Criticidad & misión crítica (hard, aterrizaje), estricto (firm, reservas), permisivo (soft, meteorología) \\
+GPST / UTC & GPST continua sin segundos intercalares desde el 6/1/1980; UTC = IAT + segundos intercalares \\
+Reloj & oscilador + contador + software; $T_{desb}=2^{32}\Delta t$ \\
+Deriva acumulativa & \texttt{sleep\_for}; se elimina con \texttt{sleep\_until(siguiente += T)} \\
+Atributos & $R=t_f-t_a=J+e$, $J=t_s-t_a$, $e=t_f-t_s$, $d=t_a+D$, $H=D-C$, $RJ=\max|J(k+1)-J(k)|$ \\
+Tipos & periódica (T exacto), esporádica (T mínimo), aperiódica (arbitraria) \\
+Ejecutivo cíclico & $T_M=\mathrm{mcm}$, $T_S\mid T_M$, $\max C\le T_S\le\min D$; sin semáforos; correcto por construcción; rígido \\
+RMS & menor $T$, más prioridad; óptimo estático con $D=T$; $U\le N(2^{1/N}-1)$ suficiente \\
+Instante crítico & peor caso, activación simultánea; $R_i\le D_i$ necesario y suficiente \\
+DMS / EDF / LLF & menor $D$ / plazo absoluto más cercano / menor holgura. EDF con $D=T$: $U\le1$ \\
+Inversión de prioridad & la alta espera a una media mientras la baja tiene el recurso \\
+No expulsable / PIP / PPP & ver la tabla comparativa de los tres protocolos \\
+Aperiódicas & segundo plano; sondeante (pierde capacidad, test RMS $N+1$); diferido (conserva, recarga fija, cota propia); esporádico (repone $T_s$ después de gastar, test RMS $N+1$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
